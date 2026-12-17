@@ -29,6 +29,7 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
     :root {
       --bg: #f8fafc;
       --surface: #ffffff;
+      --surface-alt: #f1f5f9;
       --border: #e2e8f0;
       --text: #0f172a;
       --muted: #64748b;
@@ -41,6 +42,39 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       --red-bg: #fee2e2;
       --red-text: #991b1b;
     }
+    body.dark {
+      --bg: #07142e;
+      --surface: #0B1F44;
+      --surface-alt: #132d5e;
+      --border: #1e3a6d;
+      --text: #f1f5f9;
+      --muted: #93c5fd;
+      --primary: #3B82F6;
+      --primary-hover: #60a5fa;
+      --green-bg: rgba(22, 163, 74, 0.22);
+      --green-text: #86efac;
+      --amber-bg: rgba(245, 158, 11, 0.22);
+      --amber-text: #fde047;
+      --red-bg: rgba(220, 38, 38, 0.24);
+      --red-text: #fca5a5;
+    }
+    body.dark .btn:hover { background: #132d5e; }
+    body.dark th { background: var(--surface-alt); color: #e2e8f0; }
+    body.dark th:first-child { background: var(--surface-alt); }
+    body.dark tr:hover td, body.dark tr:hover td:first-child { background: #102956; }
+    body.dark .search-input { color: var(--text); }
+    body.dark .deadline-card {
+      background: #0f2957;
+      border-color: #2563eb;
+      color: #dbeafe;
+    }
+    body.dark .deadline-card.past {
+      background: rgba(153, 27, 27, 0.28);
+      border-color: #dc2626;
+      color: #fecaca;
+    }
+    body.dark .progress-bar { background: #1e3a6d; }
+    body.dark #toggleRefreshBtn { background: var(--surface-alt) !important; color: var(--text); }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -569,6 +603,9 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
         </p>
       </div>
       <div class="actions">
+        <button type="button" id="themeToggleBtn" class="btn" title="Ganti Mode Gelap / Terang">
+          🌙 Mode Gelap
+        </button>
         <?php if (!empty($meta['folderUrl'])): ?>
           <a class="btn" href="<?= e($meta['folderUrl']) ?>" target="_blank" rel="noopener">
             Buka Google Drive
@@ -1120,6 +1157,25 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
     updateCountdown();
     setInterval(updateCountdown, 1000);
     setInterval(refreshData, 5000);
+
+    // Dark Mode toggle with localStorage persistence
+    const themeBtn = document.getElementById('themeToggleBtn');
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.body.classList.toggle('dark', isDark);
+      if (themeBtn) {
+        themeBtn.textContent = isDark ? '☀️ Mode Terang' : '🌙 Mode Gelap';
+      }
+    }
+    const savedTheme = localStorage.getItem('fernova_theme') || 'light';
+    applyTheme(savedTheme);
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const next = document.body.classList.contains('dark') ? 'light' : 'dark';
+        localStorage.setItem('fernova_theme', next);
+        applyTheme(next);
+      });
+    }
 
     window.addEventListener('load', () => {
       const loader = document.getElementById('fernovaLoader');
