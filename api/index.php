@@ -1,21 +1,10 @@
 <?php
 declare(strict_types=1);
 
-$jsonPath = __DIR__ . '/../data/rekap.json';
-$data = null;
-$loadError = null;
+require_once __DIR__ . '/drive_live.php';
 
-if (file_exists($jsonPath)) {
-    $raw = file_get_contents($jsonPath);
-    $decoded = json_decode((string) $raw, true);
-    if (is_array($decoded)) {
-        $data = $decoded;
-    } else {
-        $loadError = 'File data/rekap.json tidak valid.';
-    }
-} else {
-    $loadError = 'File data/rekap.json belum ditemukan. Jalankan `python checker/check_drive.py` terlebih dahulu.';
-}
+$data = getRekapPayload(false);
+$loadError = $data === null ? 'Data rekap belum tersedia. Jalankan `python checker/check_drive.py` terlebih dahulu.' : null;
 
 function e(string $str): string
 {

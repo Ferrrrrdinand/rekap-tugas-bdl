@@ -1,0 +1,354 @@
+<?php
+declare(strict_types=1);
+
+const DRIVE_FOLDER_MIME = 'application/vnd.google-apps.folder';
+const DEFAULT_DRIVE_FOLDER_ID = '1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8';
+const LIVE_CACHE_FILE = '/tmp/rekap_live_cache.json';
+const LIVE_CACHE_TTL_SECONDS = 15;
+
+function driveNaturalSort(array &$items, string $key = 'name'): void
+{
+    usort($items, static fn(array $a, array $b): int => strnatcasecmp((string) ($a[$key] ?? ''), (string) ($b[$key] ?? '')));
+}
+
+function driveExtractWeek(string $name): ?int
+{
+    if (preg_match('/minggu(?:\s+ke)?\s*(\d+)/i', $name, $m)) {
+        return (int) $m[1];
+    }
+    return null;
+}
+
+function driveExtractGroup(string $name): ?int
+{
+    if (preg_match('/kelompok\s*(\d+)/i', $name, $m)) {
+        return (int) $m[1];
+    }
+    return null;
+}
+
+function driveFormatSize($bytes): string
+{
+    if ($bytes === null || $bytes === '' || (int) $bytes <= 0) {
+        return '-';
+    }
+    $num = (float) $bytes;
+    foreach (['B', 'KB', 'MB', 'GB'] as $unit) {
+        if ($num < 1024) {
+            return $unit === 'B' ? sprintf('%.0f %s', $num, $unit) : sprintf('%.1f %s', $num, $unit);
+        }
+        $num /= 1024;
+    }
+    return sprintf('%.1f TB', $num);
+}
+
+function driveHttpGetJson(string $url): ?array
+{
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 12,
+        CURLOPT_SSL_VERIFYPEER => true,
+    ]);
+    $body = curl_exec($ch);
+    $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if ($body === false || $code < 200 || $code >= 300) {
+        return null;
+    }
+    $decoded = json_decode($body, true);
+    return is_array($decoded) ? $decoded : null;
+}
+
+function driveMultiGetChildren(array $folderIds, string $apiKey): array
+{
+    $results = [];
+    if (empty($folderIds)) {
+        return $results;
+    }
+
+    $chunks = array_chunk($folderIds, 40);
+    foreach ($chunks as $chunk) {
+        $mh = curl_multi_init();
+        $handles = [];
+        foreach ($chunk as $fid) {
+            $q = urlencode("'{$fid}' in parents and trashed = false");
+            $fields = urlencode('files(id,name,mimeType,size,modifiedTime,webViewLink)');
+            $url = "https://www.googleapis.com/drive/v3/files?q={$q}&fields={$fields}&pageSize=1000&supportsAllDrives=true&includeItemsFromAllDrives=true&key=" . urlencode($apiKey);
+            $ch = curl_init($url);
+            curl_setopt_array($ch, [
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT => 15,
+                CURLOPT_SSL_VERIFYPEER => true,
+            ]);
+            curl_multi_add_handle($mh, $ch);
+            $handles[$fid] = $ch;
+        }
+
+        do {
+            $status = curl_multi_exec($mh, $active);
+            if ($active) {
+                curl_multi_select($mh, 0.2);
+            }
+        } while ($active && $status === CURLM_OK);
+
+        foreach ($handles as $fid => $ch) {
+            $body = curl_multi_getcontent($ch);
+            $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_multi_remove_handle($mh, $ch);
+            curl_close($ch);
+
+            if ($body !== false && $code >= 200 && $code < 300) {
+                $decoded = json_decode($body, true);
+                $results[$fid] = is_array($decoded['files'] ?? null) ? $decoded['files'] : [];
+            } else {
+                $results[$fid] = [];
+            }
+        }
+        curl_multi_close($mh);
+    }
+
+    return $results;
+}
+
+function scanDriveLive(string $folderId, string $apiKey, int $minFiles = 1): ?array
+{
+    $rootUrl = "https://www.googleapis.com/drive/v3/files/" . urlencode($folderId)
+        . "?fields=" . urlencode('id,name,webViewLink')
+        . "&supportsAllDrives=true&key=" . urlencode($apiKey);
+    $rootMeta = driveHttpGetJson($rootUrl);
+    if ($rootMeta === null) {
+        return null;
+    }
+
+    $rootChildrenMap = driveMultiGetChildren([$folderId], $apiKey);
+    $groupFolders = array_values(array_filter(
+        $rootChildrenMap[$folderId] ?? [],
+        static fn(array $c): bool => ($c['mimeType'] ?? '') === DRIVE_FOLDER_MIME
+    ));
+    driveNaturalSort($groupFolders);
+
+    $groupIds = array_map(static fn(array $g): string => (string) $g['id'], $groupFolders);
+    $groupChildrenMap = driveMultiGetChildren($groupIds, $apiKey);
+
+    $allTaskFolderIds = [];
+    $groupTaskFolders = [];
+    foreach ($groupFolders as $g) {
+        $gId = (string) $g['id'];
+        $tFolders = array_values(array_filter(
+            $groupChildrenMap[$gId] ?? [],
+            static fn(array $c): bool => ($c['mimeType'] ?? '') === DRIVE_FOLDER_MIME
+        ));
+        driveNaturalSort($tFolders);
+        $groupTaskFolders[$gId] = $tFolders;
+        foreach ($tFolders as $tf) {
+            $allTaskFolderIds[] = (string) $tf['id'];
+        }
+    }
+
+    $taskChildrenMap = driveMultiGetChildren($allTaskFolderIds, $apiKey);
+
+    // Check for nested subfolders inside task folders (depth 1)
+    $nestedFolderIds = [];
+    foreach ($taskChildrenMap as $children) {
+        foreach ($children as $item) {
+            if (($item['mimeType'] ?? '') === DRIVE_FOLDER_MIME) {
+                $nestedFolderIds[] = (string) $item['id'];
+            }
+        }
+    }
+    $nestedChildrenMap = driveMultiGetChildren($nestedFolderIds, $apiKey);
+
+    $discoveredTasksByWeek = [];
+    $rawGroups = [];
+
+    foreach ($groupFolders as $g) {
+        $gId = (string) $g['id'];
+        $gName = (string) $g['name'];
+        $tasksMap = [];
+
+        foreach ($groupTaskFolders[$gId] ?? [] as $tf) {
+            $tId = (string) $tf['id'];
+            $tName = (string) $tf['name'];
+            $files = [];
+
+            foreach ($taskChildrenMap[$tId] ?? [] as $item) {
+                if (($item['mimeType'] ?? '') === DRIVE_FOLDER_MIME) {
+                    $subPrefix = (string) $item['name'];
+                    foreach ($nestedChildrenMap[(string) $item['id']] ?? [] as $subItem) {
+                        if (($subItem['mimeType'] ?? '') !== DRIVE_FOLDER_MIME) {
+                            $subItem['name'] = $subPrefix . '/' . ($subItem['name'] ?? '');
+                            $files[] = $subItem;
+                        }
+                    }
+                } else {
+                    $files[] = $item;
+                }
+            }
+
+            driveNaturalSort($files);
+            $formattedFiles = array_map(static fn(array $f): array => [
+                'id' => $f['id'] ?? null,
+                'name' => $f['name'] ?? '',
+                'mimeType' => $f['mimeType'] ?? '',
+                'size' => isset($f['size']) ? (int) $f['size'] : 0,
+                'sizeHuman' => driveFormatSize($f['size'] ?? null),
+                'modifiedTime' => $f['modifiedTime'] ?? null,
+                'webViewLink' => $f['webViewLink'] ?? null,
+            ], $files);
+
+            $week = driveExtractWeek($tName);
+            if ($week !== null) {
+                if (!isset($discoveredTasksByWeek[$week])) {
+                    $discoveredTasksByWeek[$week] = $tName;
+                }
+                $tasksMap[$week] = [
+                    'week' => $week,
+                    'name' => $tName,
+                    'folderId' => $tId,
+                    'webViewLink' => $tf['webViewLink'] ?? "https://drive.google.com/drive/folders/{$tId}",
+                    'fileCount' => count($formattedFiles),
+                    'done' => count($formattedFiles) >= $minFiles,
+                    'files' => $formattedFiles,
+                ];
+            }
+        }
+
+        $rawGroups[] = [
+            'name' => $gName,
+            'number' => driveExtractGroup($gName),
+            'folderId' => $gId,
+            'webViewLink' => $g['webViewLink'] ?? "https://drive.google.com/drive/folders/{$gId}",
+            'tasksMap' => $tasksMap,
+        ];
+    }
+
+    ksort($discoveredTasksByWeek);
+    $taskCatalog = [];
+    foreach ($discoveredTasksByWeek as $w => $tName) {
+        $taskCatalog[] = [
+            'week' => $w,
+            'shortLabel' => 'M' . $w,
+            'name' => $tName,
+        ];
+    }
+
+    $groupsOutput = [];
+    $lengkapCount = 0;
+    $sebagianCount = 0;
+    $belumCount = 0;
+    $grandTotalFiles = 0;
+
+    foreach ($rawGroups as $g) {
+        $orderedTasks = [];
+        $completed = 0;
+        $totalFiles = 0;
+        foreach ($taskCatalog as $cat) {
+            $w = $cat['week'];
+            if (isset($g['tasksMap'][$w])) {
+                $t = $g['tasksMap'][$w];
+            } else {
+                $t = [
+                    'week' => $w,
+                    'name' => $cat['name'],
+                    'folderId' => null,
+                    'webViewLink' => $g['webViewLink'],
+                    'fileCount' => 0,
+                    'done' => false,
+                    'files' => [],
+                ];
+            }
+            if ($t['done']) {
+                $completed++;
+            }
+            $totalFiles += $t['fileCount'];
+            $orderedTasks[] = $t;
+        }
+
+        $totalTasks = count($taskCatalog);
+        $pct = $totalTasks > 0 ? round(($completed / $totalTasks) * 100, 1) : 0.0;
+        $status = ($totalTasks > 0 && $completed >= $totalTasks) ? 'Lengkap' : ($completed > 0 ? 'Sebagian' : 'Belum');
+        if ($status === 'Lengkap') {
+            $lengkapCount++;
+        } elseif ($status === 'Sebagian') {
+            $sebagianCount++;
+        } else {
+            $belumCount++;
+        }
+        $grandTotalFiles += $totalFiles;
+
+        $groupsOutput[] = [
+            'name' => $g['name'],
+            'number' => $g['number'],
+            'folderId' => $g['folderId'],
+            'webViewLink' => $g['webViewLink'],
+            'completedTasks' => $completed,
+            'totalTasks' => $totalTasks,
+            'completionPct' => $pct,
+            'totalFiles' => $totalFiles,
+            'status' => $status,
+            'tasks' => $orderedTasks,
+        ];
+    }
+
+    $tz = new DateTimeZone('Asia/Jakarta');
+    $now = new DateTimeImmutable('now', $tz);
+
+    return [
+        'meta' => [
+            'folderId' => $folderId,
+            'folderName' => $rootMeta['name'] ?? 'PENGUMPULAN SELURUH TUGAS',
+            'folderUrl' => $rootMeta['webViewLink'] ?? "https://drive.google.com/drive/folders/{$folderId}",
+            'lastCheckedIso' => $now->format(DATE_ATOM),
+            'lastCheckedDisplay' => $now->format('d M Y, H:i:s') . ' WIB',
+            'minFilesPerTask' => $minFiles,
+            'isDemo' => false,
+            'source' => 'live-drive-api',
+        ],
+        'summary' => [
+            'totalGroups' => count($groupsOutput),
+            'totalTasks' => count($taskCatalog),
+            'lengkapCount' => $lengkapCount,
+            'sebagianCount' => $sebagianCount,
+            'belumCount' => $belumCount,
+            'totalFiles' => $grandTotalFiles,
+        ],
+        'taskCatalog' => $taskCatalog,
+        'groups' => $groupsOutput,
+    ];
+}
+
+function getRekapPayload(bool $forceRefresh = false): ?array
+{
+    $apiKey = trim((string) (getenv('GOOGLE_API_KEY') ?: ''));
+    $folderId = trim((string) (getenv('DRIVE_FOLDER_ID') ?: DEFAULT_DRIVE_FOLDER_ID));
+    $minFiles = max(1, (int) (getenv('MIN_FILES_PER_TASK') ?: 1));
+
+    if ($apiKey !== '' && function_exists('curl_multi_init')) {
+        if (!$forceRefresh && file_exists(LIVE_CACHE_FILE)) {
+            $age = time() - (int) filemtime(LIVE_CACHE_FILE);
+            if ($age < LIVE_CACHE_TTL_SECONDS) {
+                $cached = json_decode((string) file_get_contents(LIVE_CACHE_FILE), true);
+                if (is_array($cached)) {
+                    return $cached;
+                }
+            }
+        }
+
+        $live = scanDriveLive($folderId, $apiKey, $minFiles);
+        if ($live !== null) {
+            @file_put_contents(LIVE_CACHE_FILE, json_encode($live, JSON_UNESCAPED_UNICODE));
+            return $live;
+        }
+    }
+
+    $jsonPath = __DIR__ . '/../data/rekap.json';
+    if (file_exists($jsonPath)) {
+        $decoded = json_decode((string) file_get_contents($jsonPath), true);
+        if (is_array($decoded)) {
+            return $decoded;
+        }
+    }
+
+    return null;
+}

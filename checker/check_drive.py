@@ -137,6 +137,22 @@ def list_children(service: Any, folder_id: str) -> list[dict[str, Any]]:
     return items
 
 
+def list_files_recursive(service: Any, folder_id: str, prefix: str = "", depth: int = 0) -> list[dict[str, Any]]:
+    """List all non-folder files in a folder, descending into subfolders up to depth 3."""
+    results: list[dict[str, Any]] = []
+    for item in list_children(service, folder_id):
+        name = item.get("name", "")
+        display_name = f"{prefix}/{name}" if prefix else name
+        if item.get("mimeType") == FOLDER_MIME:
+            if depth < 3:
+                results.extend(list_files_recursive(service, item["id"], display_name, depth + 1))
+        else:
+            item_copy = dict(item)
+            item_copy["name"] = display_name
+            results.append(item_copy)
+    return results
+
+
 def format_size(size_bytes: int | str | None) -> str:
     """Format byte size into human-readable string."""
     if size_bytes is None or size_bytes == "":
@@ -187,7 +203,7 @@ def scan_drive(folder_id: str, min_files: int = 1) -> dict[str, Any]:
         for t_folder in task_folders:
             t_name = t_folder["name"]
             t_id = t_folder["id"]
-            files = [f for f in list_children(service, t_id) if f.get("mimeType") != FOLDER_MIME]
+            files = list_files_recursive(service, t_id)
             files.sort(key=lambda x: natural_key(x.get("name", "")))
 
             formatted_files = [

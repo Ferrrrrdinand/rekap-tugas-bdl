@@ -7,11 +7,15 @@ declare(strict_types=1);
  * - Falls back to a pure-PHP ZipArchive OpenXML (.xlsx) generator when filtered or when rekap.xlsx is absent.
  */
 
-$jsonPath = __DIR__ . '/../data/rekap.json';
+require_once __DIR__ . '/drive_live.php';
+
 $xlsxPath = __DIR__ . '/../data/rekap.xlsx';
 $statusFilter = isset($_GET['status']) ? trim((string) $_GET['status']) : '';
 
-if ($statusFilter === '' && file_exists($xlsxPath)) {
+// If live Drive API key is configured, generate fresh Excel from live data;
+// otherwise serve pre-generated rekap.xlsx when unfiltered.
+$hasLiveKey = trim((string) (getenv('GOOGLE_API_KEY') ?: '')) !== '';
+if (!$hasLiveKey && $statusFilter === '' && file_exists($xlsxPath)) {
     $filename = 'rekap_tugas_bdl_' . date('Ymd_His') . '.xlsx';
     header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     header('Content-Disposition: attachment; filename="' . $filename . '"');
@@ -21,17 +25,11 @@ if ($statusFilter === '' && file_exists($xlsxPath)) {
     exit;
 }
 
-if (!file_exists($jsonPath)) {
+$data = getRekapPayload(false);
+if ($data === null) {
     http_response_code(404);
     header('Content-Type: text/plain; charset=utf-8');
-    echo 'Data rekap.json belum tersedia. Jalankan checker/check_drive.py terlebih dahulu.';
-    exit;
-}
-
-$data = json_decode((string) file_get_contents($jsonPath), true);
-if (!is_array($data)) {
-    http_response_code(500);
-    echo 'Format rekap.json tidak valid.';
+    echo 'Data rekap belum tersedia.';
     exit;
 }
 
