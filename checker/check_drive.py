@@ -595,6 +595,12 @@ def main() -> int:
         help="Interval pengecekan berkala dalam menit (default: 30)",
     )
     parser.add_argument(
+        "--interval-seconds",
+        type=int,
+        default=None,
+        help="Opsional: interval pengecekan berkala dalam detik (menggantikan --interval)",
+    )
+    parser.add_argument(
         "--demo",
         action="store_true",
         help="Hasilkan data contoh tanpa koneksi Google Drive API",
@@ -605,7 +611,9 @@ def main() -> int:
         run_once(args.folder_id, args.min_files, args.demo)
         return 0
 
-    print(f"Memulai mode pemantauan berkala setiap {args.interval} menit. Tekan Ctrl+C untuk berhenti.")
+    sleep_seconds = max(1, args.interval_seconds) if args.interval_seconds is not None else max(1, args.interval) * 60
+    unit_label = f"{sleep_seconds} detik" if args.interval_seconds is not None else f"{args.interval} menit"
+    print(f"Memulai mode pemantauan berkala setiap {unit_label}. Tekan Ctrl+C untuk berhenti.")
     while True:
         try:
             run_once(args.folder_id, args.min_files, args.demo)
@@ -615,7 +623,7 @@ def main() -> int:
         except Exception as exc:
             print(f"[ERROR] Gagal mengecek Drive: {exc}", file=sys.stderr)
         try:
-            time.sleep(max(1, args.interval) * 60)
+            time.sleep(sleep_seconds)
         except KeyboardInterrupt:
             print("\nDihentikan oleh pengguna.")
             return 0

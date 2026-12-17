@@ -385,8 +385,10 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       <div>
         <h1 class="title">Rekap Pengumpulan Tugas — <?= e($meta['folderName'] ?? 'Basis Data Lanjut') ?></h1>
         <p class="subtitle">
-          Terakhir dicek: <strong><?= e($meta['lastCheckedDisplay'] ?? '-') ?></strong>
+          Terakhir dicek: <strong id="lastCheckedText"><?= e($meta['lastCheckedDisplay'] ?? '-') ?></strong>
           &middot; Minimal <?= (int) ($meta['minFilesPerTask'] ?? 1) ?> file per tugas
+          &middot; <span id="autoRefreshStatus" style="color:#15803d;font-weight:600;">Auto-refresh tiap 5 detik</span>
+          <button type="button" id="toggleRefreshBtn" style="margin-left:6px;padding:2px 8px;font-size:0.75rem;border-radius:6px;border:1px solid var(--border);background:#fff;cursor:pointer;">Jeda</button>
         </p>
       </div>
       <div class="actions">
@@ -415,26 +417,26 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-label">Total Kelompok</div>
-          <div class="kpi-value"><?= (int) ($summary['totalGroups'] ?? 0) ?></div>
+          <div class="kpi-value" id="kpiTotalGroups"><?= (int) ($summary['totalGroups'] ?? 0) ?></div>
         </div>
         <div class="kpi-card kpi-green">
           <div class="kpi-label">Sudah Lengkap (<?= (int) ($summary['totalTasks'] ?? 0) ?>/<?= (int) ($summary['totalTasks'] ?? 0) ?>)</div>
-          <div class="kpi-value"><?= (int) ($summary['lengkapCount'] ?? 0) ?></div>
+          <div class="kpi-value" id="kpiLengkap"><?= (int) ($summary['lengkapCount'] ?? 0) ?></div>
         </div>
         <div class="kpi-card kpi-amber">
           <div class="kpi-label">Sebagian</div>
-          <div class="kpi-value"><?= (int) ($summary['sebagianCount'] ?? 0) ?></div>
+          <div class="kpi-value" id="kpiSebagian"><?= (int) ($summary['sebagianCount'] ?? 0) ?></div>
         </div>
         <div class="kpi-card kpi-red">
           <div class="kpi-label">Belum Mengerjakan</div>
-          <div class="kpi-value"><?= (int) ($summary['belumCount'] ?? 0) ?></div>
+          <div class="kpi-value" id="kpiBelum"><?= (int) ($summary['belumCount'] ?? 0) ?></div>
         </div>
       </div>
 
       <div class="quick-summary">
         <div class="card">
-          <h3>Kelompok Sudah Lengkap (<?= count($lengkapGroups) ?>)</h3>
-          <div class="chip-list">
+          <h3 id="lengkapTitle">Kelompok Sudah Lengkap (<?= count($lengkapGroups) ?>)</h3>
+          <div class="chip-list" id="lengkapChips">
             <?php if (empty($lengkapGroups)): ?>
               <span style="color: var(--muted); font-size: 0.86rem;">Belum ada kelompok yang lengkap.</span>
             <?php else: ?>
@@ -447,8 +449,8 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
           </div>
         </div>
         <div class="card">
-          <h3>Perlu Dilengkapi / Belum (<?= count($incompleteGroups) ?>)</h3>
-          <div class="chip-list">
+          <h3 id="incompleteTitle">Perlu Dilengkapi / Belum (<?= count($incompleteGroups) ?>)</h3>
+          <div class="chip-list" id="incompleteChips">
             <?php if (empty($incompleteGroups)): ?>
               <span style="color: var(--green-text); font-size: 0.86rem;">Semua kelompok sudah lengkap!</span>
             <?php else: ?>
@@ -536,17 +538,17 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
   </div>
 
   <script>
-    const REKAP_DATA = <?= json_encode($data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+    let REKAP_DATA = <?= json_encode($data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
     let activeStatus = '';
+    let autoRefreshEnabled = true;
 
     const filterBtns = document.querySelectorAll('.filter-btn');
     const searchInput = document.getElementById('searchInput');
     const downloadBtn = document.getElementById('downloadExcelBtn');
-    const rows = document.querySelectorAll('#rekapTable tbody tr');
 
     function applyFilters() {
       const q = (searchInput?.value || '').trim().toLowerCase();
-      rows.forEach(row => {
+      document.querySelectorAll('#rekapTable tbody tr').forEach(row => {
         const matchStatus = !activeStatus || row.dataset.status === activeStatus;
         const matchName = !q || row.dataset.name.includes(q);
         row.style.display = (matchStatus && matchName) ? '' : 'none';
@@ -636,6 +638,107 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
     function closeModal() {
       document.getElementById('detailModal').classList.remove('open');
     }
+
+    function renderDashboard(data) {
+      if (!data || !data.groups) return;
+      REKAP_DATA = data;
+
+      const meta = data.meta || {};
+      const summary = data.summary || {};
+      const groups = data.groups || [];
+
+      const lastCheckedEl = document.getElementById('lastCheckedText');
+      if (lastCheckedEl && meta.lastCheckedDisplay) {
+        lastCheckedEl.textContent = meta.lastCheckedDisplay;
+      }
+      const kpiTotal = document.getElementById('kpiTotalGroups');
+      const kpiLengkap = document.getElementById('kpiLengkap');
+      const kpiSebagian = document.getElementById('kpiSebagian');
+      const kpiBelum = document.getElementById('kpiBelum');
+      if (kpiTotal) kpiTotal.textContent = summary.totalGroups ?? 0;
+      if (kpiLengkap) kpiLengkap.textContent = summary.lengkapCount ?? 0;
+      if (kpiSebagian) kpiSebagian.textContent = summary.sebagianCount ?? 0;
+      if (kpiBelum) kpiBelum.textContent = summary.belumCount ?? 0;
+
+      const lengkap = groups.filter(g => g.status === 'Lengkap');
+      const incomplete = groups.filter(g => g.status !== 'Lengkap');
+
+      const lengkapTitle = document.getElementById('lengkapTitle');
+      const lengkapChips = document.getElementById('lengkapChips');
+      if (lengkapTitle) lengkapTitle.textContent = `Kelompok Sudah Lengkap (${lengkap.length})`;
+      if (lengkapChips) {
+        lengkapChips.innerHTML = lengkap.length === 0
+          ? '<span style="color: var(--muted); font-size: 0.86rem;">Belum ada kelompok yang lengkap.</span>'
+          : lengkap.map(g => `<button type="button" class="chip chip-green" onclick="openGroupModal('${escapeHtml(g.name)}')">${escapeHtml(g.name)} (${g.completedTasks}/${g.totalTasks})</button>`).join('');
+      }
+
+      const incTitle = document.getElementById('incompleteTitle');
+      const incChips = document.getElementById('incompleteChips');
+      if (incTitle) incTitle.textContent = `Perlu Dilengkapi / Belum (${incomplete.length})`;
+      if (incChips) {
+        incChips.innerHTML = incomplete.length === 0
+          ? '<span style="color: var(--green-text); font-size: 0.86rem;">Semua kelompok sudah lengkap!</span>'
+          : incomplete.map(g => {
+              const cls = g.status === 'Belum' ? 'chip-red' : 'chip-amber';
+              return `<button type="button" class="chip ${cls}" onclick="openGroupModal('${escapeHtml(g.name)}')">${escapeHtml(g.name)} (${g.completedTasks}/${g.totalTasks})</button>`;
+            }).join('');
+      }
+
+      const tbody = document.querySelector('#rekapTable tbody');
+      if (tbody) {
+        tbody.innerHTML = groups.map(g => {
+          const taskCells = (g.tasks || []).map(t => `
+            <td>
+              <button
+                type="button"
+                class="cell-btn ${t.done ? 'cell-done' : 'cell-todo'}"
+                title="${escapeHtml(t.name)} (${t.fileCount} file)"
+                onclick="openTaskModal('${escapeHtml(g.name)}', ${Number(t.week)})"
+              >${t.done ? '✓ ' + t.fileCount : '✕'}</button>
+            </td>
+          `).join('');
+          return `
+            <tr data-name="${escapeHtml(g.name.toLowerCase())}" data-status="${escapeHtml(g.status)}">
+              <td><a class="group-link" onclick="openGroupModal('${escapeHtml(g.name)}')">${escapeHtml(g.name)}</a></td>
+              ${taskCells}
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-bar"><div class="progress-fill" style="width: ${Number(g.completionPct)}%"></div></div>
+                  <span>${g.completedTasks}/${g.totalTasks}</span>
+                </div>
+              </td>
+              <td><span class="badge badge-${escapeHtml(g.status)}">${escapeHtml(g.status)}</span></td>
+            </tr>
+          `;
+        }).join('');
+        applyFilters();
+      }
+    }
+
+    async function refreshData() {
+      if (!autoRefreshEnabled) return;
+      try {
+        const res = await fetch('/api/rekap.php?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const fresh = await res.json();
+        renderDashboard(fresh);
+      } catch (err) {
+        // Ignore transient network errors during background refresh
+      }
+    }
+
+    const toggleBtn = document.getElementById('toggleRefreshBtn');
+    const statusText = document.getElementById('autoRefreshStatus');
+    if (toggleBtn && statusText) {
+      toggleBtn.addEventListener('click', () => {
+        autoRefreshEnabled = !autoRefreshEnabled;
+        toggleBtn.textContent = autoRefreshEnabled ? 'Jeda' : 'Lanjut';
+        statusText.textContent = autoRefreshEnabled ? 'Auto-refresh tiap 5 detik' : 'Auto-refresh dijeda';
+        statusText.style.color = autoRefreshEnabled ? '#15803d' : '#64748b';
+      });
+    }
+
+    setInterval(refreshData, 5000);
   </script>
 </body>
 </html>
