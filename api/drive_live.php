@@ -5,7 +5,7 @@ const DRIVE_FOLDER_MIME = 'application/vnd.google-apps.folder';
 const DEFAULT_DRIVE_FOLDER_ID = '1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8';
 const MEMBERS_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1SQl80dggK9bG4fnfzfxFel5_k56zCO28-Zp3evK5TsY/export?format=csv&gid=0';
 const LIVE_CACHE_FILE = '/tmp/rekap_live_cache.json';
-const MEMBERS_CACHE_FILE = '/tmp/rekap_members_cache_v3.json';
+const MEMBERS_CACHE_FILE = '/tmp/rekap_members_cache_v4.json';
 const LIVE_CACHE_TTL_SECONDS = 15;
 const MEMBERS_CACHE_TTL_SECONDS = 60;
 
@@ -387,6 +387,24 @@ function getMembersList(): array
             $idxNpm = $colMap['NPM'] ?? 4;
             $idxScholar = $colMap['GOOGLE SCHOLAR'] ?? 7;
 
+            // Load local members.json as lookup for embedded hyperlinks (CSV export strips cell hyperlinks)
+            $scholarByNpm = [];
+            $scholarByName = [];
+            $fallbackPath = __DIR__ . '/../data/members.json';
+            if (file_exists($fallbackPath)) {
+                $fb = json_decode((string) file_get_contents($fallbackPath), true);
+                if (is_array($fb)) {
+                    foreach ($fb as $fm) {
+                        if (!empty($fm['npm']) && !empty($fm['scholar'])) {
+                            $scholarByNpm[trim((string) $fm['npm'])] = (string) $fm['scholar'];
+                        }
+                        if (!empty($fm['nama']) && !empty($fm['scholar'])) {
+                            $scholarByName[strtolower(trim((string) $fm['nama']))] = (string) $fm['scholar'];
+                        }
+                    }
+                }
+            }
+
             $members = [];
             foreach ($lines as $idx => $line) {
                 if ($idx <= $headerRowIdx || trim($line) === '') {
@@ -397,14 +415,19 @@ function getMembersList(): array
                 if ($nama === '') {
                     continue;
                 }
+                $npm = trim((string) ($cols[$idxNpm] ?? ''));
                 $kelRaw = trim((string) ($cols[$idxKel] ?? ''));
                 $kelNum = is_numeric($kelRaw) ? (int) $kelRaw : null;
-                $scholarInfo = cleanScholarUrl((string) ($cols[$idxScholar] ?? ''));
+                $rawScholar = trim((string) ($cols[$idxScholar] ?? ''));
+                if (!preg_match('/^https?:\/\//i', $rawScholar)) {
+                    $rawScholar = $scholarByNpm[$npm] ?? ($scholarByName[strtolower($nama)] ?? '');
+                }
+                $scholarInfo = cleanScholarUrl($rawScholar);
                 $members[] = [
                     'no' => is_numeric($cols[$idxNo] ?? '') ? (int) $cols[$idxNo] : count($members) + 1,
                     'kelompok' => $kelNum,
                     'nama' => $nama,
-                    'npm' => trim((string) ($cols[$idxNpm] ?? '')),
+                    'npm' => $npm,
                     'scholar' => $scholarInfo['url'],
                     'scholarValid' => $scholarInfo['valid'],
                     'scholarNote' => $scholarInfo['note'],
