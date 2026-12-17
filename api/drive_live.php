@@ -5,7 +5,7 @@ const DRIVE_FOLDER_MIME = 'application/vnd.google-apps.folder';
 const DEFAULT_DRIVE_FOLDER_ID = '1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8';
 const MEMBERS_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1SQl80dggK9bG4fnfzfxFel5_k56zCO28-Zp3evK5TsY/export?format=csv&gid=0';
 const LIVE_CACHE_FILE = '/tmp/rekap_live_cache.json';
-const MEMBERS_CACHE_FILE = '/tmp/rekap_members_cache_v2.json';
+const MEMBERS_CACHE_FILE = '/tmp/rekap_members_cache_v3.json';
 const LIVE_CACHE_TTL_SECONDS = 15;
 const MEMBERS_CACHE_TTL_SECONDS = 60;
 
@@ -361,23 +361,35 @@ function getMembersList(): array
 
         if ($csv !== false && $code >= 200 && $code < 300 && stripos($csv, 'KELOMPOK') !== false) {
             $lines = preg_split('/\r\n|\r|\n/', trim($csv));
-            $headerCols = !empty($lines) ? str_getcsv($lines[0]) : [];
+            $headerRowIdx = 0;
             $colMap = [];
-            foreach ($headerCols as $i => $hName) {
-                $norm = strtoupper(trim((string) $hName));
-                if ($norm !== '' && !isset($colMap[$norm])) {
-                    $colMap[$norm] = $i;
+            foreach ($lines as $rIdx => $rLine) {
+                if ($rIdx > 10) {
+                    break;
+                }
+                $candidate = str_getcsv($rLine);
+                $tempMap = [];
+                foreach ($candidate as $i => $hName) {
+                    $norm = strtoupper(trim((string) $hName));
+                    if ($norm !== '' && !isset($tempMap[$norm])) {
+                        $tempMap[$norm] = $i;
+                    }
+                }
+                if (isset($tempMap['KELOMPOK']) && isset($tempMap['NAMA'])) {
+                    $headerRowIdx = $rIdx;
+                    $colMap = $tempMap;
+                    break;
                 }
             }
-            $idxNo = $colMap['NO.'] ?? ($colMap['NO'] ?? 0);
-            $idxKel = $colMap['KELOMPOK'] ?? 1;
-            $idxNama = $colMap['NAMA'] ?? 2;
-            $idxNpm = $colMap['NPM'] ?? 3;
-            $idxScholar = $colMap['GOOGLE SCHOLAR'] ?? 6;
+            $idxNo = $colMap['NO.'] ?? ($colMap['NO'] ?? 1);
+            $idxKel = $colMap['KELOMPOK'] ?? 2;
+            $idxNama = $colMap['NAMA'] ?? 3;
+            $idxNpm = $colMap['NPM'] ?? 4;
+            $idxScholar = $colMap['GOOGLE SCHOLAR'] ?? 7;
 
             $members = [];
             foreach ($lines as $idx => $line) {
-                if ($idx === 0 || trim($line) === '') {
+                if ($idx <= $headerRowIdx || trim($line) === '') {
                     continue;
                 }
                 $cols = str_getcsv($line);
