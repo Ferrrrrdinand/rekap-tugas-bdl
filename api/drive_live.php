@@ -5,7 +5,7 @@ const DRIVE_FOLDER_MIME = 'application/vnd.google-apps.folder';
 const DEFAULT_DRIVE_FOLDER_ID = '1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8';
 const MEMBERS_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1SQl80dggK9bG4fnfzfxFel5_k56zCO28-Zp3evK5TsY/export?format=csv&gid=0';
 const LIVE_CACHE_FILE = '/tmp/rekap_live_cache.json';
-const MEMBERS_CACHE_FILE = '/tmp/rekap_members_cache.json';
+const MEMBERS_CACHE_FILE = '/tmp/rekap_members_cache_v2.json';
 const LIVE_CACHE_TTL_SECONDS = 15;
 const MEMBERS_CACHE_TTL_SECONDS = 60;
 
@@ -361,24 +361,38 @@ function getMembersList(): array
 
         if ($csv !== false && $code >= 200 && $code < 300 && stripos($csv, 'KELOMPOK') !== false) {
             $lines = preg_split('/\r\n|\r|\n/', trim($csv));
+            $headerCols = !empty($lines) ? str_getcsv($lines[0]) : [];
+            $colMap = [];
+            foreach ($headerCols as $i => $hName) {
+                $norm = strtoupper(trim((string) $hName));
+                if ($norm !== '' && !isset($colMap[$norm])) {
+                    $colMap[$norm] = $i;
+                }
+            }
+            $idxNo = $colMap['NO.'] ?? ($colMap['NO'] ?? 0);
+            $idxKel = $colMap['KELOMPOK'] ?? 1;
+            $idxNama = $colMap['NAMA'] ?? 2;
+            $idxNpm = $colMap['NPM'] ?? 3;
+            $idxScholar = $colMap['GOOGLE SCHOLAR'] ?? 6;
+
             $members = [];
             foreach ($lines as $idx => $line) {
                 if ($idx === 0 || trim($line) === '') {
                     continue;
                 }
                 $cols = str_getcsv($line);
-                $nama = trim((string) ($cols[2] ?? ''));
+                $nama = trim((string) ($cols[$idxNama] ?? ''));
                 if ($nama === '') {
                     continue;
                 }
-                $kelRaw = trim((string) ($cols[1] ?? ''));
+                $kelRaw = trim((string) ($cols[$idxKel] ?? ''));
                 $kelNum = is_numeric($kelRaw) ? (int) $kelRaw : null;
-                $scholarInfo = cleanScholarUrl((string) ($cols[6] ?? ''));
+                $scholarInfo = cleanScholarUrl((string) ($cols[$idxScholar] ?? ''));
                 $members[] = [
-                    'no' => is_numeric($cols[0] ?? '') ? (int) $cols[0] : count($members) + 1,
+                    'no' => is_numeric($cols[$idxNo] ?? '') ? (int) $cols[$idxNo] : count($members) + 1,
                     'kelompok' => $kelNum,
                     'nama' => $nama,
-                    'npm' => trim((string) ($cols[3] ?? '')),
+                    'npm' => trim((string) ($cols[$idxNpm] ?? '')),
                     'scholar' => $scholarInfo['url'],
                     'scholarValid' => $scholarInfo['valid'],
                     'scholarNote' => $scholarInfo['note'],
