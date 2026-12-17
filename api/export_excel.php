@@ -115,26 +115,47 @@ $matrixRows = [$matHeader];
 foreach ($groups as $g) {
     $row = [$g['name'] ?? ''];
     foreach ($g['tasks'] ?? [] as $t) {
-        $row[] = !empty($t['done']) ? 'SUDAH' : 'BELUM';
+        if (!empty($t['isIndividual']) && isset($t['membersTotal']) && (int) $t['membersTotal'] > 0) {
+            $row[] = !empty($t['done'])
+                ? 'SUDAH (' . (int) ($t['membersDone'] ?? 0) . '/' . (int) $t['membersTotal'] . ')'
+                : (!empty($t['partial'])
+                    ? 'SEBAGIAN (' . (int) ($t['membersDone'] ?? 0) . '/' . (int) $t['membersTotal'] . ')'
+                    : 'BELUM (0/' . (int) $t['membersTotal'] . ')');
+        } else {
+            $row[] = !empty($t['done']) ? 'SUDAH' : 'BELUM';
+        }
     }
     $row[] = ($g['completedTasks'] ?? 0) . '/' . ($g['totalTasks'] ?? 0);
     $row[] = $g['status'] ?? '';
     $matrixRows[] = $row;
 }
 
-// Sheet 3: Anggota & Google Scholar
-$memberRows = [
-    ['No', 'Kelompok', 'Nama Anggota', 'NPM', 'Google Scholar', 'Status Link Scholar'],
-];
+// Sheet 3: Checklist Per Mahasiswa (M1 Individu + M2-M16 Kelompok) & Google Scholar
+$memberHeader = ['No', 'Kelompok', 'Nama Anggota', 'NPM', 'Google Scholar'];
+foreach ($catalog as $cat) {
+    $w = (int) ($cat['week'] ?? 0);
+    $memberHeader[] = $w === 1 ? 'M1 (Individu)' : ('M' . $w);
+}
+$memberHeader[] = 'Selesai';
+$memberHeader[] = 'Status';
+
+$memberRows = [$memberHeader];
 foreach ($data['members'] ?? [] as $m) {
-    $memberRows[] = [
+    $mRow = [
         (int) ($m['no'] ?? 0),
         $m['kelompok'] !== null ? 'Kelompok ' . $m['kelompok'] : 'Belum Ada Kelompok',
         $m['nama'] ?? '',
         $m['npm'] ?? '',
         $m['scholar'] ?? '',
-        $m['scholarNote'] ?? '',
     ];
+    $tasksDone = $m['tasksDone'] ?? [];
+    foreach ($catalog as $cat) {
+        $w = (int) ($cat['week'] ?? 0);
+        $mRow[] = !empty($tasksDone[$w]) ? 'SUDAH' : 'BELUM';
+    }
+    $mRow[] = ($m['completedTasks'] ?? 0) . '/' . ($m['totalTasks'] ?? count($catalog));
+    $mRow[] = $m['status'] ?? 'Belum';
+    $memberRows[] = $mRow;
 }
 
 $tmpFile = tempnam(sys_get_temp_dir(), 'rekap_xlsx_');

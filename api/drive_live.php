@@ -457,6 +457,57 @@ function getMembersList(): array
     return [];
 }
 
+function matchMemberInFiles(array $member, array $files): array
+{
+    $npm = trim((string) ($member['npm'] ?? ''));
+    $nama = strtolower(trim((string) ($member['nama'] ?? '')));
+    $tokens = preg_split('/[\s._,\-\']+/', $nama, -1, PREG_SPLIT_NO_EMPTY);
+    $commonWords = [
+        'muhammad', 'mohammad', 'mochamad', 'muhamad', 'putra', 'putri',
+        'maulana', 'aditya', 'andika', 'pratama', 'firdaus', 'wahyu',
+        'akbar', 'syahputra', 'ramadani', 'rizky', 'tugas', 'minggu', 'kelompok',
+    ];
+    $distinctiveTokens = array_values(array_filter(
+        $tokens,
+        static fn(string $t): bool => strlen($t) >= 4 && !in_array($t, $commonWords, true)
+    ));
+
+    $matchedFiles = [];
+    foreach ($files as $f) {
+        $fname = strtolower((string) ($f['name'] ?? ''));
+        if ($fname === '') {
+            continue;
+        }
+        $matched = false;
+        if ($npm !== '' && strpos($fname, $npm) !== false) {
+            $matched = true;
+        } else {
+            $hitCount = 0;
+            foreach ($tokens as $tok) {
+                if (strlen($tok) >= 3 && strpos($fname, $tok) !== false) {
+                    $hitCount++;
+                }
+            }
+            if ($hitCount >= 2 || (count($tokens) === 1 && $hitCount === 1)) {
+                $matched = true;
+            } elseif (!empty($distinctiveTokens)) {
+                foreach ($distinctiveTokens as $dt) {
+                    if (strpos($fname, $dt) !== false) {
+                        $matched = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if ($matched) {
+            $matchedFiles[] = $f['name'] ?? '';
+        }
+    }
+
+    return $matchedFiles;
+}
+
 function attachMembersToPayload(array $payload): array
 {
     $members = getMembersList();
@@ -471,15 +522,119 @@ function attachMembersToPayload(array $payload): array
         }
     }
 
+    $lengkapCount = 0;
+    $sebagianCount = 0;
+    $belumCount = 0;
+    $updatedMembersByNo = [];
+
     foreach ($payload['groups'] as &$g) {
         $num = $g['number'] ?? null;
-        $g['members'] = ($num !== null && isset($byGroup[$num])) ? $byGroup[$num] : [];
+        $gMembers = ($num !== null && isset($byGroup[$num])) ? $byGroup[$num] : [];
+
+        // M1 is individual: check each member against files in Tugas Minggu 1
+        $m1Files = [];
+        foreach ($g['tasks'] as $t) {
+            if ((int) ($t['week'] ?? 0) === 1) {
+                $m1Files = $t['files'] ?? [];
+                break;
+            }
+        }
+
+        $m1DoneMembers = 0;
+        foreach ($gMembers as &$m) {
+            $matchedM1 = matchMemberInFiles($m, $m1Files);
+            $m['m1Done'] = !empty($matchedM1);
+            $m['m1Files'] = $matchedM1;
+            if ($m['m1Done']) {
+                $m1DoneMembers++;
+            }
+
+            // Build per-member checklist for M1..M16 (M1 = individual, M2..M16 = group)
+            $tasksDone = [];
+            $mCompleted = 0;
+            foreach ($g['tasks'] as $t) {
+                $w = (int) ($t['week'] ?? 0);
+                $isDone = ($w === 1) ? $m['m1Done'] : !empty($t['done']);
+                $tasksDone[$w] = $isDone;
+                if ($isDone) {
+                    $mCompleted++;
+                }
+            }
+            $totalT = count($g['tasks']);
+            $m['tasksDone'] = $tasksDone;
+            $m['completedTasks'] = $mCompleted;
+            $m['totalTasks'] = $totalT;
+            $m['status'] = ($totalT > 0 && $mCompleted >= $totalT) ? 'Lengkap' : ($mCompleted > 0 ? 'Sebagian' : 'Belum');
+            $updatedMembersByNo[$m['no'] . '|' . $m['nama']] = $m;
+        }
+        unset($m);
+
+        // Update M1 task status on the group based on individual member completion
+        $completedGroupTasks = 0;
+        $membersTotal = count($gMembers);
+        foreach ($g['tasks'] as &$t) {
+            if ((int) ($t['week'] ?? 0) === 1) {
+                $t['isIndividual'] = true;
+                $t['membersDone'] = $m1DoneMembers;
+                $t['membersTotal'] = $membersTotal;
+                if ($membersTotal > 0) {
+                    $t['done'] = ($m1DoneMembers >= $membersTotal);
+                    $t['partial'] = ($m1DoneMembers > 0 && $m1DoneMembers < $membersTotal);
+                } else {
+                    $t['partial'] = false;
+                }
+            } else {
+                $t['isIndividual'] = false;
+                $t['partial'] = false;
+            }
+            if (!empty($t['done'])) {
+                $completedGroupTasks++;
+            }
+        }
+        unset($t);
+
+        $totalTasks = count($g['tasks']);
+        $g['members'] = $gMembers;
+        $g['completedTasks'] = $completedGroupTasks;
+        $g['totalTasks'] = $totalTasks;
+        $g['completionPct'] = $totalTasks > 0 ? round(($completedGroupTasks / $totalTasks) * 100, 1) : 0.0;
+        $g['status'] = ($totalTasks > 0 && $completedGroupTasks >= $totalTasks)
+            ? 'Lengkap'
+            : ($completedGroupTasks > 0 || $m1DoneMembers > 0 ? 'Sebagian' : 'Belum');
+
+        if ($g['status'] === 'Lengkap') {
+            $lengkapCount++;
+        } elseif ($g['status'] === 'Sebagian') {
+            $sebagianCount++;
+        } else {
+            $belumCount++;
+        }
     }
     unset($g);
+
+    // Sync updated per-member task flags back into top-level members list
+    $totalCatalog = count($payload['taskCatalog'] ?? []);
+    foreach ($members as &$m) {
+        $key = $m['no'] . '|' . $m['nama'];
+        if (isset($updatedMembersByNo[$key])) {
+            $m = $updatedMembersByNo[$key];
+        } else {
+            $m['m1Done'] = false;
+            $m['m1Files'] = [];
+            $m['tasksDone'] = [];
+            $m['completedTasks'] = 0;
+            $m['totalTasks'] = $totalCatalog;
+            $m['status'] = 'Belum';
+        }
+    }
+    unset($m);
 
     $payload['members'] = $members;
     $payload['unassignedMembers'] = $unassigned;
     $payload['summary']['totalMembers'] = count($members);
+    $payload['summary']['lengkapCount'] = $lengkapCount;
+    $payload['summary']['sebagianCount'] = $sebagianCount;
+    $payload['summary']['belumCount'] = $belumCount;
     return $payload;
 }
 

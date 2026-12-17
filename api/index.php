@@ -274,6 +274,7 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       cursor: pointer;
     }
     .cell-done { background: var(--green-bg); color: var(--green-text); }
+    .cell-partial { background: var(--amber-bg); color: var(--amber-text); }
     .cell-todo { background: var(--red-bg); color: var(--red-text); }
     .badge {
       display: inline-block;
@@ -470,7 +471,7 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
             <tr>
               <th>Kelompok</th>
               <?php foreach ($catalog as $cat): ?>
-                <th title="<?= e($cat['name']) ?>"><?= e($cat['shortLabel']) ?></th>
+                <th title="<?= e($cat['name']) ?>"><?= e($cat['shortLabel']) ?><?= ((int) ($cat['week'] ?? 0) === 1) ? ' (Indv)' : '' ?></th>
               <?php endforeach; ?>
               <th>Progress</th>
               <th>Status</th>
@@ -493,14 +494,27 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
                   <?php endif; ?>
                 </td>
                 <?php foreach ($g['tasks'] as $t): ?>
+                  <?php
+                    $isIndv = !empty($t['isIndividual']) && isset($t['membersTotal']) && (int) $t['membersTotal'] > 0;
+                    $cellCls = !empty($t['done']) ? 'cell-done' : (!empty($t['partial']) ? 'cell-partial' : 'cell-todo');
+                    if ($isIndv) {
+                        $mDone = (int) ($t['membersDone'] ?? 0);
+                        $mTot = (int) $t['membersTotal'];
+                        $cellLabel = !empty($t['done']) ? "✓ {$mDone}/{$mTot}" : (!empty($t['partial']) ? "{$mDone}/{$mTot}" : "✕ 0/{$mTot}");
+                        $cellTitle = $t['name'] . " ({$mDone}/{$mTot} anggota, {$t['fileCount']} file)";
+                    } else {
+                        $cellLabel = !empty($t['done']) ? '✓ ' . (int) $t['fileCount'] : '✕';
+                        $cellTitle = $t['name'] . " ({$t['fileCount']} file)";
+                    }
+                  ?>
                   <td>
                     <button
                       type="button"
-                      class="cell-btn <?= !empty($t['done']) ? 'cell-done' : 'cell-todo' ?>"
-                      title="<?= e($t['name']) ?> (<?= (int) $t['fileCount'] ?> file)"
+                      class="cell-btn <?= $cellCls ?>"
+                      title="<?= e($cellTitle) ?>"
                       onclick="openTaskModal('<?= e($g['name']) ?>', <?= (int) $t['week'] ?>)"
                     >
-                      <?= !empty($t['done']) ? '✓ ' . (int) $t['fileCount'] : '✕' ?>
+                      <?= e($cellLabel) ?>
                     </button>
                   </td>
                 <?php endforeach; ?>
@@ -525,8 +539,8 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       <?php if (!empty($allMembers)): ?>
         <div class="card" style="margin-top:24px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
-            <h3 style="margin:0;">Daftar Anggota &amp; Google Scholar (<?= count($allMembers) ?> Mahasiswa)</h3>
-            <span style="font-size:0.82rem;color:var(--muted);">Sumber: Google Sheets &bull; Ikut tersaring saat mencari nama/NPM di atas</span>
+            <h3 style="margin:0;">Checklist Per Mahasiswa &amp; Google Scholar (<?= count($allMembers) ?> Mahasiswa)</h3>
+            <span style="font-size:0.82rem;color:var(--muted);">M1 dicek per individu &bull; M2–M16 dicek per kelompok</span>
           </div>
           <div class="table-wrap" style="border:none;">
             <table id="membersTable">
@@ -536,6 +550,9 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
                   <th style="position:static;text-align:center;">Kelompok</th>
                   <th style="position:static;text-align:left;">Nama Anggota</th>
                   <th style="position:static;text-align:center;">NPM</th>
+                  <th style="position:static;text-align:center;">M1 (Individu)</th>
+                  <th style="position:static;text-align:center;">Total Tugas</th>
+                  <th style="position:static;text-align:center;">Status</th>
                   <th style="position:static;text-align:left;">Google Scholar</th>
                 </tr>
               </thead>
@@ -544,6 +561,8 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
                   <?php
                     $kelText = $m['kelompok'] !== null ? 'Kelompok ' . (int) $m['kelompok'] : 'Belum Ada Kelompok';
                     $mBlob = strtolower($kelText . ' ' . ($m['nama'] ?? '') . ' ' . ($m['npm'] ?? ''));
+                    $m1Ok = !empty($m['m1Done']);
+                    $mStatus = $m['status'] ?? 'Belum';
                   ?>
                   <tr data-member-search="<?= e($mBlob) ?>">
                     <td style="position:static;text-align:center;border-right:none;"><?= (int) ($m['no'] ?? 0) ?></td>
@@ -556,6 +575,13 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
                     </td>
                     <td style="text-align:left;font-weight:600;"><?= e($m['nama'] ?? '') ?></td>
                     <td style="text-align:center;"><?= e($m['npm'] ?? '') ?></td>
+                    <td style="text-align:center;">
+                      <span class="badge <?= $m1Ok ? 'badge-Lengkap' : 'badge-Belum' ?>"><?= $m1Ok ? 'Sudah' : 'Belum' ?></span>
+                    </td>
+                    <td style="text-align:center;font-weight:600;"><?= (int) ($m['completedTasks'] ?? 0) ?>/<?= (int) ($m['totalTasks'] ?? 16) ?></td>
+                    <td style="text-align:center;">
+                      <span class="badge badge-<?= e($mStatus) ?>"><?= e($mStatus) ?></span>
+                    </td>
                     <td style="text-align:left;">
                       <?php if (!empty($m['scholar'])): ?>
                         <a class="group-link" href="<?= e($m['scholar']) ?>" target="_blank" rel="noopener">
@@ -650,6 +676,21 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       document.getElementById('modalSubtitle').textContent = task.name;
 
       let html = `<p><a class="btn" href="${escapeHtml(task.webViewLink)}" target="_blank" rel="noopener">Buka Folder Tugas di Drive</a></p>`;
+      if (task.week === 1 && group.members && group.members.length > 0) {
+        html += `<h4 style="margin:12px 0 8px;font-size:0.95rem;">Checklist Individu Minggu 1 (${task.membersDone || 0}/${task.membersTotal || group.members.length})</h4>`;
+        html += `<ul class="file-list">`;
+        group.members.forEach(m => {
+          const badge = m.m1Done
+            ? `<span class="badge badge-Lengkap">Sudah</span>`
+            : `<span class="badge badge-Belum">Belum</span>`;
+          html += `<li class="file-item">
+            <div><strong>${escapeHtml(m.nama)}</strong><div style="font-size:0.78rem;color:#64748b;">NPM: ${escapeHtml(m.npm || '-')}</div></div>
+            ${badge}
+          </li>`;
+        });
+        html += `</ul>`;
+        html += `<h4 style="margin:14px 0 8px;font-size:0.95rem;">File di Folder Minggu 1</h4>`;
+      }
       if (!task.files || task.files.length === 0) {
         html += `<p style="color:#991b1b;font-weight:600;">Belum ada file yang dikumpulkan pada folder ini.</p>`;
       } else {
@@ -694,8 +735,10 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       html += `<ul class="file-list">`;
       group.tasks.forEach(t => {
         const badge = t.done
-          ? `<span class="badge badge-Lengkap">Sudah (${t.fileCount})</span>`
-          : `<span class="badge badge-Belum">Belum</span>`;
+          ? `<span class="badge badge-Lengkap">Sudah (${t.isIndividual && t.membersTotal ? t.membersDone + '/' + t.membersTotal : t.fileCount})</span>`
+          : (t.partial
+              ? `<span class="badge badge-Sebagian">Sebagian (${t.membersDone}/${t.membersTotal})</span>`
+              : `<span class="badge badge-Belum">Belum</span>`);
         html += `<li class="file-item" style="cursor:pointer" onclick="openTaskModal('${escapeHtml(group.name)}', ${t.week})">
           <div>
             <strong>M${t.week}</strong>: ${escapeHtml(t.name)}
@@ -760,16 +803,26 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       const tbody = document.querySelector('#rekapTable tbody');
       if (tbody) {
         tbody.innerHTML = groups.map(g => {
-          const taskCells = (g.tasks || []).map(t => `
-            <td>
-              <button
-                type="button"
-                class="cell-btn ${t.done ? 'cell-done' : 'cell-todo'}"
-                title="${escapeHtml(t.name)} (${t.fileCount} file)"
-                onclick="openTaskModal('${escapeHtml(g.name)}', ${Number(t.week)})"
-              >${t.done ? '✓ ' + t.fileCount : '✕'}</button>
-            </td>
-          `).join('');
+          const taskCells = (g.tasks || []).map(t => {
+            const isIndv = t.isIndividual && t.membersTotal > 0;
+            const cls = t.done ? 'cell-done' : (t.partial ? 'cell-partial' : 'cell-todo');
+            const label = isIndv
+              ? (t.done ? `✓ ${t.membersDone}/${t.membersTotal}` : (t.partial ? `${t.membersDone}/${t.membersTotal}` : `✕ 0/${t.membersTotal}`))
+              : (t.done ? `✓ ${t.fileCount}` : '✕');
+            const title = isIndv
+              ? `${t.name} (${t.membersDone}/${t.membersTotal} anggota, ${t.fileCount} file)`
+              : `${t.name} (${t.fileCount} file)`;
+            return `
+              <td>
+                <button
+                  type="button"
+                  class="cell-btn ${cls}"
+                  title="${escapeHtml(title)}"
+                  onclick="openTaskModal('${escapeHtml(g.name)}', ${Number(t.week)})"
+                >${label}</button>
+              </td>
+            `;
+          }).join('');
           const memberBlob = (g.members || []).map(m => `${m.nama || ''} ${m.npm || ''}`).join(' ').toLowerCase();
           const memberCountHtml = (g.members && g.members.length)
             ? `<div style="font-size:0.74rem;color:var(--muted);">${g.members.length} anggota</div>`
