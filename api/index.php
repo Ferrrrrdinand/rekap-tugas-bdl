@@ -415,8 +415,8 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
     }
     .fernova-loader-ring {
       position: relative;
-      width: 96px;
-      height: 96px;
+      width: 112px;
+      height: 112px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -426,7 +426,7 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      border: 3px solid rgba(59, 130, 246, 0.22);
+      border: 3px solid rgba(59, 130, 246, 0.2);
       border-top-color: #3B82F6;
       border-right-color: #FF8A3D;
       animation: fernovaSpin 1s linear infinite;
@@ -435,19 +435,30 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       to { transform: rotate(360deg); }
     }
     .fernova-wordmark {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: 0.35em;
-      padding-left: 0.35em;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.42em;
+      padding-left: 0.42em;
       color: #ffffff;
     }
     .fernova-tagline {
       font-size: 0.72rem;
-      letter-spacing: 0.25em;
-      color: #93c5fd;
+      letter-spacing: 0.26em;
+      color: #E5E7EB;
       text-transform: uppercase;
     }
     .fernova-tagline span { color: #FF8A3D; margin: 0 6px; }
+    .fernova-accent-bar {
+      width: 48px;
+      height: 2px;
+      background: #FF8A3D;
+      border-radius: 2px;
+    }
+    .fernova-motto {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: #93c5fd;
+    }
 
     /* FERNOVA Watermark */
     .fernova-watermark {
@@ -497,34 +508,51 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
 <body>
   <div id="fernovaLoader" aria-label="Memuat FERNOVA">
     <div class="fernova-loader-ring">
-      <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg width="60" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <linearGradient id="fBlue" x1="12" y1="8" x2="54" y2="30" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#60A5FA"/>
-            <stop offset="100%" stop-color="#1D4ED8"/>
+          <linearGradient id="fnBlueTop" x1="20" y1="45" x2="88" y2="10" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1E3A8A"/>
+            <stop offset="55%" stop-color="#3B82F6"/>
+            <stop offset="100%" stop-color="#60A5FA"/>
           </linearGradient>
-          <linearGradient id="fOrange" x1="14" y1="32" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#FF8A3D"/>
-            <stop offset="100%" stop-color="#F97316"/>
+          <linearGradient id="fnOrangeWing" x1="16" y1="88" x2="72" y2="42" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#EA580C"/>
+            <stop offset="55%" stop-color="#FF8A3D"/>
+            <stop offset="100%" stop-color="#FDBA74"/>
           </linearGradient>
         </defs>
-        <path d="M12 46C14 26 28 14 54 10C48 22 36 28 22 30C17 31 14 38 12 46Z" fill="url(#fBlue)"/>
-        <path d="M12 52C16 38 26 32 46 31C38 39 28 43 18 44C15 44 13 48 12 52Z" fill="url(#fOrange)"/>
-        <path d="M36 42L38.4 47.6L44 50L38.4 52.4L36 58L33.6 52.4L28 50L33.6 47.6L36 42Z" fill="#3B82F6"/>
+        <!-- Sayap Atas Biru (Huruf F) -->
+        <path d="M18 68 C19 36 32 21 62 18 C74 17 82 14 88 8 C84 22 74 33 58 37 C40 41 26 48 18 68 Z" fill="url(#fnBlueTop)"/>
+        <!-- Sayap & Batang Oranye -->
+        <path d="M16 90 C18 64 26 48 48 44 C59 42 68 41 74 38 C69 49 60 56 46 58 C31 60 22 71 16 90 Z" fill="url(#fnOrangeWing)"/>
+        <!-- Bintang 4 Sisi (Inovasi) -->
+        <path d="M51 64 L54.2 71.8 L62 75 L54.2 78.2 L51 86 L47.8 78.2 L40 75 L47.8 71.8 Z" fill="#3B82F6"/>
       </svg>
     </div>
-    <div class="fernova-wordmark">FERNOVA</div>
+    <div class="fernova-wordmark">FERNOV&#923;</div>
     <div class="fernova-tagline">IDEAS<span>&bull;</span>CRAFT<span>&bull;</span>EVOLVE</div>
+    <div class="fernova-accent-bar"></div>
+    <div class="fernova-motto">Satu Nama, Banyak Kemungkinan.</div>
   </div>
 
   <div class="fernova-watermark" aria-hidden="true">
-    <svg width="20" height="20" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 46C14 26 28 14 54 10C48 22 36 28 22 30C17 31 14 38 12 46Z" fill="#3B82F6"/>
-      <path d="M12 52C16 38 26 32 46 31C38 39 28 43 18 44C15 44 13 48 12 52Z" fill="#FF8A3D"/>
-      <path d="M36 42L38.4 47.6L44 50L38.4 52.4L36 58L33.6 52.4L28 50L33.6 47.6L36 42Z" fill="#60A5FA"/>
+    <svg width="24" height="24" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="fnWmBlue" x1="20" y1="45" x2="88" y2="10" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#2563EB"/>
+          <stop offset="100%" stop-color="#60A5FA"/>
+        </linearGradient>
+        <linearGradient id="fnWmOrange" x1="16" y1="88" x2="72" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#EA580C"/>
+          <stop offset="100%" stop-color="#FF8A3D"/>
+        </linearGradient>
+      </defs>
+      <path d="M18 68 C19 36 32 21 62 18 C74 17 82 14 88 8 C84 22 74 33 58 37 C40 41 26 48 18 68 Z" fill="url(#fnWmBlue)"/>
+      <path d="M16 90 C18 64 26 48 48 44 C59 42 68 41 74 38 C69 49 60 56 46 58 C31 60 22 71 16 90 Z" fill="url(#fnWmOrange)"/>
+      <path d="M51 64 L54.2 71.8 L62 75 L54.2 78.2 L51 86 L47.8 78.2 L40 75 L47.8 71.8 Z" fill="#3B82F6"/>
     </svg>
     <div>
-      <div class="fernova-watermark-text">FERNOVA</div>
+      <div class="fernova-watermark-text">FERNOV&#923;</div>
       <div class="fernova-watermark-sub">IDEAS &bull; CRAFT &bull; EVOLVE</div>
     </div>
   </div>
