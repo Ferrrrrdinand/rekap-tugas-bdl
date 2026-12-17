@@ -5,7 +5,7 @@ const DRIVE_FOLDER_MIME = 'application/vnd.google-apps.folder';
 const DEFAULT_DRIVE_FOLDER_ID = '1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8';
 const MEMBERS_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1SQl80dggK9bG4fnfzfxFel5_k56zCO28-Zp3evK5TsY/export?format=csv&gid=0';
 const LIVE_CACHE_FILE = '/tmp/rekap_live_cache.json';
-const MEMBERS_CACHE_FILE = '/tmp/rekap_members_cache_v4.json';
+const MEMBERS_CACHE_FILE = '/tmp/rekap_members_cache_v5.json';
 const LIVE_CACHE_TTL_SECONDS = 15;
 const MEMBERS_CACHE_TTL_SECONDS = 60;
 
@@ -411,7 +411,9 @@ function getMembersList(): array
                     continue;
                 }
                 $cols = str_getcsv($line);
-                $nama = trim((string) ($cols[$idxNama] ?? ''));
+                $nama = function_exists('mb_strtoupper')
+                    ? mb_strtoupper(trim((string) ($cols[$idxNama] ?? '')), 'UTF-8')
+                    : strtoupper(trim((string) ($cols[$idxNama] ?? '')));
                 if ($nama === '') {
                     continue;
                 }
@@ -445,6 +447,8 @@ function getMembersList(): array
         $decoded = json_decode((string) file_get_contents($fallbackPath), true);
         if (is_array($decoded)) {
             return array_map(static function (array $m): array {
+                $rawName = (string) ($m['nama'] ?? '');
+                $m['nama'] = function_exists('mb_strtoupper') ? mb_strtoupper($rawName, 'UTF-8') : strtoupper($rawName);
                 $scholarInfo = cleanScholarUrl((string) ($m['scholar'] ?? ''));
                 $m['scholar'] = $scholarInfo['url'];
                 $m['scholarValid'] = $scholarInfo['valid'];
