@@ -393,9 +393,142 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
     }
     .file-item a:hover { text-decoration: underline; }
     .file-size { color: var(--muted); font-size: 0.8rem; flex-shrink: 0; }
+
+    /* FERNOVA Loading Screen */
+    #fernovaLoader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 30% 25%, #163775 0%, #0B1F44 65%, #07142e 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      color: #ffffff;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #fernovaLoader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .fernova-loader-ring {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fernova-loader-ring::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid rgba(59, 130, 246, 0.22);
+      border-top-color: #3B82F6;
+      border-right-color: #FF8A3D;
+      animation: fernovaSpin 1s linear infinite;
+    }
+    @keyframes fernovaSpin {
+      to { transform: rotate(360deg); }
+    }
+    .fernova-wordmark {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.35em;
+      padding-left: 0.35em;
+      color: #ffffff;
+    }
+    .fernova-tagline {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      color: #93c5fd;
+      text-transform: uppercase;
+    }
+    .fernova-tagline span { color: #FF8A3D; margin: 0 6px; }
+
+    /* FERNOVA Watermark */
+    .fernova-watermark {
+      position: fixed;
+      right: 18px;
+      bottom: 16px;
+      z-index: 40;
+      pointer-events: none;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(11, 31, 68, 0.88);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      box-shadow: 0 6px 20px rgba(11, 31, 68, 0.2);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      opacity: 0.86;
+    }
+    .fernova-watermark-text {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+    .fernova-watermark-sub {
+      font-size: 0.62rem;
+      color: #FF8A3D;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+    .fernova-footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
+  <div id="fernovaLoader" aria-label="Memuat FERNOVA">
+    <div class="fernova-loader-ring">
+      <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="fBlue" x1="12" y1="8" x2="54" y2="30" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#60A5FA"/>
+            <stop offset="100%" stop-color="#1D4ED8"/>
+          </linearGradient>
+          <linearGradient id="fOrange" x1="14" y1="32" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FF8A3D"/>
+            <stop offset="100%" stop-color="#F97316"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 46C14 26 28 14 54 10C48 22 36 28 22 30C17 31 14 38 12 46Z" fill="url(#fBlue)"/>
+        <path d="M12 52C16 38 26 32 46 31C38 39 28 43 18 44C15 44 13 48 12 52Z" fill="url(#fOrange)"/>
+        <path d="M36 42L38.4 47.6L44 50L38.4 52.4L36 58L33.6 52.4L28 50L33.6 47.6L36 42Z" fill="#3B82F6"/>
+      </svg>
+    </div>
+    <div class="fernova-wordmark">FERNOVA</div>
+    <div class="fernova-tagline">IDEAS<span>&bull;</span>CRAFT<span>&bull;</span>EVOLVE</div>
+  </div>
+
+  <div class="fernova-watermark" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 46C14 26 28 14 54 10C48 22 36 28 22 30C17 31 14 38 12 46Z" fill="#3B82F6"/>
+      <path d="M12 52C16 38 26 32 46 31C38 39 28 43 18 44C15 44 13 48 12 52Z" fill="#FF8A3D"/>
+      <path d="M36 42L38.4 47.6L44 50L38.4 52.4L36 58L33.6 52.4L28 50L33.6 47.6L36 42Z" fill="#60A5FA"/>
+    </svg>
+    <div>
+      <div class="fernova-watermark-text">FERNOVA</div>
+      <div class="fernova-watermark-sub">IDEAS &bull; CRAFT &bull; EVOLVE</div>
+    </div>
+  </div>
+
   <div class="container">
     <div class="header">
       <div>
@@ -651,6 +784,11 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
         </div>
       <?php endif; ?>
     <?php endif; ?>
+
+    <footer class="fernova-footer">
+      <div><strong>FERNOVA</strong> &mdash; EST. 2025 &bull; <em>Satu Nama, Banyak Kemungkinan.</em></div>
+      <div>Your Ideas Today, A Brighter Tomorrow.</div>
+    </footer>
   </div>
 
   <div class="modal-backdrop" id="detailModal" onclick="if(event.target === this) closeModal()">
@@ -954,6 +1092,17 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
     updateCountdown();
     setInterval(updateCountdown, 1000);
     setInterval(refreshData, 5000);
+
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('fernovaLoader');
+      if (loader) {
+        setTimeout(() => loader.classList.add('hidden'), 550);
+      }
+    });
+    setTimeout(() => {
+      const loader = document.getElementById('fernovaLoader');
+      if (loader) loader.classList.add('hidden');
+    }, 2200);
   </script>
 </body>
 </html>
