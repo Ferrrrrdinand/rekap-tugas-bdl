@@ -8,8 +8,8 @@ const LIVE_CACHE_FILE = '/tmp/rekap_live_cache.json';
 const MEMBERS_CACHE_FILE = '/tmp/rekap_members_cache_v5.json';
 const LIVE_CACHE_TTL_SECONDS = 15;
 const MEMBERS_CACHE_TTL_SECONDS = 60;
-const DEFAULT_DEADLINE_ISO = '2026-12-20T23:59:59+07:00';
-const DEADLINE_DISPLAY = '20 Des 2026, 23:59:59 WIB';
+const DEFAULT_DEADLINE_ISO = '2026-12-19T23:59:59+07:00';
+const DEADLINE_DISPLAY = '19 Des 2026, 23:59:59 WIB';
 
 function driveNaturalSort(array &$items, string $key = 'name'): void
 {

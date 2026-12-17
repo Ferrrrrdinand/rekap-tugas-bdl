@@ -565,7 +565,7 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
     <?php if ($data !== null): ?>
       <div class="deadline-card" id="deadlineCard">
         <div>
-          <strong id="deadlineHeading">Batas Waktu Pengumpulan: <?= e($meta['deadlineDisplay'] ?? '20 Des 2026, 23:59:59 WIB') ?></strong>
+          <strong id="deadlineHeading">Batas Waktu Pengumpulan: <?= e($meta['deadlineDisplay'] ?? '19 Des 2026, 23:59:59 WIB') ?></strong>
           <div style="font-size:0.84rem;opacity:0.9;" id="deadlineSub">
             Setelah deadline, pengumpulan tetap diterima dengan tanda merah <strong>Terlambat</strong>.
           </div>
@@ -1068,13 +1068,13 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       const headingEl = document.getElementById('deadlineHeading');
       if (!card || !timerEl || !REKAP_DATA) return;
 
-      const deadlineIso = (REKAP_DATA.meta && REKAP_DATA.meta.deadlineIso) || '2026-12-20T23:59:59+07:00';
+      const deadlineIso = (REKAP_DATA.meta && REKAP_DATA.meta.deadlineIso) || '2026-12-19T23:59:59+07:00';
       const targetMs = Date.parse(deadlineIso);
       const diffMs = targetMs - Date.now();
 
       if (diffMs <= 0) {
         card.classList.add('past');
-        if (headingEl) headingEl.textContent = 'DEADLINE TERLEWAT (' + ((REKAP_DATA.meta && REKAP_DATA.meta.deadlineDisplay) || '20 Des 2026, 23:59:59 WIB') + ')';
+        if (headingEl) headingEl.textContent = 'DEADLINE TERLEWAT (' + ((REKAP_DATA.meta && REKAP_DATA.meta.deadlineDisplay) || '19 Des 2026, 23:59:59 WIB') + ')';
         timerEl.textContent = 'TERLAMBAT';
         return;
       }
