@@ -3,18 +3,18 @@
     "folderId": "1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8",
     "folderName": "PENGUMPULAN SELURUH TUGAS",
     "folderUrl": "https://drive.google.com/drive/folders/1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8",
-    "lastCheckedIso": "2026-12-17T23:14:45.650955+07:00",
-    "lastCheckedDisplay": "17 Dec 2026, 23:14:45 WIB",
+    "lastCheckedIso": "2026-12-18T03:41:16.760022+07:00",
+    "lastCheckedDisplay": "18 Dec 2026, 03:41:16 WIB",
     "minFilesPerTask": 1,
     "isDemo": false
   },
   "summary": {
     "totalGroups": 12,
     "totalTasks": 16,
-    "lengkapCount": 7,
-    "sebagianCount": 3,
-    "belumCount": 2,
-    "totalFiles": 214
+    "lengkapCount": 8,
+    "sebagianCount": 4,
+    "belumCount": 0,
+    "totalFiles": 246
   },
   "taskCatalog": [
     {
@@ -104,18 +104,18 @@
       "number": 1,
       "folderId": "1mBIJwbx626ubQNjlf-z3HGYtO7QDgJFK",
       "webViewLink": "https://drive.google.com/drive/folders/1mBIJwbx626ubQNjlf-z3HGYtO7QDgJFK",
-      "completedTasks": 15,
+      "completedTasks": 16,
       "totalTasks": 16,
-      "completionPct": 93.8,
-      "totalFiles": 16,
-      "status": "Sebagian",
+      "completionPct": 100.0,
+      "totalFiles": 19,
+      "status": "Lengkap",
       "tasks": [
         {
           "week": 1,
           "name": "Tugas Minggu 1 : Installasi 4 DBMS",
           "folderId": "1vL9siwZszJp5n4C89AXB0YnN6n2RDH2e",
           "webViewLink": "https://drive.google.com/drive/folders/1vL9siwZszJp5n4C89AXB0YnN6n2RDH2e",
-          "fileCount": 2,
+          "fileCount": 4,
           "done": true,
           "files": [
             {
@@ -128,13 +128,31 @@
               "webViewLink": "https://drive.google.com/file/d/1KrLWGlQmEgUdm3vQj34mPnXmWumfdkSz/view?usp=drivesdk"
             },
             {
+              "id": "1jg6FAEIyEtg7Lb37UODMGOXuahPwBYb3",
+              "name": "BDL_A_KEL_1_25081010084_DANIEL KRISTIAN PUTRA WAHYUDI.pdf",
+              "mimeType": "application/pdf",
+              "size": 65957,
+              "sizeHuman": "64.4 KB",
+              "modifiedTime": "2026-12-17T16:19:55.939Z",
+              "webViewLink": "https://drive.google.com/file/d/1jg6FAEIyEtg7Lb37UODMGOXuahPwBYb3/view?usp=drivesdk"
+            },
+            {
               "id": "1bvrxtUUlEhufNhwfY_jqqnJuSHuqJMrX",
-              "name": "LINK YT TIHTAdocx.pdf",
+              "name": "BDL_A_Kel_1_25081010085_Tihta Novyantika Nabilla_Tugas 1",
               "mimeType": "application/pdf",
               "size": 64785,
               "sizeHuman": "63.3 KB",
-              "modifiedTime": "2026-12-17T12:44:51.435Z",
+              "modifiedTime": "2026-12-17T16:26:18.821Z",
               "webViewLink": "https://drive.google.com/file/d/1bvrxtUUlEhufNhwfY_jqqnJuSHuqJMrX/view?usp=drivesdk"
+            },
+            {
+              "id": "15wda6HdqPDOCa5wxBl7lN_i7UbJxztOM",
+              "name": "BDL_A_Kel_25081010091_MUHAMMAD AMIRUDDIN_TUGAS 1.pdf",
+              "mimeType": "application/pdf",
+              "size": 119350,
+              "sizeHuman": "116.6 KB",
+              "modifiedTime": "2026-10-03T18:30:34.345Z",
+              "webViewLink": "https://drive.google.com/file/d/15wda6HdqPDOCa5wxBl7lN_i7UbJxztOM/view?usp=drivesdk"
             }
           ]
         },
@@ -352,9 +370,19 @@
           "name": "Tugas Minggu 13 : Masukan PDF hasil dari Subquarry + Stored Procedure + Trigger Insert Update Delete dalam MYSQL",
           "folderId": "1yeuNvt5a8tx2pTcM7A9C0LeNGTlfRa-y",
           "webViewLink": "https://drive.google.com/drive/folders/1yeuNvt5a8tx2pTcM7A9C0LeNGTlfRa-y",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1lY_RlvTFEREFPSS7CQPjlvutE1767SnP",
+              "name": "BDL_A_Kel_1_Tugas_Ke_13.pdf",
+              "mimeType": "application/pdf",
+              "size": 670196,
+              "sizeHuman": "654.5 KB",
+              "modifiedTime": "2026-12-17T16:14:00.134Z",
+              "webViewLink": "https://drive.google.com/file/d/1lY_RlvTFEREFPSS7CQPjlvutE1767SnP/view?usp=drivesdk"
+            }
+          ]
         },
         {
           "week": 14,
@@ -776,7 +804,7 @@
       "completedTasks": 15,
       "totalTasks": 16,
       "completionPct": 93.8,
-      "totalFiles": 16,
+      "totalFiles": 17,
       "status": "Sebagian",
       "tasks": [
         {
@@ -784,7 +812,7 @@
           "name": "Tugas Minggu 1 : Installasi 4 DBMS",
           "folderId": "127aIlIYyhwT1ZKk2BxGbcZNdV6fnYQVn",
           "webViewLink": "https://drive.google.com/drive/folders/127aIlIYyhwT1ZKk2BxGbcZNdV6fnYQVn",
-          "fileCount": 2,
+          "fileCount": 3,
           "done": true,
           "files": [
             {
@@ -795,6 +823,15 @@
               "sizeHuman": "67.6 KB",
               "modifiedTime": "2026-12-17T12:42:14.163Z",
               "webViewLink": "https://drive.google.com/file/d/1OWTWhQ9xuOFUu7oZaJH4uQeXeUzeeJYP/view?usp=drivesdk"
+            },
+            {
+              "id": "1QPmFc_Gyp6iEVcvtaprMKGVVCneg5MBu",
+              "name": "Tugas Minggu ke 1 BDL A Alsenvio Akbar Krisnayana 25081010306 (2).pdf",
+              "mimeType": "application/pdf",
+              "size": 239817,
+              "sizeHuman": "234.2 KB",
+              "modifiedTime": "2026-12-17T17:04:03.997Z",
+              "webViewLink": "https://drive.google.com/file/d/1QPmFc_Gyp6iEVcvtaprMKGVVCneg5MBu/view?usp=drivesdk"
             },
             {
               "id": "1p10bESB4SWJv_gMG_NwmxyKEPWgeulKy",
@@ -1418,7 +1455,7 @@
       "completedTasks": 16,
       "totalTasks": 16,
       "completionPct": 100.0,
-      "totalFiles": 20,
+      "totalFiles": 22,
       "status": "Lengkap",
       "tasks": [
         {
@@ -1426,7 +1463,7 @@
           "name": "Tugas Minggu 1 : Installasi 4 DBMS",
           "folderId": "1IkheBvOYb6P4DtYDPumHP9TbM7ZQjXZK",
           "webViewLink": "https://drive.google.com/drive/folders/1IkheBvOYb6P4DtYDPumHP9TbM7ZQjXZK",
-          "fileCount": 2,
+          "fileCount": 3,
           "done": true,
           "files": [
             {
@@ -1446,6 +1483,15 @@
               "sizeHuman": "519.6 KB",
               "modifiedTime": "2026-12-17T12:59:39.264Z",
               "webViewLink": "https://drive.google.com/file/d/1rKxC4_asl7Jf26Vgj9-gmRDD4d4JEWC_/view?usp=drivesdk"
+            },
+            {
+              "id": "1gQ8eZSRe9IYLMtJVdbVQCqfmNmHJ84qE",
+              "name": "BDL_A_HARITS_25081010286_T1.pdf",
+              "mimeType": "application/pdf",
+              "size": 233053,
+              "sizeHuman": "227.6 KB",
+              "modifiedTime": "2026-12-17T16:56:01.241Z",
+              "webViewLink": "https://drive.google.com/file/d/1gQ8eZSRe9IYLMtJVdbVQCqfmNmHJ84qE/view?usp=drivesdk"
             }
           ]
         },
@@ -1549,17 +1595,17 @@
           "name": "Tugas Minggu 7 : Install Virtual Machine, Install MYSQL Dan Postgree Di Masing Masing OS, Terus Hubungkan Semuanya Dengan Database Yang Kita Miliki",
           "folderId": "1oZ1RLEZ2hBuIHFHBKgv7RH96Dz0wAuYN",
           "webViewLink": "https://drive.google.com/drive/folders/1oZ1RLEZ2hBuIHFHBKgv7RH96Dz0wAuYN",
-          "fileCount": 3,
+          "fileCount": 4,
           "done": true,
           "files": [
             {
-              "id": "1ejpI_O7gVmTolg1Li-ASL8CMZ6CBV1G2",
-              "name": "BDL A_25081010286_HARITS_T7.pdf",
+              "id": "1fN8piX341mI7-nb5eUmT4Q_-3fhZKKLP",
+              "name": "BDL_A_Deni Fauzatya Permana_25081010240_T7.pdf",
               "mimeType": "application/pdf",
-              "size": 764458,
-              "sizeHuman": "746.5 KB",
-              "modifiedTime": "2026-12-17T14:33:57.102Z",
-              "webViewLink": "https://drive.google.com/file/d/1ejpI_O7gVmTolg1Li-ASL8CMZ6CBV1G2/view?usp=drivesdk"
+              "size": 2304017,
+              "sizeHuman": "2.2 MB",
+              "modifiedTime": "2026-12-17T16:43:26.596Z",
+              "webViewLink": "https://drive.google.com/file/d/1fN8piX341mI7-nb5eUmT4Q_-3fhZKKLP/view?usp=drivesdk"
             },
             {
               "id": "1Go4UhAxjplOmx85ASOY4IwNfLIDWyOtH",
@@ -1569,6 +1615,15 @@
               "sizeHuman": "817.8 KB",
               "modifiedTime": "2026-12-17T13:00:02.509Z",
               "webViewLink": "https://drive.google.com/file/d/1Go4UhAxjplOmx85ASOY4IwNfLIDWyOtH/view?usp=drivesdk"
+            },
+            {
+              "id": "1ejpI_O7gVmTolg1Li-ASL8CMZ6CBV1G2",
+              "name": "BDL_A_HARITS_25081010286_T7.pdf",
+              "mimeType": "application/pdf",
+              "size": 764458,
+              "sizeHuman": "746.5 KB",
+              "modifiedTime": "2026-12-17T16:56:49.089Z",
+              "webViewLink": "https://drive.google.com/file/d/1ejpI_O7gVmTolg1Li-ASL8CMZ6CBV1G2/view?usp=drivesdk"
             },
             {
               "id": "1U7OvPi9kk7HkUgF6YARUW5rOt_CmX_Cz",
@@ -2074,38 +2129,68 @@
       "number": 7,
       "folderId": "1Qu5EySL647abhGMEx4QarUVq7CWWLOIJ",
       "webViewLink": "https://drive.google.com/drive/folders/1Qu5EySL647abhGMEx4QarUVq7CWWLOIJ",
-      "completedTasks": 0,
+      "completedTasks": 12,
       "totalTasks": 16,
-      "completionPct": 0.0,
-      "totalFiles": 0,
-      "status": "Belum",
+      "completionPct": 75.0,
+      "totalFiles": 13,
+      "status": "Sebagian",
       "tasks": [
         {
           "week": 1,
           "name": "Tugas Minggu 1 : Installasi 4 DBMS",
           "folderId": "1_Z8p7ybacBSKS7AH-qsXgV6dI3LdsQth",
           "webViewLink": "https://drive.google.com/drive/folders/1_Z8p7ybacBSKS7AH-qsXgV6dI3LdsQth",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "18Qm360KeMxyWiHMPqVMJmt4iao-fgnrN",
+              "name": "Tugas 1 Kelompok 7.pdf",
+              "mimeType": "application/pdf",
+              "size": 264217,
+              "sizeHuman": "258.0 KB",
+              "modifiedTime": "2026-12-17T17:55:11.986Z",
+              "webViewLink": "https://drive.google.com/file/d/18Qm360KeMxyWiHMPqVMJmt4iao-fgnrN/view?usp=drivesdk"
+            }
+          ]
         },
         {
           "week": 2,
           "name": "Tugas Minggu 2 : Fungsi Insert Dasar 4 DBMS",
           "folderId": "14zO2Jj1qhvzxZSIaQRAwybkeIqfQzS38",
           "webViewLink": "https://drive.google.com/drive/folders/14zO2Jj1qhvzxZSIaQRAwybkeIqfQzS38",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1rzsLBa-yHTW1C1dwByH_A1gT0EU-rB1a",
+              "name": "tugas minggu 2_kelompok7.pdf",
+              "mimeType": "application/pdf",
+              "size": 1052609,
+              "sizeHuman": "1.0 MB",
+              "modifiedTime": "2026-12-17T18:51:43.000Z",
+              "webViewLink": "https://drive.google.com/file/d/1rzsLBa-yHTW1C1dwByH_A1gT0EU-rB1a/view?usp=drivesdk"
+            }
+          ]
         },
         {
           "week": 3,
           "name": "Tugas Minggu 3 : Fungsi Aggragate 4 DBMS Dan Group By",
           "folderId": "1TRoRFg_ZiFbz8aRGYW6Sk3cQOQ703lHg",
           "webViewLink": "https://drive.google.com/drive/folders/1TRoRFg_ZiFbz8aRGYW6Sk3cQOQ703lHg",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1tDxbfZfpV7UCcVSfEqKIVxdxHzqSTkUn",
+              "name": "tugas minggu 3 kelompok 7.pdf",
+              "mimeType": "application/pdf",
+              "size": 1182796,
+              "sizeHuman": "1.1 MB",
+              "modifiedTime": "2026-12-17T19:14:15.000Z",
+              "webViewLink": "https://drive.google.com/file/d/1tDxbfZfpV7UCcVSfEqKIVxdxHzqSTkUn/view?usp=drivesdk"
+            }
+          ]
         },
         {
           "week": 4,
@@ -2121,63 +2206,142 @@
           "name": "Tugas Minggu 5 : Fungsi Bawaan 4 DBMS",
           "folderId": "1uu3C2q4_SUyiEedgJqpaUYnZddUVeRmR",
           "webViewLink": "https://drive.google.com/drive/folders/1uu3C2q4_SUyiEedgJqpaUYnZddUVeRmR",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1nkpFX7K0MDau3Yey7yOKOfd8cSVzzoZK",
+              "name": "tugas minggu 5 kelompok 7 .pdf",
+              "mimeType": "application/pdf",
+              "size": 1527572,
+              "sizeHuman": "1.5 MB",
+              "modifiedTime": "2026-12-17T19:29:17.000Z",
+              "webViewLink": "https://drive.google.com/file/d/1nkpFX7K0MDau3Yey7yOKOfd8cSVzzoZK/view?usp=drivesdk"
+            }
+          ]
         },
         {
           "week": 6,
           "name": "Tugas Minggu 6 : Fungsi Custom Dan Subquarry 4 DBMS",
           "folderId": "16lvwCvb1B18x_swZkL9AkM7cNE9hFWFO",
           "webViewLink": "https://drive.google.com/drive/folders/16lvwCvb1B18x_swZkL9AkM7cNE9hFWFO",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1akvl_cp8kzR-6E_mm1vPhw9XQPPvSx3k",
+              "name": "tugas minggu 6_kelompok 7.pdf",
+              "mimeType": "application/pdf",
+              "size": 749069,
+              "sizeHuman": "731.5 KB",
+              "modifiedTime": "2026-12-17T17:54:03.747Z",
+              "webViewLink": "https://drive.google.com/file/d/1akvl_cp8kzR-6E_mm1vPhw9XQPPvSx3k/view?usp=drivesdk"
+            }
+          ]
         },
         {
           "week": 7,
           "name": "Tugas Minggu 7 : Install Virtual Machine, Install MYSQL Dan Postgree Di Masing Masing OS, Terus Hubungkan Semuanya Dengan Database Yang Kita Miliki",
           "folderId": "1M8niKyWwzjOHjgDlYfmr_ZyATZ1CRdfw",
           "webViewLink": "https://drive.google.com/drive/folders/1M8niKyWwzjOHjgDlYfmr_ZyATZ1CRdfw",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1jurRRCFlMQ352cnFXzNhf8ldkSzKiuYo",
+              "name": "tugas minggu 7 _kel  7.pdf",
+              "mimeType": "application/pdf",
+              "size": 646636,
+              "sizeHuman": "631.5 KB",
+              "modifiedTime": "2026-12-17T17:55:22.263Z",
+              "webViewLink": "https://drive.google.com/file/d/1jurRRCFlMQ352cnFXzNhf8ldkSzKiuYo/view?usp=drivesdk"
+            }
+          ]
         },
         {
           "week": 8,
           "name": "Tugas Minggu 8 : Buat Website Aplikasi Yang Dapat Menjalankan Fungsi Database Kalian (PHP NATIVE)",
           "folderId": "14HvkKJULb1keBwz3KZNxuPHCnKGDMMuK",
           "webViewLink": "https://drive.google.com/drive/folders/14HvkKJULb1keBwz3KZNxuPHCnKGDMMuK",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1SRMsLhKE47XdzuBKKA5BDTDdUK7iseqJ",
+              "name": "tugas minggu 8 kelompok 7.pdf",
+              "mimeType": "application/pdf",
+              "size": 1291076,
+              "sizeHuman": "1.2 MB",
+              "modifiedTime": "2026-12-17T20:03:00.000Z",
+              "webViewLink": "https://drive.google.com/file/d/1SRMsLhKE47XdzuBKKA5BDTDdUK7iseqJ/view?usp=drivesdk"
+            }
+          ]
         },
         {
           "week": 9,
           "name": "Tugas Minggu 9: Tugas Paper memilih 20 jurnal",
           "folderId": "1CVllO7WiTjb8ZYM8ICCgSCKL8CQ7oKQ_",
           "webViewLink": "https://drive.google.com/drive/folders/1CVllO7WiTjb8ZYM8ICCgSCKL8CQ7oKQ_",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1y1dmDqncl96QO0h9rDUinjE0CXcC5NN0",
+              "name": "Paper_Basis Data_minggu 9.pdf",
+              "mimeType": "application/pdf",
+              "size": 673709,
+              "sizeHuman": "657.9 KB",
+              "modifiedTime": "2026-12-17T18:11:29.434Z",
+              "webViewLink": "https://drive.google.com/file/d/1y1dmDqncl96QO0h9rDUinjE0CXcC5NN0/view?usp=drivesdk"
+            }
+          ]
         },
         {
           "week": 10,
           "name": "Tugas Minggu ke 10: 100 Soal Untuk ETS dari awal materi hingga Subquerry (Dl : 19-10-2026)",
           "folderId": "11JTcguvJQv8zKnJIn1Ron2g72fEnJvWZ",
           "webViewLink": "https://drive.google.com/drive/folders/11JTcguvJQv8zKnJIn1Ron2g72fEnJvWZ",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 2,
+          "done": true,
+          "files": [
+            {
+              "id": "1P1P163kdyJLLYg_3xA6s0yDof2xaOGj9",
+              "name": "tugas minggu 10 (kuncijawaban)- kelompok 7.pdf",
+              "mimeType": "application/pdf",
+              "size": 502155,
+              "sizeHuman": "490.4 KB",
+              "modifiedTime": "2026-12-17T17:52:27.238Z",
+              "webViewLink": "https://drive.google.com/file/d/1P1P163kdyJLLYg_3xA6s0yDof2xaOGj9/view?usp=drivesdk"
+            },
+            {
+              "id": "1SCYQsyLVS7MI0hIM1OmV2kcxwHSoZU37",
+              "name": "tugas minggu 10_kelompok 7.pdf",
+              "mimeType": "application/pdf",
+              "size": 502097,
+              "sizeHuman": "490.3 KB",
+              "modifiedTime": "2026-12-17T17:51:21.686Z",
+              "webViewLink": "https://drive.google.com/file/d/1SCYQsyLVS7MI0hIM1OmV2kcxwHSoZU37/view?usp=drivesdk"
+            }
+          ]
         },
         {
           "week": 11,
           "name": "Tugas Minggu 11: 2 SubQuery Menampilkan Ranking 1, 2, 3 (tertinggi dan terendah) + contoh dengan insert loop/variasi nilai, kode untuk view tabel (generated min. 1000 data) Dan Stored Procedure",
           "folderId": "15bCLhIoGWgghQ-YibljlktQYElmdhflM",
           "webViewLink": "https://drive.google.com/drive/folders/15bCLhIoGWgghQ-YibljlktQYElmdhflM",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "103rRjP4Y-U0eRV6N_8PFWXQxNGgS83I0",
+              "name": "TugasMinggu11.pdf",
+              "mimeType": "application/pdf",
+              "size": 1047904,
+              "sizeHuman": "1023.3 KB",
+              "modifiedTime": "2026-12-17T17:44:36.010Z",
+              "webViewLink": "https://drive.google.com/file/d/103rRjP4Y-U0eRV6N_8PFWXQxNGgS83I0/view?usp=drivesdk"
+            }
+          ]
         },
         {
           "week": 12,
@@ -2193,18 +2357,38 @@
           "name": "Tugas Minggu 13 : Masukan PDF hasil dari Subquarry + Stored Procedure + Trigger Insert Update Delete dalam MYSQL",
           "folderId": "1F-Idzz19iqwsgzz5zx6C0I8XmK1iLEjp",
           "webViewLink": "https://drive.google.com/drive/folders/1F-Idzz19iqwsgzz5zx6C0I8XmK1iLEjp",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1HRH4dRGpao3frm9wg-Sdy-F8vbkxszD9",
+              "name": "tugas minggu 13_kel 7.pdf",
+              "mimeType": "application/pdf",
+              "size": 1305378,
+              "sizeHuman": "1.2 MB",
+              "modifiedTime": "2026-12-17T17:57:37.380Z",
+              "webViewLink": "https://drive.google.com/file/d/1HRH4dRGpao3frm9wg-Sdy-F8vbkxszD9/view?usp=drivesdk"
+            }
+          ]
         },
         {
           "week": 14,
           "name": "Tugas Minggu 14 : Masukan PDF hasil dari Subquarry + Stored Procedure + Trigger Insert Update Delete dalam Postgre",
           "folderId": "1S8GP1q3dzm6IeC7IaOwooGfTax3qcH6d",
           "webViewLink": "https://drive.google.com/drive/folders/1S8GP1q3dzm6IeC7IaOwooGfTax3qcH6d",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1fKFc-wcU9koUCczhJKnFEDUpuFIRFlmT",
+              "name": "tugas minggu 14_kel 7.pdf",
+              "mimeType": "application/pdf",
+              "size": 1339933,
+              "sizeHuman": "1.3 MB",
+              "modifiedTime": "2026-12-17T17:57:33.838Z",
+              "webViewLink": "https://drive.google.com/file/d/1fKFc-wcU9koUCczhJKnFEDUpuFIRFlmT/view?usp=drivesdk"
+            }
+          ]
         },
         {
           "week": 15,
@@ -3587,11 +3771,11 @@
       "number": 11,
       "folderId": "1c1hFwrJyC3sNcwkjeFHF3DXwvqr56zr-",
       "webViewLink": "https://drive.google.com/drive/folders/1c1hFwrJyC3sNcwkjeFHF3DXwvqr56zr-",
-      "completedTasks": 0,
+      "completedTasks": 13,
       "totalTasks": 16,
-      "completionPct": 0.0,
-      "totalFiles": 0,
-      "status": "Belum",
+      "completionPct": 81.2,
+      "totalFiles": 13,
+      "status": "Sebagian",
       "tasks": [
         {
           "week": 1,
@@ -3607,45 +3791,95 @@
           "name": "Tugas Minggu 2 : Fungsi Insert Dasar 4 DBMS",
           "folderId": "1QujQgDPbN3Vg3Nka4MemdsxICtIXS4tV",
           "webViewLink": "https://drive.google.com/drive/folders/1QujQgDPbN3Vg3Nka4MemdsxICtIXS4tV",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1AIPWL6aLswx_qbXlnKN7_4W8dZXkhex7",
+              "name": "BDL A SELECT,INSERT,UPDATE,DELETE kelompok 11.docx",
+              "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "size": 730080,
+              "sizeHuman": "713.0 KB",
+              "modifiedTime": "2026-11-10T15:22:52.096Z",
+              "webViewLink": "https://docs.google.com/document/d/1AIPWL6aLswx_qbXlnKN7_4W8dZXkhex7/edit?usp=drivesdk&rtpof=true&sd=true"
+            }
+          ]
         },
         {
           "week": 3,
           "name": "Tugas Minggu 3 : Fungsi Aggragate 4 DBMS Dan Group By",
           "folderId": "1OoY15A_yMeI_QW6OyWtrxYEFLtBE1BLc",
           "webViewLink": "https://drive.google.com/drive/folders/1OoY15A_yMeI_QW6OyWtrxYEFLtBE1BLc",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1fDU8JtLhLjgDHFzjSJAl8VH2VMO1Psbq",
+              "name": "BDL A AVG Group By kelompok 11.docx",
+              "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "size": 709713,
+              "sizeHuman": "693.1 KB",
+              "modifiedTime": "2026-12-17T16:58:44.800Z",
+              "webViewLink": "https://docs.google.com/document/d/1fDU8JtLhLjgDHFzjSJAl8VH2VMO1Psbq/edit?usp=drivesdk&rtpof=true&sd=true"
+            }
+          ]
         },
         {
           "week": 4,
           "name": "Tugas Minggu 4 : 100 Soal dan Kuncinya",
           "folderId": "1Fokri_8m1Lfa4sagi0LBK53izE2TwmP1",
           "webViewLink": "https://drive.google.com/drive/folders/1Fokri_8m1Lfa4sagi0LBK53izE2TwmP1",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1hmySlSD6MUgEgfoxI2m8R6_ZpZi5YtZL",
+              "name": "KUIS kelompok 11.docx",
+              "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "size": 290140,
+              "sizeHuman": "283.3 KB",
+              "modifiedTime": "2026-12-17T16:55:31.703Z",
+              "webViewLink": "https://docs.google.com/document/d/1hmySlSD6MUgEgfoxI2m8R6_ZpZi5YtZL/edit?usp=drivesdk&rtpof=true&sd=true"
+            }
+          ]
         },
         {
           "week": 5,
           "name": "Tugas Minggu 5 : Fungsi Bawaan 4 DBMS",
           "folderId": "1GFu-ORsaPNclk1dNp3KxRigZQmIQcgb2",
           "webViewLink": "https://drive.google.com/drive/folders/1GFu-ORsaPNclk1dNp3KxRigZQmIQcgb2",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1heM7aI-GtpvcylMlNzvhJuKPAqTpK637",
+              "name": "BDL A fungsi bawaan kelompok 11.docx",
+              "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "size": 703666,
+              "sizeHuman": "687.2 KB",
+              "modifiedTime": "2026-12-17T16:57:43.766Z",
+              "webViewLink": "https://docs.google.com/document/d/1heM7aI-GtpvcylMlNzvhJuKPAqTpK637/edit?usp=drivesdk&rtpof=true&sd=true"
+            }
+          ]
         },
         {
           "week": 6,
           "name": "Tugas Minggu 6 : Fungsi Custom Dan Subquarry 4 DBMS",
           "folderId": "1VA3-y6qJC909Ixfr3xbP-nV8eiQdIHi8",
           "webViewLink": "https://drive.google.com/drive/folders/1VA3-y6qJC909Ixfr3xbP-nV8eiQdIHi8",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1-6POjGZXogM8_qkaINdYre27V85WjHqd",
+              "name": "BDL A Fungsi custom kelompok 11.docx",
+              "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "size": 730574,
+              "sizeHuman": "713.5 KB",
+              "modifiedTime": "2026-11-10T15:37:41.100Z",
+              "webViewLink": "https://docs.google.com/document/d/1-6POjGZXogM8_qkaINdYre27V85WjHqd/edit?usp=drivesdk&rtpof=true&sd=true"
+            }
+          ]
         },
         {
           "week": 7,
@@ -3670,72 +3904,152 @@
           "name": "Tugas Minggu 9: Tugas Paper memilih 20 jurnal",
           "folderId": "1_u8yGINVOmMkTHR54yv_qCvGe9LgKce3",
           "webViewLink": "https://drive.google.com/drive/folders/1_u8yGINVOmMkTHR54yv_qCvGe9LgKce3",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1ldZ5cYny0wB-Cs9mkGUHhGDgO-aOQC9l",
+              "name": "Paper kelompok 11 BDL.docx",
+              "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "size": 724921,
+              "sizeHuman": "707.9 KB",
+              "modifiedTime": "2026-12-17T17:07:02.667Z",
+              "webViewLink": "https://docs.google.com/document/d/1ldZ5cYny0wB-Cs9mkGUHhGDgO-aOQC9l/edit?usp=drivesdk&rtpof=true&sd=true"
+            }
+          ]
         },
         {
           "week": 10,
           "name": "Tugas Minggu ke 10: 100 Soal Untuk ETS dari awal materi hingga Subquerry (Dl : 19-10-2026)",
           "folderId": "1qSDotEZGbWz1_QockG8y9YNHVCItkwlD",
           "webViewLink": "https://drive.google.com/drive/folders/1qSDotEZGbWz1_QockG8y9YNHVCItkwlD",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1tAZ2lTTCyg9Nvs4oyOaqGH-7PO-TW1V0",
+              "name": "soal 100 ETS kelompok 11.docx",
+              "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "size": 721947,
+              "sizeHuman": "705.0 KB",
+              "modifiedTime": "2026-12-17T16:56:43.789Z",
+              "webViewLink": "https://docs.google.com/document/d/1tAZ2lTTCyg9Nvs4oyOaqGH-7PO-TW1V0/edit?usp=drivesdk&rtpof=true&sd=true"
+            }
+          ]
         },
         {
           "week": 11,
           "name": "Tugas Minggu 11: 2 SubQuery Menampilkan Ranking 1, 2, 3 (tertinggi dan terendah) + contoh dengan insert loop/variasi nilai, kode untuk view tabel (generated min. 1000 data) Dan Stored Procedure",
           "folderId": "1ISU7Lg40b_BxCU8RIXsxX0ukU0MvDXoo",
           "webViewLink": "https://drive.google.com/drive/folders/1ISU7Lg40b_BxCU8RIXsxX0ukU0MvDXoo",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "18qN0k7Byrr3tdFppLjKVB-bQjc0LhefX",
+              "name": "Laporan_Praktikum_Minggu_11_Kelompok_11-1.docx",
+              "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "size": 704161,
+              "sizeHuman": "687.7 KB",
+              "modifiedTime": "2026-12-17T18:24:55.478Z",
+              "webViewLink": "https://docs.google.com/document/d/18qN0k7Byrr3tdFppLjKVB-bQjc0LhefX/edit?usp=drivesdk&rtpof=true&sd=true"
+            }
+          ]
         },
         {
           "week": 12,
           "name": "Tugas Minggu 12 : Pengumpulan Trigger After Insert",
           "folderId": "1FJI5kA0_7fEeoLqOLp75N_kmhfh4mDy9",
           "webViewLink": "https://drive.google.com/drive/folders/1FJI5kA0_7fEeoLqOLp75N_kmhfh4mDy9",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1MUmVgGKXOqyVTNlsIcDylpLXnPWtURif",
+              "name": "Laporan_Praktikum_Minggu_12_Kelompok_11-1.docx",
+              "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "size": 703819,
+              "sizeHuman": "687.3 KB",
+              "modifiedTime": "2026-12-17T18:25:06.943Z",
+              "webViewLink": "https://docs.google.com/document/d/1MUmVgGKXOqyVTNlsIcDylpLXnPWtURif/edit?usp=drivesdk&rtpof=true&sd=true"
+            }
+          ]
         },
         {
           "week": 13,
           "name": "Tugas Minggu 13 : Masukan PDF hasil dari Subquarry + Stored Procedure + Trigger Insert Update Delete dalam MYSQL",
           "folderId": "1rxln5q4u8jN-BRdXyuDIDxAfpeogWEdG",
           "webViewLink": "https://drive.google.com/drive/folders/1rxln5q4u8jN-BRdXyuDIDxAfpeogWEdG",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1wRlbKhv7rOqf0vq7tuNluXVY5AQW5O8h",
+              "name": "Laporan_Praktikum_Minggu_13_Kelompok_11-1.docx",
+              "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "size": 705735,
+              "sizeHuman": "689.2 KB",
+              "modifiedTime": "2026-12-17T18:25:19.316Z",
+              "webViewLink": "https://docs.google.com/document/d/1wRlbKhv7rOqf0vq7tuNluXVY5AQW5O8h/edit?usp=drivesdk&rtpof=true&sd=true"
+            }
+          ]
         },
         {
           "week": 14,
           "name": "Tugas Minggu 14 : Masukan PDF hasil dari Subquarry + Stored Procedure + Trigger Insert Update Delete dalam Postgre",
           "folderId": "1dLs85OOkLe9HJVAPlIkEZC-tXXyf1Sr7",
           "webViewLink": "https://drive.google.com/drive/folders/1dLs85OOkLe9HJVAPlIkEZC-tXXyf1Sr7",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1hyzkcK7V_0g7aIqJCT0QrFCKBj4ZQlUD",
+              "name": "Laporan_Praktikum_Minggu_14_Kelompok_11-1.docx",
+              "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "size": 706803,
+              "sizeHuman": "690.2 KB",
+              "modifiedTime": "2026-12-17T18:25:29.958Z",
+              "webViewLink": "https://docs.google.com/document/d/1hyzkcK7V_0g7aIqJCT0QrFCKBj4ZQlUD/edit?usp=drivesdk&rtpof=true&sd=true"
+            }
+          ]
         },
         {
           "week": 15,
           "name": "Tugas Minggu 15 : Masukan PDF hasil dari Subquarry + Stored Procedure + Trigger Insert Update Delete dalam SQL Server",
           "folderId": "1o25UjJlH2X0G6ItFE4_HoPVWvTNexd4F",
           "webViewLink": "https://drive.google.com/drive/folders/1o25UjJlH2X0G6ItFE4_HoPVWvTNexd4F",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1E1cyeYNNtZYScbKiFk78izt2dHwQ_HJX",
+              "name": "Laporan_Praktikum_Minggu_15_Kelompok_11-1.docx",
+              "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "size": 706623,
+              "sizeHuman": "690.1 KB",
+              "modifiedTime": "2026-12-17T18:25:42.119Z",
+              "webViewLink": "https://docs.google.com/document/d/1E1cyeYNNtZYScbKiFk78izt2dHwQ_HJX/edit?usp=drivesdk&rtpof=true&sd=true"
+            }
+          ]
         },
         {
           "week": 16,
           "name": "Tugas Minggu 16 : Masukan PDF hasil dari Subquarry + Stored Procedure + Trigger Insert Update Delete dalam Oracle SQL",
           "folderId": "1VejthPLnBevDpxMvvSXRuOcChVtFmJEw",
           "webViewLink": "https://drive.google.com/drive/folders/1VejthPLnBevDpxMvvSXRuOcChVtFmJEw",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1kLpww_K8W-5s5HyZsCiSlggd-RR9z5MT",
+              "name": "Laporan_Praktikum_Minggu_16_Kelompok_11-1.docx",
+              "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "size": 706523,
+              "sizeHuman": "690.0 KB",
+              "modifiedTime": "2026-12-17T18:25:51.572Z",
+              "webViewLink": "https://docs.google.com/document/d/1kLpww_K8W-5s5HyZsCiSlggd-RR9z5MT/edit?usp=drivesdk&rtpof=true&sd=true"
+            }
+          ]
         }
       ]
     },
