@@ -3,8 +3,11 @@ declare(strict_types=1);
 
 const DRIVE_FOLDER_MIME = 'application/vnd.google-apps.folder';
 const DEFAULT_DRIVE_FOLDER_ID = '1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8';
+const MEMBERS_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1SQl80dggK9bG4fnfzfxFel5_k56zCO28-Zp3evK5TsY/export?format=csv&gid=0';
 const LIVE_CACHE_FILE = '/tmp/rekap_live_cache.json';
+const MEMBERS_CACHE_FILE = '/tmp/rekap_members_cache.json';
 const LIVE_CACHE_TTL_SECONDS = 15;
+const MEMBERS_CACHE_TTL_SECONDS = 60;
 
 function driveNaturalSort(array &$items, string $key = 'name'): void
 {
@@ -318,6 +321,119 @@ function scanDriveLive(string $folderId, string $apiKey, int $minFiles = 1): ?ar
     ];
 }
 
+function cleanScholarUrl(string $raw): array
+{
+    $url = trim($raw);
+    if ($url === '') {
+        return ['url' => '', 'valid' => false, 'note' => 'Kosong'];
+    }
+    // Fix broken markdown link like url](url)
+    if (preg_match('/^(https?:\/\/[^\s\]]+)/i', $url, $m)) {
+        $url = $m[1];
+    }
+    // Fix common typo cholar.google -> scholar.google
+    $url = preg_replace('/^https?:\/\/cholar\.google\./i', 'https://scholar.google.', $url);
+    $valid = (bool) preg_match('/[?&]user=[^&\s]+/i', $url);
+    $note = $valid ? 'Valid' : (stripos($url, 'new_profile') !== false ? 'Belum buat profil' : 'Bukan link profil');
+    return ['url' => $url, 'valid' => $valid, 'note' => $note];
+}
+
+function getMembersList(): array
+{
+    if (file_exists(MEMBERS_CACHE_FILE) && (time() - (int) filemtime(MEMBERS_CACHE_FILE)) < MEMBERS_CACHE_TTL_SECONDS) {
+        $cached = json_decode((string) file_get_contents(MEMBERS_CACHE_FILE), true);
+        if (is_array($cached)) {
+            return $cached;
+        }
+    }
+
+    if (function_exists('curl_init')) {
+        $ch = curl_init(MEMBERS_SHEET_CSV_URL);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_TIMEOUT => 8,
+            CURLOPT_SSL_VERIFYPEER => true,
+        ]);
+        $csv = curl_exec($ch);
+        $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        if ($csv !== false && $code >= 200 && $code < 300 && stripos($csv, 'KELOMPOK') !== false) {
+            $lines = preg_split('/\r\n|\r|\n/', trim($csv));
+            $members = [];
+            foreach ($lines as $idx => $line) {
+                if ($idx === 0 || trim($line) === '') {
+                    continue;
+                }
+                $cols = str_getcsv($line);
+                $nama = trim((string) ($cols[2] ?? ''));
+                if ($nama === '') {
+                    continue;
+                }
+                $kelRaw = trim((string) ($cols[1] ?? ''));
+                $kelNum = is_numeric($kelRaw) ? (int) $kelRaw : null;
+                $scholarInfo = cleanScholarUrl((string) ($cols[6] ?? ''));
+                $members[] = [
+                    'no' => is_numeric($cols[0] ?? '') ? (int) $cols[0] : count($members) + 1,
+                    'kelompok' => $kelNum,
+                    'nama' => $nama,
+                    'npm' => trim((string) ($cols[3] ?? '')),
+                    'scholar' => $scholarInfo['url'],
+                    'scholarValid' => $scholarInfo['valid'],
+                    'scholarNote' => $scholarInfo['note'],
+                ];
+            }
+            if (!empty($members)) {
+                @file_put_contents(MEMBERS_CACHE_FILE, json_encode($members, JSON_UNESCAPED_UNICODE));
+                return $members;
+            }
+        }
+    }
+
+    $fallbackPath = __DIR__ . '/../data/members.json';
+    if (file_exists($fallbackPath)) {
+        $decoded = json_decode((string) file_get_contents($fallbackPath), true);
+        if (is_array($decoded)) {
+            return array_map(static function (array $m): array {
+                $scholarInfo = cleanScholarUrl((string) ($m['scholar'] ?? ''));
+                $m['scholar'] = $scholarInfo['url'];
+                $m['scholarValid'] = $scholarInfo['valid'];
+                $m['scholarNote'] = $scholarInfo['note'];
+                return $m;
+            }, $decoded);
+        }
+    }
+
+    return [];
+}
+
+function attachMembersToPayload(array $payload): array
+{
+    $members = getMembersList();
+    $byGroup = [];
+    $unassigned = [];
+
+    foreach ($members as $m) {
+        if ($m['kelompok'] !== null) {
+            $byGroup[$m['kelompok']][] = $m;
+        } else {
+            $unassigned[] = $m;
+        }
+    }
+
+    foreach ($payload['groups'] as &$g) {
+        $num = $g['number'] ?? null;
+        $g['members'] = ($num !== null && isset($byGroup[$num])) ? $byGroup[$num] : [];
+    }
+    unset($g);
+
+    $payload['members'] = $members;
+    $payload['unassignedMembers'] = $unassigned;
+    $payload['summary']['totalMembers'] = count($members);
+    return $payload;
+}
+
 function getRekapPayload(bool $forceRefresh = false): ?array
 {
     $apiKey = trim((string) (getenv('GOOGLE_API_KEY') ?: ''));
@@ -330,7 +446,7 @@ function getRekapPayload(bool $forceRefresh = false): ?array
             if ($age < LIVE_CACHE_TTL_SECONDS) {
                 $cached = json_decode((string) file_get_contents(LIVE_CACHE_FILE), true);
                 if (is_array($cached)) {
-                    return $cached;
+                    return attachMembersToPayload($cached);
                 }
             }
         }
@@ -338,7 +454,7 @@ function getRekapPayload(bool $forceRefresh = false): ?array
         $live = scanDriveLive($folderId, $apiKey, $minFiles);
         if ($live !== null) {
             @file_put_contents(LIVE_CACHE_FILE, json_encode($live, JSON_UNESCAPED_UNICODE));
-            return $live;
+            return attachMembersToPayload($live);
         }
     }
 
@@ -346,7 +462,7 @@ function getRekapPayload(bool $forceRefresh = false): ?array
     if (file_exists($jsonPath)) {
         $decoded = json_decode((string) file_get_contents($jsonPath), true);
         if (is_array($decoded)) {
-            return $decoded;
+            return attachMembersToPayload($decoded);
         }
     }
 

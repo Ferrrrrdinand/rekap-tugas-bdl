@@ -122,6 +122,21 @@ foreach ($groups as $g) {
     $matrixRows[] = $row;
 }
 
+// Sheet 3: Anggota & Google Scholar
+$memberRows = [
+    ['No', 'Kelompok', 'Nama Anggota', 'NPM', 'Google Scholar', 'Status Link Scholar'],
+];
+foreach ($data['members'] ?? [] as $m) {
+    $memberRows[] = [
+        (int) ($m['no'] ?? 0),
+        $m['kelompok'] !== null ? 'Kelompok ' . $m['kelompok'] : 'Belum Ada Kelompok',
+        $m['nama'] ?? '',
+        $m['npm'] ?? '',
+        $m['scholar'] ?? '',
+        $m['scholarNote'] ?? '',
+    ];
+}
+
 $tmpFile = tempnam(sys_get_temp_dir(), 'rekap_xlsx_');
 $zip = new ZipArchive();
 if ($zip->open($tmpFile, ZipArchive::OVERWRITE) !== true) {
@@ -137,6 +152,7 @@ $zip->addFromString('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8"
     . '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
     . '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
     . '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+    . '<Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
     . '</Types>');
 
 $zip->addFromString('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
@@ -150,16 +166,19 @@ $zip->addFromString('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" sta
     . '<sheets>'
     . '<sheet name="Ringkasan Kelompok" sheetId="1" r:id="rId1"/>'
     . '<sheet name="Matriks Tugas" sheetId="2" r:id="rId2"/>'
+    . '<sheet name="Anggota &amp; Scholar" sheetId="3" r:id="rId3"/>'
     . '</sheets></workbook>');
 
 $zip->addFromString('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     . '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
     . '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'
     . '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>'
+    . '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/>'
     . '</Relationships>');
 
 $zip->addFromString('xl/worksheets/sheet1.xml', buildSheetXml($summaryRows));
 $zip->addFromString('xl/worksheets/sheet2.xml', buildSheetXml($matrixRows));
+$zip->addFromString('xl/worksheets/sheet3.xml', buildSheetXml($memberRows));
 $zip->close();
 
 $suffix = $statusFilter !== '' ? '_' . strtolower($statusFilter) : '';
