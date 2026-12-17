@@ -276,6 +276,7 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
     .cell-done { background: var(--green-bg); color: var(--green-text); }
     .cell-partial { background: var(--amber-bg); color: var(--amber-text); }
     .cell-todo { background: var(--red-bg); color: var(--red-text); }
+    .cell-late { box-shadow: inset 0 0 0 2px #dc2626; }
     .badge {
       display: inline-block;
       padding: 3px 10px;
@@ -286,6 +287,31 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
     .badge-Lengkap { background: var(--green-bg); color: var(--green-text); }
     .badge-Sebagian { background: var(--amber-bg); color: var(--amber-text); }
     .badge-Belum { background: var(--red-bg); color: var(--red-text); }
+    .badge-Late { background: #dc2626; color: #ffffff; }
+    .deadline-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+    .deadline-card.past {
+      border-color: #fca5a5;
+      background: #fef2f2;
+      color: #991b1b;
+    }
+    .countdown-timer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
 
     .progress-wrap {
       display: flex;
@@ -404,6 +430,16 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
     <?php endif; ?>
 
     <?php if ($data !== null): ?>
+      <div class="deadline-card" id="deadlineCard">
+        <div>
+          <strong id="deadlineHeading">Batas Waktu Pengumpulan: <?= e($meta['deadlineDisplay'] ?? '20 Des 2026, 23:59:59 WIB') ?></strong>
+          <div style="font-size:0.84rem;opacity:0.9;" id="deadlineSub">
+            Setelah deadline, pengumpulan tetap diterima dengan tanda merah <strong>Terlambat</strong>.
+          </div>
+        </div>
+        <div class="countdown-timer" id="countdownTimer">Menghitung...</div>
+      </div>
+
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-label">Total Kelompok</div>
@@ -497,14 +533,18 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
                   <?php
                     $isIndv = !empty($t['isIndividual']) && isset($t['membersTotal']) && (int) $t['membersTotal'] > 0;
                     $cellCls = !empty($t['done']) ? 'cell-done' : (!empty($t['partial']) ? 'cell-partial' : 'cell-todo');
+                    if (!empty($t['hasLate'])) {
+                        $cellCls .= ' cell-late';
+                    }
+                    $lateMark = !empty($t['hasLate']) ? ' ⚠' : '';
                     if ($isIndv) {
                         $mDone = (int) ($t['membersDone'] ?? 0);
                         $mTot = (int) $t['membersTotal'];
-                        $cellLabel = !empty($t['done']) ? "✓ {$mDone}/{$mTot}" : (!empty($t['partial']) ? "{$mDone}/{$mTot}" : "✕ 0/{$mTot}");
-                        $cellTitle = $t['name'] . " ({$mDone}/{$mTot} anggota, {$t['fileCount']} file)";
+                        $cellLabel = (!empty($t['done']) ? "✓ {$mDone}/{$mTot}" : (!empty($t['partial']) ? "{$mDone}/{$mTot}" : "✕ 0/{$mTot}")) . $lateMark;
+                        $cellTitle = $t['name'] . " ({$mDone}/{$mTot} anggota, {$t['fileCount']} file)" . (!empty($t['hasLate']) ? ' — ADA KETERLAMBATAN' : '');
                     } else {
-                        $cellLabel = !empty($t['done']) ? '✓ ' . (int) $t['fileCount'] : '✕';
-                        $cellTitle = $t['name'] . " ({$t['fileCount']} file)";
+                        $cellLabel = (!empty($t['done']) ? '✓ ' . (int) $t['fileCount'] : '✕') . $lateMark;
+                        $cellTitle = $t['name'] . " ({$t['fileCount']} file)" . (!empty($t['hasLate']) ? ' — TERLAMBAT' : '');
                     }
                   ?>
                   <td>
@@ -528,6 +568,9 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
                 </td>
                 <td>
                   <span class="badge badge-<?= e($g['status']) ?>"><?= e($g['status']) ?></span>
+                  <?php if (!empty($g['hasLate'])): ?>
+                    <span class="badge badge-Late" style="margin-left:4px;">Terlambat</span>
+                  <?php endif; ?>
                 </td>
               </tr>
             <?php endforeach; ?>
@@ -577,10 +620,16 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
                     <td style="text-align:center;"><?= e($m['npm'] ?? '') ?></td>
                     <td style="text-align:center;">
                       <span class="badge <?= $m1Ok ? 'badge-Lengkap' : 'badge-Belum' ?>"><?= $m1Ok ? 'Sudah' : 'Belum' ?></span>
+                      <?php if (!empty($m['m1Late'])): ?>
+                        <span class="badge badge-Late" style="margin-left:4px;">Terlambat</span>
+                      <?php endif; ?>
                     </td>
                     <td style="text-align:center;font-weight:600;"><?= (int) ($m['completedTasks'] ?? 0) ?>/<?= (int) ($m['totalTasks'] ?? 16) ?></td>
                     <td style="text-align:center;">
                       <span class="badge badge-<?= e($mStatus) ?>"><?= e($mStatus) ?></span>
+                      <?php if (!empty($m['hasLate'])): ?>
+                        <span class="badge badge-Late" style="margin-left:4px;">Terlambat</span>
+                      <?php endif; ?>
                     </td>
                     <td style="text-align:left;">
                       <?php if (!empty($m['scholar'])): ?>
@@ -681,11 +730,11 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
         html += `<ul class="file-list">`;
         group.members.forEach(m => {
           const badge = m.m1Done
-            ? `<span class="badge badge-Lengkap">Sudah</span>`
+            ? `<span class="badge badge-Lengkap">Sudah</span>${m.m1Late ? ' <span class="badge badge-Late">Terlambat</span>' : ''}`
             : `<span class="badge badge-Belum">Belum</span>`;
           html += `<li class="file-item">
             <div><strong>${escapeHtml(m.nama)}</strong><div style="font-size:0.78rem;color:#64748b;">NPM: ${escapeHtml(m.npm || '-')}</div></div>
-            ${badge}
+            <div>${badge}</div>
           </li>`;
         });
         html += `</ul>`;
@@ -696,8 +745,10 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       } else {
         html += `<ul class="file-list">`;
         task.files.forEach(f => {
+          const lateTag = f.isLate ? `<span class="badge badge-Late" style="margin-left:6px;">TERLAMBAT</span>` : '';
+          const timeInfo = f.modifiedDisplay ? `<div style="font-size:0.76rem;color:#64748b;">Diupload: ${escapeHtml(f.modifiedDisplay)}</div>` : '';
           html += `<li class="file-item">
-            <a href="${escapeHtml(f.webViewLink || task.webViewLink)}" target="_blank" rel="noopener">${escapeHtml(f.name)}</a>
+            <div><a href="${escapeHtml(f.webViewLink || task.webViewLink)}" target="_blank" rel="noopener">${escapeHtml(f.name)}</a>${lateTag}${timeInfo}</div>
             <span class="file-size">${escapeHtml(f.sizeHuman || '-')}</span>
           </li>`;
         });
@@ -734,16 +785,17 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       html += `<h4 style="margin:14px 0 8px;font-size:0.95rem;">Daftar Tugas Mingguan</h4>`;
       html += `<ul class="file-list">`;
       group.tasks.forEach(t => {
-        const badge = t.done
+        const lateTag = t.hasLate ? ` <span class="badge badge-Late">Terlambat</span>` : '';
+        const badge = (t.done
           ? `<span class="badge badge-Lengkap">Sudah (${t.isIndividual && t.membersTotal ? t.membersDone + '/' + t.membersTotal : t.fileCount})</span>`
           : (t.partial
               ? `<span class="badge badge-Sebagian">Sebagian (${t.membersDone}/${t.membersTotal})</span>`
-              : `<span class="badge badge-Belum">Belum</span>`);
+              : `<span class="badge badge-Belum">Belum</span>`)) + lateTag;
         html += `<li class="file-item" style="cursor:pointer" onclick="openTaskModal('${escapeHtml(group.name)}', ${t.week})">
           <div>
             <strong>M${t.week}</strong>: ${escapeHtml(t.name)}
           </div>
-          ${badge}
+          <div>${badge}</div>
         </li>`;
       });
       html += `</ul>`;
@@ -805,13 +857,14 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
         tbody.innerHTML = groups.map(g => {
           const taskCells = (g.tasks || []).map(t => {
             const isIndv = t.isIndividual && t.membersTotal > 0;
-            const cls = t.done ? 'cell-done' : (t.partial ? 'cell-partial' : 'cell-todo');
-            const label = isIndv
+            const cls = (t.done ? 'cell-done' : (t.partial ? 'cell-partial' : 'cell-todo')) + (t.hasLate ? ' cell-late' : '');
+            const lateMark = t.hasLate ? ' ⚠' : '';
+            const label = (isIndv
               ? (t.done ? `✓ ${t.membersDone}/${t.membersTotal}` : (t.partial ? `${t.membersDone}/${t.membersTotal}` : `✕ 0/${t.membersTotal}`))
-              : (t.done ? `✓ ${t.fileCount}` : '✕');
-            const title = isIndv
+              : (t.done ? `✓ ${t.fileCount}` : '✕')) + lateMark;
+            const title = (isIndv
               ? `${t.name} (${t.membersDone}/${t.membersTotal} anggota, ${t.fileCount} file)`
-              : `${t.name} (${t.fileCount} file)`;
+              : `${t.name} (${t.fileCount} file)`) + (t.hasLate ? ' — ADA KETERLAMBATAN' : '');
             return `
               <td>
                 <button
@@ -837,7 +890,10 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
                   <span>${g.completedTasks}/${g.totalTasks}</span>
                 </div>
               </td>
-              <td><span class="badge badge-${escapeHtml(g.status)}">${escapeHtml(g.status)}</span></td>
+              <td>
+                <span class="badge badge-${escapeHtml(g.status)}">${escapeHtml(g.status)}</span>
+                ${g.hasLate ? '<span class="badge badge-Late" style="margin-left:4px;">Terlambat</span>' : ''}
+              </td>
             </tr>
           `;
         }).join('');
@@ -868,6 +924,35 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       });
     }
 
+    function updateCountdown() {
+      const card = document.getElementById('deadlineCard');
+      const timerEl = document.getElementById('countdownTimer');
+      const headingEl = document.getElementById('deadlineHeading');
+      if (!card || !timerEl || !REKAP_DATA) return;
+
+      const deadlineIso = (REKAP_DATA.meta && REKAP_DATA.meta.deadlineIso) || '2026-12-20T23:59:59+07:00';
+      const targetMs = Date.parse(deadlineIso);
+      const diffMs = targetMs - Date.now();
+
+      if (diffMs <= 0) {
+        card.classList.add('past');
+        if (headingEl) headingEl.textContent = 'DEADLINE TERLEWAT (' + ((REKAP_DATA.meta && REKAP_DATA.meta.deadlineDisplay) || '20 Des 2026, 23:59:59 WIB') + ')';
+        timerEl.textContent = 'TERLAMBAT';
+        return;
+      }
+
+      card.classList.remove('past');
+      const totalSec = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = n => String(n).padStart(2, '0');
+      timerEl.textContent = `${days}h : ${pad(hours)}j : ${pad(mins)}m : ${pad(secs)}d`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
     setInterval(refreshData, 5000);
   </script>
 </body>

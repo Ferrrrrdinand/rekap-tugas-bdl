@@ -8,6 +8,8 @@ const LIVE_CACHE_FILE = '/tmp/rekap_live_cache.json';
 const MEMBERS_CACHE_FILE = '/tmp/rekap_members_cache_v5.json';
 const LIVE_CACHE_TTL_SECONDS = 15;
 const MEMBERS_CACHE_TTL_SECONDS = 60;
+const DEFAULT_DEADLINE_ISO = '2026-12-20T23:59:59+07:00';
+const DEADLINE_DISPLAY = '20 Des 2026, 23:59:59 WIB';
 
 function driveNaturalSort(array &$items, string $key = 'name'): void
 {
@@ -526,14 +528,47 @@ function attachMembersToPayload(array $payload): array
         }
     }
 
+    $deadlineIso = trim((string) (getenv('DEADLINE_ISO') ?: DEFAULT_DEADLINE_ISO));
+    $deadlineTs = strtotime($deadlineIso) ?: strtotime(DEFAULT_DEADLINE_ISO);
+    $tzWib = new DateTimeZone('Asia/Jakarta');
+
     $lengkapCount = 0;
     $sebagianCount = 0;
     $belumCount = 0;
+    $lateGroupsCount = 0;
     $updatedMembersByNo = [];
 
     foreach ($payload['groups'] as &$g) {
         $num = $g['number'] ?? null;
         $gMembers = ($num !== null && isset($byGroup[$num])) ? $byGroup[$num] : [];
+
+        // Evaluate per-file lateness against deadline
+        $lateFilesByName = [];
+        foreach ($g['tasks'] as &$t) {
+            $tLateCount = 0;
+            if (!empty($t['files']) && is_array($t['files'])) {
+                foreach ($t['files'] as &$f) {
+                    $modRaw = (string) ($f['modifiedTime'] ?? '');
+                    $modTs = $modRaw !== '' ? strtotime($modRaw) : false;
+                    $isLate = ($modTs !== false && $modTs > $deadlineTs);
+                    $f['isLate'] = $isLate;
+                    if ($modTs !== false) {
+                        $dt = (new DateTimeImmutable('@' . $modTs))->setTimezone($tzWib);
+                        $f['modifiedDisplay'] = $dt->format('d M Y, H:i') . ' WIB';
+                    } else {
+                        $f['modifiedDisplay'] = '-';
+                    }
+                    if ($isLate) {
+                        $tLateCount++;
+                        $lateFilesByName[(string) ($f['name'] ?? '')] = true;
+                    }
+                }
+                unset($f);
+            }
+            $t['lateCount'] = $tLateCount;
+            $t['hasLate'] = $tLateCount > 0;
+        }
+        unset($t);
 
         // M1 is individual: check each member against files in Tugas Minggu 1
         $m1Files = [];
@@ -549,6 +584,14 @@ function attachMembersToPayload(array $payload): array
             $matchedM1 = matchMemberInFiles($m, $m1Files);
             $m['m1Done'] = !empty($matchedM1);
             $m['m1Files'] = $matchedM1;
+            $m1Late = false;
+            foreach ($matchedM1 as $mfName) {
+                if (!empty($lateFilesByName[$mfName])) {
+                    $m1Late = true;
+                    break;
+                }
+            }
+            $m['m1Late'] = $m1Late;
             if ($m['m1Done']) {
                 $m1DoneMembers++;
             }
@@ -556,18 +599,23 @@ function attachMembersToPayload(array $payload): array
             // Build per-member checklist for M1..M16 (M1 = individual, M2..M16 = group)
             $tasksDone = [];
             $mCompleted = 0;
+            $mHasLate = $m1Late;
             foreach ($g['tasks'] as $t) {
                 $w = (int) ($t['week'] ?? 0);
                 $isDone = ($w === 1) ? $m['m1Done'] : !empty($t['done']);
                 $tasksDone[$w] = $isDone;
                 if ($isDone) {
                     $mCompleted++;
+                    if ($w > 1 && !empty($t['hasLate'])) {
+                        $mHasLate = true;
+                    }
                 }
             }
             $totalT = count($g['tasks']);
             $m['tasksDone'] = $tasksDone;
             $m['completedTasks'] = $mCompleted;
             $m['totalTasks'] = $totalT;
+            $m['hasLate'] = $mHasLate;
             $m['status'] = ($totalT > 0 && $mCompleted >= $totalT) ? 'Lengkap' : ($mCompleted > 0 ? 'Sebagian' : 'Belum');
             $updatedMembersByNo[$m['no'] . '|' . $m['nama']] = $m;
         }
@@ -575,6 +623,7 @@ function attachMembersToPayload(array $payload): array
 
         // Update M1 task status on the group based on individual member completion
         $completedGroupTasks = 0;
+        $lateTasks = 0;
         $membersTotal = count($gMembers);
         foreach ($g['tasks'] as &$t) {
             if ((int) ($t['week'] ?? 0) === 1) {
@@ -594,6 +643,9 @@ function attachMembersToPayload(array $payload): array
             if (!empty($t['done'])) {
                 $completedGroupTasks++;
             }
+            if (!empty($t['hasLate'])) {
+                $lateTasks++;
+            }
         }
         unset($t);
 
@@ -602,6 +654,11 @@ function attachMembersToPayload(array $payload): array
         $g['completedTasks'] = $completedGroupTasks;
         $g['totalTasks'] = $totalTasks;
         $g['completionPct'] = $totalTasks > 0 ? round(($completedGroupTasks / $totalTasks) * 100, 1) : 0.0;
+        $g['lateTasks'] = $lateTasks;
+        $g['hasLate'] = $lateTasks > 0;
+        if ($g['hasLate']) {
+            $lateGroupsCount++;
+        }
         $g['status'] = ($totalTasks > 0 && $completedGroupTasks >= $totalTasks)
             ? 'Lengkap'
             : ($completedGroupTasks > 0 || $m1DoneMembers > 0 ? 'Sebagian' : 'Belum');
@@ -624,21 +681,27 @@ function attachMembersToPayload(array $payload): array
             $m = $updatedMembersByNo[$key];
         } else {
             $m['m1Done'] = false;
+            $m['m1Late'] = false;
             $m['m1Files'] = [];
             $m['tasksDone'] = [];
             $m['completedTasks'] = 0;
             $m['totalTasks'] = $totalCatalog;
+            $m['hasLate'] = false;
             $m['status'] = 'Belum';
         }
     }
     unset($m);
 
+    $payload['meta']['deadlineIso'] = $deadlineIso;
+    $payload['meta']['deadlineDisplay'] = DEADLINE_DISPLAY;
+    $payload['meta']['isPastDeadline'] = (time() > $deadlineTs);
     $payload['members'] = $members;
     $payload['unassignedMembers'] = $unassigned;
     $payload['summary']['totalMembers'] = count($members);
     $payload['summary']['lengkapCount'] = $lengkapCount;
     $payload['summary']['sebagianCount'] = $sebagianCount;
     $payload['summary']['belumCount'] = $belumCount;
+    $payload['summary']['lateGroupsCount'] = $lateGroupsCount;
     return $payload;
 }
 

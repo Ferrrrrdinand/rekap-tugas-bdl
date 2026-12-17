@@ -86,11 +86,12 @@ function buildSheetXml(array $rows): string
 // Sheet 1: Ringkasan
 $summaryRows = [
     ['Rekap Pengumpulan Tugas - ' . ($data['meta']['folderName'] ?? 'Google Drive')],
-    ['Terakhir dicek: ' . ($data['meta']['lastCheckedDisplay'] ?? '-')],
+    ['Terakhir dicek: ' . ($data['meta']['lastCheckedDisplay'] ?? '-') . ' | Deadline: ' . ($data['meta']['deadlineDisplay'] ?? '20 Des 2026, 23:59:59 WIB')],
     [],
-    ['No', 'Kelompok', 'Tugas Selesai', 'Total Tugas', 'Persentase (%)', 'Total File', 'Status', 'Link Folder'],
+    ['No', 'Kelompok', 'Tugas Selesai', 'Total Tugas', 'Persentase (%)', 'Total File', 'Status', 'Keterlambatan', 'Link Folder'],
 ];
 foreach ($groups as $i => $g) {
+    $lateNote = !empty($g['hasLate']) ? 'Terlambat (' . (int) ($g['lateTasks'] ?? 0) . ' tugas)' : 'Tepat Waktu';
     $summaryRows[] = [
         $i + 1,
         $g['name'] ?? '',
@@ -99,6 +100,7 @@ foreach ($groups as $i => $g) {
         (float) ($g['completionPct'] ?? 0),
         (int) ($g['totalFiles'] ?? 0),
         $g['status'] ?? '',
+        $lateNote,
         $g['webViewLink'] ?? '',
     ];
 }
@@ -115,14 +117,16 @@ $matrixRows = [$matHeader];
 foreach ($groups as $g) {
     $row = [$g['name'] ?? ''];
     foreach ($g['tasks'] ?? [] as $t) {
+        $lateSuffix = !empty($t['hasLate']) ? ' [TERLAMBAT]' : '';
         if (!empty($t['isIndividual']) && isset($t['membersTotal']) && (int) $t['membersTotal'] > 0) {
-            $row[] = !empty($t['done'])
+            $base = !empty($t['done'])
                 ? 'SUDAH (' . (int) ($t['membersDone'] ?? 0) . '/' . (int) $t['membersTotal'] . ')'
                 : (!empty($t['partial'])
                     ? 'SEBAGIAN (' . (int) ($t['membersDone'] ?? 0) . '/' . (int) $t['membersTotal'] . ')'
                     : 'BELUM (0/' . (int) $t['membersTotal'] . ')');
+            $row[] = $base . $lateSuffix;
         } else {
-            $row[] = !empty($t['done']) ? 'SUDAH' : 'BELUM';
+            $row[] = (!empty($t['done']) ? 'SUDAH' : 'BELUM') . $lateSuffix;
         }
     }
     $row[] = ($g['completedTasks'] ?? 0) . '/' . ($g['totalTasks'] ?? 0);
@@ -138,6 +142,7 @@ foreach ($catalog as $cat) {
 }
 $memberHeader[] = 'Selesai';
 $memberHeader[] = 'Status';
+$memberHeader[] = 'Keterlambatan';
 
 $memberRows = [$memberHeader];
 foreach ($data['members'] ?? [] as $m) {
@@ -155,6 +160,7 @@ foreach ($data['members'] ?? [] as $m) {
     }
     $mRow[] = ($m['completedTasks'] ?? 0) . '/' . ($m['totalTasks'] ?? count($catalog));
     $mRow[] = $m['status'] ?? 'Belum';
+    $mRow[] = !empty($m['hasLate']) ? 'Terlambat' : 'Tepat Waktu';
     $memberRows[] = $mRow;
 }
 
