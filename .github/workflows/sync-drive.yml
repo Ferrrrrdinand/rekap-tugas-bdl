@@ -1,0 +1,46 @@
+name: Sync Google Drive Rekap
+
+on:
+  schedule:
+    # Jalankan otomatis setiap 30 menit
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Drive Checker
+        env:
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID || '1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8' }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          MIN_FILES_PER_TASK: '1'
+        run: python checker/check_drive.py
+
+      - name: Commit & Push updated rekap
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/rekap.json data/rekap.xlsx
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update rekap tugas Google Drive"
+            git push
+          else
+            echo "Tidak ada perubahan pada data rekap."
+          fi

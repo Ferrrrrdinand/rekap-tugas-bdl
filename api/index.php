@@ -1,0 +1,641 @@
+<?php
+declare(strict_types=1);
+
+$jsonPath = __DIR__ . '/../data/rekap.json';
+$data = null;
+$loadError = null;
+
+if (file_exists($jsonPath)) {
+    $raw = file_get_contents($jsonPath);
+    $decoded = json_decode((string) $raw, true);
+    if (is_array($decoded)) {
+        $data = $decoded;
+    } else {
+        $loadError = 'File data/rekap.json tidak valid.';
+    }
+} else {
+    $loadError = 'File data/rekap.json belum ditemukan. Jalankan `python checker/check_drive.py` terlebih dahulu.';
+}
+
+function e(string $str): string
+{
+    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+}
+
+$meta = $data['meta'] ?? [];
+$summary = $data['summary'] ?? [];
+$catalog = $data['taskCatalog'] ?? [];
+$groups = $data['groups'] ?? [];
+
+$lengkapGroups = array_values(array_filter($groups, static fn(array $g): bool => ($g['status'] ?? '') === 'Lengkap'));
+$incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool => ($g['status'] ?? '') !== 'Lengkap'));
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rekap Pengumpulan Tugas — <?= e($meta['folderName'] ?? 'Basis Data Lanjut') ?></title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+      --amber-bg: #fef9c3;
+      --amber-text: #854d0e;
+      --red-bg: #fee2e2;
+      --red-text: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-excel {
+      background: #15803d;
+      border-color: #15803d;
+      color: #fff;
+    }
+    .btn-excel:hover { background: #166534; }
+    .banner {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      border: 1px solid #fde047;
+      background: #fefce8;
+      color: #713f12;
+    }
+    .banner-error {
+      border-color: #fca5a5;
+      background: #fef2f2;
+      color: #991b1b;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .kpi-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .kpi-green .kpi-value { color: var(--green-text); }
+    .kpi-amber .kpi-value { color: var(--amber-text); }
+    .kpi-red .kpi-value { color: var(--red-text); }
+
+    .quick-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+    }
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: none;
+    }
+    .chip-green { background: var(--green-bg); color: var(--green-text); }
+    .chip-amber { background: var(--amber-bg); color: var(--amber-text); }
+    .chip-red { background: var(--red-bg); color: var(--red-text); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .search-input {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      min-width: 220px;
+      background: var(--surface);
+    }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      white-space: nowrap;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #334155;
+      position: sticky;
+      top: 0;
+    }
+    th:first-child, td:first-child {
+      text-align: left;
+      padding-left: 14px;
+      position: sticky;
+      left: 0;
+      background: var(--surface);
+      z-index: 1;
+      border-right: 1px solid var(--border);
+    }
+    th:first-child { background: #f1f5f9; z-index: 2; }
+    tr:hover td { background: #f8fafc; }
+    tr:hover td:first-child { background: #f8fafc; }
+
+    .group-link {
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .group-link:hover { text-decoration: underline; }
+    .cell-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 6px;
+      border: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cell-done { background: var(--green-bg); color: var(--green-text); }
+    .cell-todo { background: var(--red-bg); color: var(--red-text); }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-Lengkap { background: var(--green-bg); color: var(--green-text); }
+    .badge-Sebagian { background: var(--amber-bg); color: var(--amber-text); }
+    .badge-Belum { background: var(--red-bg); color: var(--red-text); }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+    }
+    .progress-bar {
+      width: 64px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #16a34a;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 12px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-title { margin: 0; font-size: 1.1rem; }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--muted);
+      line-height: 1;
+    }
+    .file-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+    }
+    .file-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+    .file-item a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      word-break: break-word;
+    }
+    .file-item a:hover { text-decoration: underline; }
+    .file-size { color: var(--muted); font-size: 0.8rem; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1 class="title">Rekap Pengumpulan Tugas — <?= e($meta['folderName'] ?? 'Basis Data Lanjut') ?></h1>
+        <p class="subtitle">
+          Terakhir dicek: <strong><?= e($meta['lastCheckedDisplay'] ?? '-') ?></strong>
+          &middot; Minimal <?= (int) ($meta['minFilesPerTask'] ?? 1) ?> file per tugas
+        </p>
+      </div>
+      <div class="actions">
+        <?php if (!empty($meta['folderUrl'])): ?>
+          <a class="btn" href="<?= e($meta['folderUrl']) ?>" target="_blank" rel="noopener">
+            Buka Google Drive
+          </a>
+        <?php endif; ?>
+        <a id="downloadExcelBtn" class="btn btn-excel" href="/api/export_excel.php">
+          Download Excel (.xlsx)
+        </a>
+      </div>
+    </div>
+
+    <?php if ($loadError !== null): ?>
+      <div class="banner banner-error"><?= e($loadError) ?></div>
+    <?php elseif (!empty($meta['isDemo'])): ?>
+      <div class="banner">
+        <strong>Mode Demo:</strong> Data di bawah ini adalah data contoh. Jalankan
+        <code>python checker/check_drive.py</code> dengan kredensial Google Drive API (atau aktifkan GitHub Actions)
+        untuk menyinkronkan data asli folder Drive secara berkala.
+      </div>
+    <?php endif; ?>
+
+    <?php if ($data !== null): ?>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Kelompok</div>
+          <div class="kpi-value"><?= (int) ($summary['totalGroups'] ?? 0) ?></div>
+        </div>
+        <div class="kpi-card kpi-green">
+          <div class="kpi-label">Sudah Lengkap (<?= (int) ($summary['totalTasks'] ?? 0) ?>/<?= (int) ($summary['totalTasks'] ?? 0) ?>)</div>
+          <div class="kpi-value"><?= (int) ($summary['lengkapCount'] ?? 0) ?></div>
+        </div>
+        <div class="kpi-card kpi-amber">
+          <div class="kpi-label">Sebagian</div>
+          <div class="kpi-value"><?= (int) ($summary['sebagianCount'] ?? 0) ?></div>
+        </div>
+        <div class="kpi-card kpi-red">
+          <div class="kpi-label">Belum Mengerjakan</div>
+          <div class="kpi-value"><?= (int) ($summary['belumCount'] ?? 0) ?></div>
+        </div>
+      </div>
+
+      <div class="quick-summary">
+        <div class="card">
+          <h3>Kelompok Sudah Lengkap (<?= count($lengkapGroups) ?>)</h3>
+          <div class="chip-list">
+            <?php if (empty($lengkapGroups)): ?>
+              <span style="color: var(--muted); font-size: 0.86rem;">Belum ada kelompok yang lengkap.</span>
+            <?php else: ?>
+              <?php foreach ($lengkapGroups as $lg): ?>
+                <button type="button" class="chip chip-green" onclick="openGroupModal('<?= e($lg['name']) ?>')">
+                  <?= e($lg['name']) ?> (<?= (int) $lg['completedTasks'] ?>/<?= (int) $lg['totalTasks'] ?>)
+                </button>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Perlu Dilengkapi / Belum (<?= count($incompleteGroups) ?>)</h3>
+          <div class="chip-list">
+            <?php if (empty($incompleteGroups)): ?>
+              <span style="color: var(--green-text); font-size: 0.86rem;">Semua kelompok sudah lengkap!</span>
+            <?php else: ?>
+              <?php foreach ($incompleteGroups as $ig): ?>
+                <?php $chipClass = ($ig['status'] === 'Belum') ? 'chip-red' : 'chip-amber'; ?>
+                <button type="button" class="chip <?= $chipClass ?>" onclick="openGroupModal('<?= e($ig['name']) ?>')">
+                  <?= e($ig['name']) ?> (<?= (int) $ig['completedTasks'] ?>/<?= (int) $ig['totalTasks'] ?>)
+                </button>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" id="statusFilters">
+          <button type="button" class="filter-btn active" data-status="">Semua</button>
+          <button type="button" class="filter-btn" data-status="Lengkap">Lengkap</button>
+          <button type="button" class="filter-btn" data-status="Sebagian">Sebagian</button>
+          <button type="button" class="filter-btn" data-status="Belum">Belum</button>
+        </div>
+        <input type="search" id="searchInput" class="search-input" placeholder="Cari kelompok (mis. Kelompok 5)..." />
+      </div>
+
+      <div class="table-wrap">
+        <table id="rekapTable">
+          <thead>
+            <tr>
+              <th>Kelompok</th>
+              <?php foreach ($catalog as $cat): ?>
+                <th title="<?= e($cat['name']) ?>"><?= e($cat['shortLabel']) ?></th>
+              <?php endforeach; ?>
+              <th>Progress</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php foreach ($groups as $g): ?>
+              <tr data-name="<?= e(strtolower($g['name'])) ?>" data-status="<?= e($g['status']) ?>">
+                <td>
+                  <a class="group-link" onclick="openGroupModal('<?= e($g['name']) ?>')"><?= e($g['name']) ?></a>
+                </td>
+                <?php foreach ($g['tasks'] as $t): ?>
+                  <td>
+                    <button
+                      type="button"
+                      class="cell-btn <?= !empty($t['done']) ? 'cell-done' : 'cell-todo' ?>"
+                      title="<?= e($t['name']) ?> (<?= (int) $t['fileCount'] ?> file)"
+                      onclick="openTaskModal('<?= e($g['name']) ?>', <?= (int) $t['week'] ?>)"
+                    >
+                      <?= !empty($t['done']) ? '✓ ' . (int) $t['fileCount'] : '✕' ?>
+                    </button>
+                  </td>
+                <?php endforeach; ?>
+                <td>
+                  <div class="progress-wrap">
+                    <div class="progress-bar">
+                      <div class="progress-fill" style="width: <?= (float) $g['completionPct'] ?>%"></div>
+                    </div>
+                    <span><?= (int) $g['completedTasks'] ?>/<?= (int) $g['totalTasks'] ?></span>
+                  </div>
+                </td>
+                <td>
+                  <span class="badge badge-<?= e($g['status']) ?>"><?= e($g['status']) ?></span>
+                </td>
+              </tr>
+            <?php endforeach; ?>
+          </tbody>
+        </table>
+      </div>
+    <?php endif; ?>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target === this) closeModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modalTitle">Detail</h2>
+          <div class="subtitle" id="modalSubtitle"></div>
+        </div>
+        <button type="button" class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const REKAP_DATA = <?= json_encode($data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+    let activeStatus = '';
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('searchInput');
+    const downloadBtn = document.getElementById('downloadExcelBtn');
+    const rows = document.querySelectorAll('#rekapTable tbody tr');
+
+    function applyFilters() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      rows.forEach(row => {
+        const matchStatus = !activeStatus || row.dataset.status === activeStatus;
+        const matchName = !q || row.dataset.name.includes(q);
+        row.style.display = (matchStatus && matchName) ? '' : 'none';
+      });
+      if (downloadBtn) {
+        downloadBtn.href = activeStatus
+          ? '/api/export_excel.php?status=' + encodeURIComponent(activeStatus)
+          : '/api/export_excel.php';
+      }
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeStatus = btn.dataset.status || '';
+        applyFilters();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function openTaskModal(groupName, week) {
+      if (!REKAP_DATA) return;
+      const group = REKAP_DATA.groups.find(g => g.name === groupName);
+      if (!group) return;
+      const task = group.tasks.find(t => t.week === week);
+      if (!task) return;
+
+      document.getElementById('modalTitle').textContent = `${group.name} — Minggu ${task.week}`;
+      document.getElementById('modalSubtitle').textContent = task.name;
+
+      let html = `<p><a class="btn" href="${escapeHtml(task.webViewLink)}" target="_blank" rel="noopener">Buka Folder Tugas di Drive</a></p>`;
+      if (!task.files || task.files.length === 0) {
+        html += `<p style="color:#991b1b;font-weight:600;">Belum ada file yang dikumpulkan pada folder ini.</p>`;
+      } else {
+        html += `<ul class="file-list">`;
+        task.files.forEach(f => {
+          html += `<li class="file-item">
+            <a href="${escapeHtml(f.webViewLink || task.webViewLink)}" target="_blank" rel="noopener">${escapeHtml(f.name)}</a>
+            <span class="file-size">${escapeHtml(f.sizeHuman || '-')}</span>
+          </li>`;
+        });
+        html += `</ul>`;
+      }
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function openGroupModal(groupName) {
+      if (!REKAP_DATA) return;
+      const group = REKAP_DATA.groups.find(g => g.name === groupName);
+      if (!group) return;
+
+      document.getElementById('modalTitle').textContent = `${group.name} (${group.status})`;
+      document.getElementById('modalSubtitle').textContent =
+        `Selesai ${group.completedTasks} dari ${group.totalTasks} tugas (${group.completionPct}%) • Total ${group.totalFiles} file`;
+
+      let html = `<p><a class="btn" href="${escapeHtml(group.webViewLink)}" target="_blank" rel="noopener">Buka Folder ${escapeHtml(group.name)} di Drive</a></p>`;
+      html += `<ul class="file-list">`;
+      group.tasks.forEach(t => {
+        const badge = t.done
+          ? `<span class="badge badge-Lengkap">Sudah (${t.fileCount})</span>`
+          : `<span class="badge badge-Belum">Belum</span>`;
+        html += `<li class="file-item" style="cursor:pointer" onclick="openTaskModal('${escapeHtml(group.name)}', ${t.week})">
+          <div>
+            <strong>M${t.week}</strong>: ${escapeHtml(t.name)}
+          </div>
+          ${badge}
+        </li>`;
+      });
+      html += `</ul>`;
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+  </script>
+</body>
+</html>

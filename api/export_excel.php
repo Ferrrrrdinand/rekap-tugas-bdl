@@ -1,0 +1,175 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Export rekap tugas to Excel (.xlsx).
+ * - Serves pre-generated data/rekap.xlsx when no filter is active and file exists.
+ * - Falls back to a pure-PHP ZipArchive OpenXML (.xlsx) generator when filtered or when rekap.xlsx is absent.
+ */
+
+$jsonPath = __DIR__ . '/../data/rekap.json';
+$xlsxPath = __DIR__ . '/../data/rekap.xlsx';
+$statusFilter = isset($_GET['status']) ? trim((string) $_GET['status']) : '';
+
+if ($statusFilter === '' && file_exists($xlsxPath)) {
+    $filename = 'rekap_tugas_bdl_' . date('Ymd_His') . '.xlsx';
+    header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    header('Content-Disposition: attachment; filename="' . $filename . '"');
+    header('Content-Length: ' . filesize($xlsxPath));
+    header('Cache-Control: no-store, max-age=0');
+    readfile($xlsxPath);
+    exit;
+}
+
+if (!file_exists($jsonPath)) {
+    http_response_code(404);
+    header('Content-Type: text/plain; charset=utf-8');
+    echo 'Data rekap.json belum tersedia. Jalankan checker/check_drive.py terlebih dahulu.';
+    exit;
+}
+
+$data = json_decode((string) file_get_contents($jsonPath), true);
+if (!is_array($data)) {
+    http_response_code(500);
+    echo 'Format rekap.json tidak valid.';
+    exit;
+}
+
+$groups = $data['groups'] ?? [];
+if ($statusFilter !== '' && in_array($statusFilter, ['Lengkap', 'Sebagian', 'Belum'], true)) {
+    $groups = array_values(array_filter(
+        $groups,
+        static fn(array $g): bool => ($g['status'] ?? '') === $statusFilter
+    ));
+}
+
+$catalog = $data['taskCatalog'] ?? [];
+
+function xmlEscape(string $value): string
+{
+    return htmlspecialchars($value, ENT_XML1 | ENT_QUOTES, 'UTF-8');
+}
+
+function colLetter(int $index): string
+{
+    $letter = '';
+    while ($index > 0) {
+        $mod = ($index - 1) % 26;
+        $letter = chr(65 + $mod) . $letter;
+        $index = intdiv($index - 1, 26);
+    }
+    return $letter;
+}
+
+function buildSheetXml(array $rows): string
+{
+    $xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        . '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+        . '<sheetData>';
+
+    foreach ($rows as $rIdx => $row) {
+        $rNum = $rIdx + 1;
+        $xml .= '<row r="' . $rNum . '">';
+        foreach ($row as $cIdx => $val) {
+            $ref = colLetter($cIdx + 1) . $rNum;
+            if (is_int($val) || is_float($val)) {
+                $xml .= '<c r="' . $ref . '"><v>' . $val . '</v></c>';
+            } else {
+                $xml .= '<c r="' . $ref . '" t="inlineStr"><is><t>' . xmlEscape((string) $val) . '</t></is></c>';
+            }
+        }
+        $xml .= '</row>';
+    }
+
+    $xml .= '</sheetData></worksheet>';
+    return $xml;
+}
+
+// Sheet 1: Ringkasan
+$summaryRows = [
+    ['Rekap Pengumpulan Tugas - ' . ($data['meta']['folderName'] ?? 'Google Drive')],
+    ['Terakhir dicek: ' . ($data['meta']['lastCheckedDisplay'] ?? '-')],
+    [],
+    ['No', 'Kelompok', 'Tugas Selesai', 'Total Tugas', 'Persentase (%)', 'Total File', 'Status', 'Link Folder'],
+];
+foreach ($groups as $i => $g) {
+    $summaryRows[] = [
+        $i + 1,
+        $g['name'] ?? '',
+        (int) ($g['completedTasks'] ?? 0),
+        (int) ($g['totalTasks'] ?? 0),
+        (float) ($g['completionPct'] ?? 0),
+        (int) ($g['totalFiles'] ?? 0),
+        $g['status'] ?? '',
+        $g['webViewLink'] ?? '',
+    ];
+}
+
+// Sheet 2: Matriks
+$matHeader = ['Kelompok'];
+foreach ($catalog as $cat) {
+    $matHeader[] = $cat['shortLabel'] ?? ('M' . ($cat['week'] ?? ''));
+}
+$matHeader[] = 'Selesai';
+$matHeader[] = 'Status';
+
+$matrixRows = [$matHeader];
+foreach ($groups as $g) {
+    $row = [$g['name'] ?? ''];
+    foreach ($g['tasks'] ?? [] as $t) {
+        $row[] = !empty($t['done']) ? 'SUDAH' : 'BELUM';
+    }
+    $row[] = ($g['completedTasks'] ?? 0) . '/' . ($g['totalTasks'] ?? 0);
+    $row[] = $g['status'] ?? '';
+    $matrixRows[] = $row;
+}
+
+$tmpFile = tempnam(sys_get_temp_dir(), 'rekap_xlsx_');
+$zip = new ZipArchive();
+if ($zip->open($tmpFile, ZipArchive::OVERWRITE) !== true) {
+    http_response_code(500);
+    echo 'Gagal membuat file Excel.';
+    exit;
+}
+
+$zip->addFromString('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    . '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+    . '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+    . '<Default Extension="xml" ContentType="application/xml"/>'
+    . '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+    . '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+    . '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+    . '</Types>');
+
+$zip->addFromString('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    . '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+    . '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
+    . '</Relationships>');
+
+$zip->addFromString('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    . '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+    . 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+    . '<sheets>'
+    . '<sheet name="Ringkasan Kelompok" sheetId="1" r:id="rId1"/>'
+    . '<sheet name="Matriks Tugas" sheetId="2" r:id="rId2"/>'
+    . '</sheets></workbook>');
+
+$zip->addFromString('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    . '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+    . '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'
+    . '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>'
+    . '</Relationships>');
+
+$zip->addFromString('xl/worksheets/sheet1.xml', buildSheetXml($summaryRows));
+$zip->addFromString('xl/worksheets/sheet2.xml', buildSheetXml($matrixRows));
+$zip->close();
+
+$suffix = $statusFilter !== '' ? '_' . strtolower($statusFilter) : '';
+$filename = 'rekap_tugas_bdl' . $suffix . '_' . date('Ymd_His') . '.xlsx';
+
+header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+header('Content-Disposition: attachment; filename="' . $filename . '"');
+header('Content-Length: ' . filesize($tmpFile));
+header('Cache-Control: no-store, max-age=0');
+readfile($tmpFile);
+@unlink($tmpFile);
