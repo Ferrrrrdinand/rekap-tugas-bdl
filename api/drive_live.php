@@ -4,12 +4,12 @@ declare(strict_types=1);
 const DRIVE_FOLDER_MIME = 'application/vnd.google-apps.folder';
 const DEFAULT_DRIVE_FOLDER_ID = '1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8';
 const MEMBERS_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1SQl80dggK9bG4fnfzfxFel5_k56zCO28-Zp3evK5TsY/export?format=csv&gid=0';
-const LIVE_CACHE_FILE = '/tmp/rekap_live_cache.json';
+const LIVE_CACHE_FILE = '/tmp/rekap_live_cache_v2.json';
 const MEMBERS_CACHE_FILE = '/tmp/rekap_members_cache_v5.json';
 const LIVE_CACHE_TTL_SECONDS = 15;
 const MEMBERS_CACHE_TTL_SECONDS = 60;
-const DEFAULT_DEADLINE_ISO = '2026-12-19T23:59:59+07:00';
-const DEADLINE_DISPLAY = '19 Des 2026, 23:59:59 WIB';
+const DEFAULT_DEADLINE_ISO = '2026-12-19T15:00:00+07:00';
+const DEADLINE_DISPLAY = '19 Des 2026, 15:00:00 WIB';
 
 function driveNaturalSort(array &$items, string $key = 'name'): void
 {
@@ -171,6 +171,7 @@ function scanDriveLive(string $folderId, string $apiKey, int $minFiles = 1): ?ar
         $gId = (string) $g['id'];
         $gName = (string) $g['name'];
         $tasksMap = [];
+        $paperFolder = null;
 
         foreach ($groupTaskFolders[$gId] ?? [] as $tf) {
             $tId = (string) $tf['id'];
@@ -202,6 +203,20 @@ function scanDriveLive(string $folderId, string $apiKey, int $minFiles = 1): ?ar
                 'webViewLink' => $f['webViewLink'] ?? null,
             ], $files);
 
+            $isPaperSubfolder = (bool) preg_match('/upload\s*paper|link\s*paper|minggu(?:\s+ke)?\s*17/i', $tName)
+                || (stripos($tName, 'paper') !== false && stripos($tName, 'jurnal') === false && !preg_match('/minggu(?:\s+ke)?\s*9\b/i', $tName));
+
+            if ($isPaperSubfolder) {
+                $paperFolder = [
+                    'folderId' => $tId,
+                    'name' => $tName,
+                    'webViewLink' => $tf['webViewLink'] ?? "https://drive.google.com/drive/folders/{$tId}",
+                    'fileCount' => count($formattedFiles),
+                    'files' => $formattedFiles,
+                ];
+                continue;
+            }
+
             $week = driveExtractWeek($tName);
             if ($week !== null) {
                 if (!isset($discoveredTasksByWeek[$week])) {
@@ -225,6 +240,7 @@ function scanDriveLive(string $folderId, string $apiKey, int $minFiles = 1): ?ar
             'folderId' => $gId,
             'webViewLink' => $g['webViewLink'] ?? "https://drive.google.com/drive/folders/{$gId}",
             'tasksMap' => $tasksMap,
+            'paperFolder' => $paperFolder,
         ];
     }
 
@@ -293,6 +309,7 @@ function scanDriveLive(string $folderId, string $apiKey, int $minFiles = 1): ?ar
             'totalFiles' => $totalFiles,
             'status' => $status,
             'tasks' => $orderedTasks,
+            'paperFolder' => $g['paperFolder'] ?? null,
         ];
     }
 
@@ -692,6 +709,82 @@ function attachMembersToPayload(array $payload): array
     }
     unset($m);
 
+    $paperLengkapCount = 0;
+    $paperSebagianCount = 0;
+    $paperBelumCount = 0;
+
+    foreach ($payload['groups'] as &$g) {
+        $pf = $g['paperFolder'] ?? null;
+        $pFiles = is_array($pf['files'] ?? null) ? $pf['files'] : [];
+        $pLateCount = 0;
+        $hasLinkUpload = false;
+        $hasLinkDocs = false;
+        $hasFilePaper = false;
+
+        foreach ($pFiles as &$pfItem) {
+            $modRaw = (string) ($pfItem['modifiedTime'] ?? '');
+            $modTs = $modRaw !== '' ? strtotime($modRaw) : false;
+            $isLate = ($modTs !== false && $modTs > $deadlineTs);
+            $pfItem['isLate'] = $isLate;
+            if ($modTs !== false) {
+                $dt = (new DateTimeImmutable('@' . $modTs))->setTimezone($tzWib);
+                $pfItem['modifiedDisplay'] = $dt->format('d M Y, H:i') . ' WIB';
+            } else {
+                $pfItem['modifiedDisplay'] = '-';
+            }
+            if ($isLate) {
+                $pLateCount++;
+            }
+
+            $fn = strtolower((string) ($pfItem['name'] ?? ''));
+            if (preg_match('/link|upload|web|url|ojs|submit/i', $fn)) {
+                $hasLinkUpload = true;
+            }
+            if (preg_match('/dok|bukti|ss|screen|foto|gambar|capture/i', $fn)) {
+                $hasLinkDocs = true;
+            }
+            if (preg_match('/paper|artikel|manuscript|naskah/i', $fn) || preg_match('/\.(pdf|docx?)$/i', $fn)) {
+                $hasFilePaper = true;
+            }
+        }
+        unset($pfItem);
+
+        $pCount = count($pFiles);
+        if ($pCount >= 3) {
+            $hasLinkUpload = true;
+            $hasLinkDocs = true;
+            $hasFilePaper = true;
+        }
+        $itemsDone = ($hasLinkUpload ? 1 : 0) + ($hasLinkDocs ? 1 : 0) + ($hasFilePaper ? 1 : 0);
+        $pStatus = $itemsDone >= 3 ? 'Lengkap' : ($itemsDone > 0 || $pCount > 0 ? 'Sebagian' : 'Belum');
+        if ($pStatus === 'Lengkap') {
+            $paperLengkapCount++;
+        } elseif ($pStatus === 'Sebagian') {
+            $paperSebagianCount++;
+        } else {
+            $paperBelumCount++;
+        }
+
+        $g['paperSubmission'] = [
+            'folderExists' => $pf !== null,
+            'folderName' => $pf['name'] ?? 'Upload Paper',
+            'webViewLink' => $pf['webViewLink'] ?? ($g['webViewLink'] ?? ''),
+            'fileCount' => $pCount,
+            'files' => $pFiles,
+            'hasLinkUpload' => $hasLinkUpload,
+            'hasLinkDocs' => $hasLinkDocs,
+            'hasFilePaper' => $hasFilePaper,
+            'itemsDone' => $itemsDone,
+            'itemsTotal' => 3,
+            'done' => ($itemsDone >= 3),
+            'hasLate' => ($pLateCount > 0),
+            'lateCount' => $pLateCount,
+            'status' => $pStatus,
+        ];
+        unset($g['paperFolder']);
+    }
+    unset($g);
+
     $payload['meta']['deadlineIso'] = $deadlineIso;
     $payload['meta']['deadlineDisplay'] = DEADLINE_DISPLAY;
     $payload['meta']['isPastDeadline'] = (time() > $deadlineTs);
@@ -702,6 +795,9 @@ function attachMembersToPayload(array $payload): array
     $payload['summary']['sebagianCount'] = $sebagianCount;
     $payload['summary']['belumCount'] = $belumCount;
     $payload['summary']['lateGroupsCount'] = $lateGroupsCount;
+    $payload['summary']['paperLengkapCount'] = $paperLengkapCount;
+    $payload['summary']['paperSebagianCount'] = $paperSebagianCount;
+    $payload['summary']['paperBelumCount'] = $paperBelumCount;
     return $payload;
 }
 

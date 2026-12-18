@@ -86,7 +86,7 @@ function buildSheetXml(array $rows): string
 // Sheet 1: Ringkasan
 $summaryRows = [
     ['Rekap Pengumpulan Tugas - ' . ($data['meta']['folderName'] ?? 'Google Drive')],
-    ['Terakhir dicek: ' . ($data['meta']['lastCheckedDisplay'] ?? '-') . ' | Deadline: ' . ($data['meta']['deadlineDisplay'] ?? '19 Des 2026, 23:59:59 WIB')],
+    ['Terakhir dicek: ' . ($data['meta']['lastCheckedDisplay'] ?? '-') . ' | Deadline: ' . ($data['meta']['deadlineDisplay'] ?? '19 Des 2026, 15:00:00 WIB')],
     [],
     ['No', 'Kelompok', 'Tugas Selesai', 'Total Tugas', 'Persentase (%)', 'Total File', 'Status', 'Keterlambatan', 'Link Folder'],
 ];
@@ -164,6 +164,25 @@ foreach ($data['members'] ?? [] as $m) {
     $memberRows[] = $mRow;
 }
 
+// Sheet 4: Upload Paper (Link Upload, Link Dokumentasi, File Paper)
+$paperRows = [
+    ['No', 'Kelompok', '1. Link Upload Website', '2. Link Dokumentasi Upload', '3. File Paper', 'Item Terpenuhi', 'Status', 'Keterlambatan', 'Link Folder'],
+];
+foreach ($groups as $i => $g) {
+    $ps = $g['paperSubmission'] ?? [];
+    $paperRows[] = [
+        $i + 1,
+        $g['name'] ?? '',
+        !empty($ps['hasLinkUpload']) ? 'SUDAH' : 'BELUM',
+        !empty($ps['hasLinkDocs']) ? 'SUDAH' : 'BELUM',
+        !empty($ps['hasFilePaper']) ? 'SUDAH' : 'BELUM',
+        ((int) ($ps['itemsDone'] ?? 0)) . '/3',
+        $ps['status'] ?? 'Belum',
+        !empty($ps['hasLate']) ? 'Terlambat' : 'Tepat Waktu',
+        $ps['webViewLink'] ?? ($g['webViewLink'] ?? ''),
+    ];
+}
+
 $tmpFile = tempnam(sys_get_temp_dir(), 'rekap_xlsx_');
 $zip = new ZipArchive();
 if ($zip->open($tmpFile, ZipArchive::OVERWRITE) !== true) {
@@ -180,6 +199,7 @@ $zip->addFromString('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8"
     . '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
     . '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
     . '<Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+    . '<Override PartName="/xl/worksheets/sheet4.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
     . '</Types>');
 
 $zip->addFromString('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
@@ -194,6 +214,7 @@ $zip->addFromString('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" sta
     . '<sheet name="Ringkasan Kelompok" sheetId="1" r:id="rId1"/>'
     . '<sheet name="Matriks Tugas" sheetId="2" r:id="rId2"/>'
     . '<sheet name="Anggota &amp; Scholar" sheetId="3" r:id="rId3"/>'
+    . '<sheet name="Upload Paper" sheetId="4" r:id="rId4"/>'
     . '</sheets></workbook>');
 
 $zip->addFromString('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
@@ -201,11 +222,13 @@ $zip->addFromString('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding=
     . '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'
     . '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>'
     . '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/>'
+    . '<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet4.xml"/>'
     . '</Relationships>');
 
 $zip->addFromString('xl/worksheets/sheet1.xml', buildSheetXml($summaryRows));
 $zip->addFromString('xl/worksheets/sheet2.xml', buildSheetXml($matrixRows));
 $zip->addFromString('xl/worksheets/sheet3.xml', buildSheetXml($memberRows));
+$zip->addFromString('xl/worksheets/sheet4.xml', buildSheetXml($paperRows));
 $zip->close();
 
 $suffix = $statusFilter !== '' ? '_' . strtolower($statusFilter) : '';

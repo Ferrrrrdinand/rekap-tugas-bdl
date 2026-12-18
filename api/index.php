@@ -630,7 +630,7 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
     <?php if ($data !== null): ?>
       <div class="deadline-card" id="deadlineCard">
         <div>
-          <strong id="deadlineHeading">Batas Waktu Pengumpulan: <?= e($meta['deadlineDisplay'] ?? '19 Des 2026, 23:59:59 WIB') ?></strong>
+          <strong id="deadlineHeading">Batas Waktu Pengumpulan: <?= e($meta['deadlineDisplay'] ?? '19 Des 2026, 15:00:00 WIB') ?></strong>
           <div style="font-size:0.84rem;opacity:0.9;" id="deadlineSub">
             Setelah deadline, pengumpulan tetap diterima dengan tanda merah <strong>Terlambat</strong>.
           </div>
@@ -774,6 +774,61 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
             <?php endforeach; ?>
           </tbody>
         </table>
+      </div>
+
+      <div class="card" style="margin-top:24px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+          <div>
+            <h3 style="margin:0;">Tugas Upload Paper (Per Kelompok &bull; Deadline <?= e($meta['deadlineDisplay'] ?? '19 Des 2026, 15:00:00 WIB') ?>)</h3>
+            <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;">
+              Wajib diupload di folder <strong>Upload Paper</strong> masing-masing kelompok:
+              <strong>1.</strong> Link Upload (Website Tempat Upload Paper) &bull;
+              <strong>2.</strong> Link Dokumentasi Sudah Upload &bull;
+              <strong>3.</strong> File Paper
+            </div>
+          </div>
+          <span class="badge badge-Sebagian" id="paperSummaryBadge">
+            Lengkap: <?= (int) ($summary['paperLengkapCount'] ?? 0) ?>/<?= (int) ($summary['totalGroups'] ?? 0) ?>
+          </span>
+        </div>
+        <div class="table-wrap" style="border:none;">
+          <table id="paperTable">
+            <thead>
+              <tr>
+                <th style="position:static;text-align:left;">Kelompok</th>
+                <th style="position:static;">1. Link Upload</th>
+                <th style="position:static;">2. Link Dokumentasi</th>
+                <th style="position:static;">3. File Paper</th>
+                <th style="position:static;">Kelengkapan</th>
+                <th style="position:static;">Status</th>
+                <th style="position:static;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php foreach ($groups as $g): ?>
+                <?php $ps = $g['paperSubmission'] ?? []; ?>
+                <tr>
+                  <td style="position:static;text-align:left;border-right:none;">
+                    <a class="group-link" onclick="openPaperModal('<?= e($g['name']) ?>')"><?= e($g['name']) ?></a>
+                  </td>
+                  <td><span class="badge <?= !empty($ps['hasLinkUpload']) ? 'badge-Lengkap' : 'badge-Belum' ?>"><?= !empty($ps['hasLinkUpload']) ? '✓ Sudah' : '✕ Belum' ?></span></td>
+                  <td><span class="badge <?= !empty($ps['hasLinkDocs']) ? 'badge-Lengkap' : 'badge-Belum' ?>"><?= !empty($ps['hasLinkDocs']) ? '✓ Sudah' : '✕ Belum' ?></span></td>
+                  <td><span class="badge <?= !empty($ps['hasFilePaper']) ? 'badge-Lengkap' : 'badge-Belum' ?>"><?= !empty($ps['hasFilePaper']) ? '✓ Sudah' : '✕ Belum' ?></span></td>
+                  <td><strong><?= (int) ($ps['itemsDone'] ?? 0) ?>/3</strong> (<?= (int) ($ps['fileCount'] ?? 0) ?> file)</td>
+                  <td>
+                    <span class="badge badge-<?= e($ps['status'] ?? 'Belum') ?>"><?= e($ps['status'] ?? 'Belum') ?></span>
+                    <?php if (!empty($ps['hasLate'])): ?>
+                      <span class="badge badge-Late" style="margin-left:4px;">Terlambat</span>
+                    <?php endif; ?>
+                  </td>
+                  <td>
+                    <button type="button" class="filter-btn" style="padding:4px 10px;font-size:0.78rem;" onclick="openPaperModal('<?= e($g['name']) ?>')">Detail</button>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <?php $allMembers = $data['members'] ?? []; ?>
@@ -1006,6 +1061,41 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       document.getElementById('detailModal').classList.add('open');
     }
 
+    function openPaperModal(groupName) {
+      if (!REKAP_DATA) return;
+      const group = REKAP_DATA.groups.find(g => g.name === groupName);
+      if (!group) return;
+      const ps = group.paperSubmission || {};
+
+      document.getElementById('modalTitle').textContent = `${group.name} — Upload Paper (${ps.status || 'Belum'})`;
+      document.getElementById('modalSubtitle').textContent =
+        `Terpenuhi ${ps.itemsDone || 0} dari 3 item • ${ps.fileCount || 0} file di folder ${ps.folderName || 'Upload Paper'}`;
+
+      let html = `<p><a class="btn" href="${escapeHtml(ps.webViewLink || group.webViewLink)}" target="_blank" rel="noopener">Buka Folder di Google Drive</a></p>`;
+      html += `<ul class="file-list">
+        <li class="file-item"><span>1. Link Upload (Website Tempat Upload Paper)</span><span class="badge ${ps.hasLinkUpload ? 'badge-Lengkap' : 'badge-Belum'}">${ps.hasLinkUpload ? 'Sudah' : 'Belum'}</span></li>
+        <li class="file-item"><span>2. Link Dokumentasi Sudah Upload</span><span class="badge ${ps.hasLinkDocs ? 'badge-Lengkap' : 'badge-Belum'}">${ps.hasLinkDocs ? 'Sudah' : 'Belum'}</span></li>
+        <li class="file-item"><span>3. File Paper</span><span class="badge ${ps.hasFilePaper ? 'badge-Lengkap' : 'badge-Belum'}">${ps.hasFilePaper ? 'Sudah' : 'Belum'}</span></li>
+      </ul>`;
+      html += `<h4 style="margin:14px 0 8px;font-size:0.95rem;">File Terdeteksi (${ps.fileCount || 0})</h4>`;
+      if (!ps.files || ps.files.length === 0) {
+        html += `<p style="color:#991b1b;font-weight:600;">Belum ada file di folder Upload Paper.</p>`;
+      } else {
+        html += `<ul class="file-list">`;
+        ps.files.forEach(f => {
+          const lateTag = f.isLate ? `<span class="badge badge-Late" style="margin-left:6px;">TERLAMBAT</span>` : '';
+          const timeInfo = f.modifiedDisplay ? `<div style="font-size:0.76rem;color:#64748b;">Diupload: ${escapeHtml(f.modifiedDisplay)}</div>` : '';
+          html += `<li class="file-item">
+            <div><a href="${escapeHtml(f.webViewLink || ps.webViewLink)}" target="_blank" rel="noopener">${escapeHtml(f.name)}</a>${lateTag}${timeInfo}</div>
+            <span class="file-size">${escapeHtml(f.sizeHuman || '-')}</span>
+          </li>`;
+        });
+        html += `</ul>`;
+      }
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
     function closeModal() {
       document.getElementById('detailModal').classList.remove('open');
     }
@@ -1102,6 +1192,31 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
         }).join('');
         applyFilters();
       }
+
+      const paperBadge = document.getElementById('paperSummaryBadge');
+      if (paperBadge) {
+        paperBadge.textContent = `Lengkap: ${summary.paperLengkapCount ?? 0}/${summary.totalGroups ?? 0}`;
+      }
+      const paperTbody = document.querySelector('#paperTable tbody');
+      if (paperTbody) {
+        paperTbody.innerHTML = groups.map(g => {
+          const ps = g.paperSubmission || {};
+          return `
+            <tr>
+              <td style="position:static;text-align:left;border-right:none;"><a class="group-link" onclick="openPaperModal('${escapeHtml(g.name)}')">${escapeHtml(g.name)}</a></td>
+              <td><span class="badge ${ps.hasLinkUpload ? 'badge-Lengkap' : 'badge-Belum'}">${ps.hasLinkUpload ? '✓ Sudah' : '✕ Belum'}</span></td>
+              <td><span class="badge ${ps.hasLinkDocs ? 'badge-Lengkap' : 'badge-Belum'}">${ps.hasLinkDocs ? '✓ Sudah' : '✕ Belum'}</span></td>
+              <td><span class="badge ${ps.hasFilePaper ? 'badge-Lengkap' : 'badge-Belum'}">${ps.hasFilePaper ? '✓ Sudah' : '✕ Belum'}</span></td>
+              <td><strong>${ps.itemsDone ?? 0}/3</strong> (${ps.fileCount ?? 0} file)</td>
+              <td>
+                <span class="badge badge-${escapeHtml(ps.status || 'Belum')}">${escapeHtml(ps.status || 'Belum')}</span>
+                ${ps.hasLate ? '<span class="badge badge-Late" style="margin-left:4px;">Terlambat</span>' : ''}
+              </td>
+              <td><button type="button" class="filter-btn" style="padding:4px 10px;font-size:0.78rem;" onclick="openPaperModal('${escapeHtml(g.name)}')">Detail</button></td>
+            </tr>
+          `;
+        }).join('');
+      }
     }
 
     async function refreshData() {
@@ -1133,13 +1248,13 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       const headingEl = document.getElementById('deadlineHeading');
       if (!card || !timerEl || !REKAP_DATA) return;
 
-      const deadlineIso = (REKAP_DATA.meta && REKAP_DATA.meta.deadlineIso) || '2026-12-19T23:59:59+07:00';
+      const deadlineIso = (REKAP_DATA.meta && REKAP_DATA.meta.deadlineIso) || '2026-12-19T15:00:00+07:00';
       const targetMs = Date.parse(deadlineIso);
       const diffMs = targetMs - Date.now();
 
       if (diffMs <= 0) {
         card.classList.add('past');
-        if (headingEl) headingEl.textContent = 'DEADLINE TERLEWAT (' + ((REKAP_DATA.meta && REKAP_DATA.meta.deadlineDisplay) || '19 Des 2026, 23:59:59 WIB') + ')';
+        if (headingEl) headingEl.textContent = 'DEADLINE TERLEWAT (' + ((REKAP_DATA.meta && REKAP_DATA.meta.deadlineDisplay) || '19 Des 2026, 15:00:00 WIB') + ')';
         timerEl.textContent = 'TERLAMBAT';
         return;
       }
