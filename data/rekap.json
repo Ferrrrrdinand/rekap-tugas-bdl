@@ -3,18 +3,18 @@
     "folderId": "1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8",
     "folderName": "PENGUMPULAN SELURUH TUGAS",
     "folderUrl": "https://drive.google.com/drive/folders/1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8",
-    "lastCheckedIso": "2026-12-18T07:05:37.502224+07:00",
-    "lastCheckedDisplay": "18 Dec 2026, 07:05:37 WIB",
+    "lastCheckedIso": "2026-12-18T12:42:54.071667+07:00",
+    "lastCheckedDisplay": "18 Dec 2026, 12:42:54 WIB",
     "minFilesPerTask": 1,
     "isDemo": false
   },
   "summary": {
     "totalGroups": 12,
     "totalTasks": 16,
-    "lengkapCount": 8,
-    "sebagianCount": 4,
+    "lengkapCount": 9,
+    "sebagianCount": 3,
     "belumCount": 0,
-    "totalFiles": 251
+    "totalFiles": 254
   },
   "taskCatalog": [
     {
@@ -451,7 +451,7 @@
       "completedTasks": 16,
       "totalTasks": 16,
       "completionPct": 100.0,
-      "totalFiles": 20,
+      "totalFiles": 21,
       "status": "Lengkap",
       "tasks": [
         {
@@ -459,7 +459,7 @@
           "name": "Tugas Minggu 1 : Installasi 4 DBMS",
           "folderId": "1CDX7AjZ_oioEEyR0I5a_Z0O7JqQ5Ufjk",
           "webViewLink": "https://drive.google.com/drive/folders/1CDX7AjZ_oioEEyR0I5a_Z0O7JqQ5Ufjk",
-          "fileCount": 2,
+          "fileCount": 3,
           "done": true,
           "files": [
             {
@@ -470,6 +470,15 @@
               "sizeHuman": "164.3 KB",
               "modifiedTime": "2026-12-17T12:52:54.295Z",
               "webViewLink": "https://drive.google.com/file/d/1Ubg2L4E1Z_1zY6nse_-_skQBO9A53DuL/view?usp=drivesdk"
+            },
+            {
+              "id": "1g_yy1T6oKvAwUum627X9FqjFcEQ6cyS5",
+              "name": "25081010187_Mochamad Ghifari Rasyad.png",
+              "mimeType": "image/png",
+              "size": 333978,
+              "sizeHuman": "326.2 KB",
+              "modifiedTime": "2026-12-18T02:17:32.535Z",
+              "webViewLink": "https://drive.google.com/file/d/1g_yy1T6oKvAwUum627X9FqjFcEQ6cyS5/view?usp=drivesdk"
             },
             {
               "id": "1tMcvIEiApadksVy-Fvg7o1MYivy1fFuc",
@@ -801,11 +810,11 @@
       "number": 3,
       "folderId": "1QW11qw30__FMe8ABni8Z82gqUZJIbZB3",
       "webViewLink": "https://drive.google.com/drive/folders/1QW11qw30__FMe8ABni8Z82gqUZJIbZB3",
-      "completedTasks": 15,
+      "completedTasks": 16,
       "totalTasks": 16,
-      "completionPct": 93.8,
-      "totalFiles": 17,
-      "status": "Sebagian",
+      "completionPct": 100.0,
+      "totalFiles": 18,
+      "status": "Lengkap",
       "tasks": [
         {
           "week": 1,
@@ -944,9 +953,19 @@
           "name": "Tugas Minggu 7 : Install Virtual Machine, Install MYSQL Dan Postgree Di Masing Masing OS, Terus Hubungkan Semuanya Dengan Database Yang Kita Miliki",
           "folderId": "1HnuFoY7yL5Tj0VbJXa-cMrxhkYC24sxN",
           "webViewLink": "https://drive.google.com/drive/folders/1HnuFoY7yL5Tj0VbJXa-cMrxhkYC24sxN",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1k_vDPnPjjpHB-d8yMDrWWm6Lh6AXnZ2-",
+              "name": "Laporan_Tugas_7_BDL_A_bdlkelom_db_kafe_latihan_Ubuntu2604 .pdf",
+              "mimeType": "application/pdf",
+              "size": 1644004,
+              "sizeHuman": "1.6 MB",
+              "modifiedTime": "2026-12-18T03:07:04.447Z",
+              "webViewLink": "https://drive.google.com/file/d/1k_vDPnPjjpHB-d8yMDrWWm6Lh6AXnZ2-/view?usp=drivesdk"
+            }
+          ]
         },
         {
           "week": 8,
@@ -2970,7 +2989,7 @@
       "completedTasks": 16,
       "totalTasks": 16,
       "completionPct": 100.0,
-      "totalFiles": 38,
+      "totalFiles": 39,
       "status": "Lengkap",
       "tasks": [
         {
@@ -2978,7 +2997,7 @@
           "name": "Tugas Minggu 1 : Installasi 4 DBMS",
           "folderId": "13wPVDnraH09Ltei6d10fPvCMPQPt_sty",
           "webViewLink": "https://drive.google.com/drive/folders/13wPVDnraH09Ltei6d10fPvCMPQPt_sty",
-          "fileCount": 2,
+          "fileCount": 3,
           "done": true,
           "files": [
             {
@@ -2989,6 +3008,15 @@
               "sizeHuman": "6.0 MB",
               "modifiedTime": "2026-12-17T13:57:10.169Z",
               "webViewLink": "https://drive.google.com/file/d/1XxP2Er8OAyDYIczFqJCUo0A1tmk9VADy/view?usp=drivesdk"
+            },
+            {
+              "id": "1LoK5OikKfBrJCjdfSBVQ39ES77MhAHv6",
+              "name": "Link youtube Instalasi 4 dbms_ 25081010105_Aiayatul Munawweroh.pdf",
+              "mimeType": "application/pdf",
+              "size": 1796,
+              "sizeHuman": "1.8 KB",
+              "modifiedTime": "2026-12-18T00:07:39.344Z",
+              "webViewLink": "https://drive.google.com/file/d/1LoK5OikKfBrJCjdfSBVQ39ES77MhAHv6/view?usp=drivesdk"
             },
             {
               "id": "1HGe4_xpsYOYryro1HfNuZ_hjPo1w0fKs",
