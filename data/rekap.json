@@ -3,8 +3,8 @@
     "folderId": "1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8",
     "folderName": "PENGUMPULAN SELURUH TUGAS",
     "folderUrl": "https://drive.google.com/drive/folders/1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8",
-    "lastCheckedIso": "2026-12-18T18:49:40.701192+07:00",
-    "lastCheckedDisplay": "18 Dec 2026, 18:49:40 WIB",
+    "lastCheckedIso": "2026-12-19T00:10:02.366684+07:00",
+    "lastCheckedDisplay": "19 Dec 2026, 00:10:02 WIB",
     "minFilesPerTask": 1,
     "isDemo": false
   },
@@ -14,7 +14,7 @@
     "lengkapCount": 9,
     "sebagianCount": 3,
     "belumCount": 0,
-    "totalFiles": 254
+    "totalFiles": 260
   },
   "taskCatalog": [
     {
@@ -813,7 +813,7 @@
       "completedTasks": 16,
       "totalTasks": 16,
       "completionPct": 100.0,
-      "totalFiles": 18,
+      "totalFiles": 19,
       "status": "Lengkap",
       "tasks": [
         {
@@ -821,9 +821,18 @@
           "name": "Tugas Minggu 1 : Installasi 4 DBMS",
           "folderId": "127aIlIYyhwT1ZKk2BxGbcZNdV6fnYQVn",
           "webViewLink": "https://drive.google.com/drive/folders/127aIlIYyhwT1ZKk2BxGbcZNdV6fnYQVn",
-          "fileCount": 3,
+          "fileCount": 4,
           "done": true,
           "files": [
+            {
+              "id": "1lTKtd3ThbAH4WHmdkyVt3dr4SNVbAAuU",
+              "name": "Tugas Minggu ke 1 BDL A Aditya Mahesa Putra 25081010245.pdf",
+              "mimeType": "application/pdf",
+              "size": 205578,
+              "sizeHuman": "200.8 KB",
+              "modifiedTime": "2026-12-18T12:08:21.787Z",
+              "webViewLink": "https://drive.google.com/file/d/1lTKtd3ThbAH4WHmdkyVt3dr4SNVbAAuU/view?usp=drivesdk"
+            },
             {
               "id": "1QPmFc_Gyp6iEVcvtaprMKGVVCneg5MBu",
               "name": "Tugas Minggu ke 1 BDL A Alsenvio Akbar Krisnayana 25081010306 (2).pdf",
@@ -1483,7 +1492,7 @@
       "completedTasks": 16,
       "totalTasks": 16,
       "completionPct": 100.0,
-      "totalFiles": 22,
+      "totalFiles": 23,
       "status": "Lengkap",
       "tasks": [
         {
@@ -1491,7 +1500,7 @@
           "name": "Tugas Minggu 1 : Installasi 4 DBMS",
           "folderId": "1IkheBvOYb6P4DtYDPumHP9TbM7ZQjXZK",
           "webViewLink": "https://drive.google.com/drive/folders/1IkheBvOYb6P4DtYDPumHP9TbM7ZQjXZK",
-          "fileCount": 3,
+          "fileCount": 4,
           "done": true,
           "files": [
             {
@@ -1520,6 +1529,15 @@
               "sizeHuman": "227.6 KB",
               "modifiedTime": "2026-12-17T16:56:01.241Z",
               "webViewLink": "https://drive.google.com/file/d/1gQ8eZSRe9IYLMtJVdbVQCqfmNmHJ84qE/view?usp=drivesdk"
+            },
+            {
+              "id": "10XNieXnAw1pJyec7YnGnMnvWLs1MKVHA",
+              "name": "BDL_A_Muhammad Hanafi_25081010218_T1.pdf",
+              "mimeType": "application/pdf",
+              "size": 497688,
+              "sizeHuman": "486.0 KB",
+              "modifiedTime": "2026-12-14T06:41:04.155Z",
+              "webViewLink": "https://drive.google.com/file/d/10XNieXnAw1pJyec7YnGnMnvWLs1MKVHA/view?usp=drivesdk"
             }
           ]
         },
@@ -2474,7 +2492,7 @@
       "completedTasks": 16,
       "totalTasks": 16,
       "completionPct": 100.0,
-      "totalFiles": 38,
+      "totalFiles": 40,
       "status": "Lengkap",
       "tasks": [
         {
@@ -2482,7 +2500,7 @@
           "name": "Tugas Minggu 1 : Installasi 4 DBMS",
           "folderId": "1-090c0FYE00cLT0ZFgg3HYZYANsu_tW0",
           "webViewLink": "https://drive.google.com/drive/folders/1-090c0FYE00cLT0ZFgg3HYZYANsu_tW0",
-          "fileCount": 2,
+          "fileCount": 3,
           "done": true,
           "files": [
             {
@@ -2493,6 +2511,15 @@
               "sizeHuman": "243.0 KB",
               "modifiedTime": "2026-12-17T14:37:12.355Z",
               "webViewLink": "https://drive.google.com/file/d/1TAy3xhRxHuOnPJ8M0f3yS1bLI8l7G_y6/view?usp=drivesdk"
+            },
+            {
+              "id": "1_roNmVMTJRAiVXt53B0mZLKUDyvFY13z",
+              "name": "Bukti Pengumpulan VIDEO YOUTUBE Rafy 25081010149.pdf",
+              "mimeType": "application/pdf",
+              "size": 207366,
+              "sizeHuman": "202.5 KB",
+              "modifiedTime": "2026-12-18T16:11:19.186Z",
+              "webViewLink": "https://drive.google.com/file/d/1_roNmVMTJRAiVXt53B0mZLKUDyvFY13z/view?usp=drivesdk"
             },
             {
               "id": "1H40f-3JdqMeqc5-h_OpXylHol9uh963B",
@@ -2652,188 +2679,197 @@
           "name": "Tugas Minggu 9: Tugas Paper memilih 20 jurnal",
           "folderId": "184zgGoU4JWuVqMy66GMG20B6P9ujIfqY",
           "webViewLink": "https://drive.google.com/drive/folders/184zgGoU4JWuVqMy66GMG20B6P9ujIfqY",
-          "fileCount": 20,
+          "fileCount": 21,
           "done": true,
           "files": [
             {
-              "id": "1TzOBNqbk3wP-VVsb63cPTQdib1bFRq35",
-              "name": "001 Procedures_for_DLC_Ver1_0.pdf",
+              "id": "1ZezWHtW9Xc3CrflHB9f33ljwRZf1oXWo",
+              "name": "Link journal /Salinan 001 Procedures_for_DLC_Ver1_0.pdf",
               "mimeType": "application/pdf",
               "size": 505684,
               "sizeHuman": "493.8 KB",
-              "modifiedTime": "2026-12-17T10:42:34.414Z",
-              "webViewLink": "https://drive.google.com/file/d/1TzOBNqbk3wP-VVsb63cPTQdib1bFRq35/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:37.047Z",
+              "webViewLink": "https://drive.google.com/file/d/1ZezWHtW9Xc3CrflHB9f33ljwRZf1oXWo/view?usp=drivesdk"
             },
             {
-              "id": "137Vk_E3tzwOdHgktyu87LIHmTO1KzMp0",
-              "name": "002 DBA_Essentials_Class04_Stored_Procedures_Functions.pdf",
+              "id": "1u6gQo0Ac48Uw_MpJL6JX2Fj35FXK2JaE",
+              "name": "Link journal /Salinan 002 DBA_Essentials_Class04_Stored_Procedures_Functions.pdf",
               "mimeType": "application/pdf",
               "size": 114896,
               "sizeHuman": "112.2 KB",
-              "modifiedTime": "2026-12-17T10:42:34.362Z",
-              "webViewLink": "https://drive.google.com/file/d/137Vk_E3tzwOdHgktyu87LIHmTO1KzMp0/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:37.047Z",
+              "webViewLink": "https://drive.google.com/file/d/1u6gQo0Ac48Uw_MpJL6JX2Fj35FXK2JaE/view?usp=drivesdk"
             },
             {
-              "id": "1ohfaOEfolu-YedSmQ6rl54Rt7uccWyTs",
-              "name": "003 Guide2.1-StoredProcedureSelect.pdf",
+              "id": "1z-C1sL1BzuZc7TukEkAa2G2TP3Rt2ZEU",
+              "name": "Link journal /Salinan 003 Guide2.1-StoredProcedureSelect.pdf",
               "mimeType": "application/pdf",
               "size": 249374,
               "sizeHuman": "243.5 KB",
-              "modifiedTime": "2026-12-17T10:42:34.398Z",
-              "webViewLink": "https://drive.google.com/file/d/1ohfaOEfolu-YedSmQ6rl54Rt7uccWyTs/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:37.047Z",
+              "webViewLink": "https://drive.google.com/file/d/1z-C1sL1BzuZc7TukEkAa2G2TP3Rt2ZEU/view?usp=drivesdk"
             },
             {
-              "id": "1ibEP-M1x6pEJ1deCpjr_HfDKYN-WinE3",
-              "name": "004 bab5.pdf",
+              "id": "1fbJ5GPdYwkzroqMpLEamOd5vQscI0ii-",
+              "name": "Link journal /Salinan 004 bab5.pdf",
               "mimeType": "application/pdf",
               "size": 134469,
               "sizeHuman": "131.3 KB",
-              "modifiedTime": "2026-12-17T10:42:34.353Z",
-              "webViewLink": "https://drive.google.com/file/d/1ibEP-M1x6pEJ1deCpjr_HfDKYN-WinE3/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:37.047Z",
+              "webViewLink": "https://drive.google.com/file/d/1fbJ5GPdYwkzroqMpLEamOd5vQscI0ii-/view?usp=drivesdk"
             },
             {
-              "id": "1dYIGFPVdOPg0SGzZxgAyxgDU6n7cqUGq",
-              "name": "005 sed2.pdf",
+              "id": "1ybQYmbu7ku62KFIZJWXtZBPKbtDdn4np",
+              "name": "Link journal /Salinan 005 sed2.pdf",
               "mimeType": "application/pdf",
               "size": 340888,
               "sizeHuman": "332.9 KB",
-              "modifiedTime": "2026-12-17T10:42:34.329Z",
-              "webViewLink": "https://drive.google.com/file/d/1dYIGFPVdOPg0SGzZxgAyxgDU6n7cqUGq/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:37.047Z",
+              "webViewLink": "https://drive.google.com/file/d/1ybQYmbu7ku62KFIZJWXtZBPKbtDdn4np/view?usp=drivesdk"
             },
             {
-              "id": "11-HA-Rpqo_-rWXlD4dDHyXvGXqRhIO_r",
-              "name": "006 1mcasyll.pdf",
+              "id": "18a3zxMdyOpPAHNoN_zttkKmyaWGDop3R",
+              "name": "Link journal /Salinan 006 1mcasyll.pdf",
               "mimeType": "application/pdf",
               "size": 1250146,
               "sizeHuman": "1.2 MB",
-              "modifiedTime": "2026-12-17T10:42:34.449Z",
-              "webViewLink": "https://drive.google.com/file/d/11-HA-Rpqo_-rWXlD4dDHyXvGXqRhIO_r/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:37.047Z",
+              "webViewLink": "https://drive.google.com/file/d/18a3zxMdyOpPAHNoN_zttkKmyaWGDop3R/view?usp=drivesdk"
             },
             {
-              "id": "1rbF154H3Snmq1F_V46qHihTcFHFyDWZE",
-              "name": "007 Capitolo 5 - Stored Procedure  Function.pdf",
+              "id": "1nsGYK23hcYCn7He2o2--tkJVy_4RNOOr",
+              "name": "Link journal /Salinan 007 Capitolo 5 - Stored Procedure  Function.pdf",
               "mimeType": "application/pdf",
               "size": 164040,
               "sizeHuman": "160.2 KB",
-              "modifiedTime": "2026-12-17T10:42:34.368Z",
-              "webViewLink": "https://drive.google.com/file/d/1rbF154H3Snmq1F_V46qHihTcFHFyDWZE/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:37.047Z",
+              "webViewLink": "https://drive.google.com/file/d/1nsGYK23hcYCn7He2o2--tkJVy_4RNOOr/view?usp=drivesdk"
             },
             {
-              "id": "13Ww7mwi692gxOzmg-kCGQzgA2WEip1Y2",
-              "name": "008 Pgconf2012_sprocwrapper.pdf",
+              "id": "1KgFfTqLtShsJRMTjkQTlPP_sPykNistM",
+              "name": "Link journal /Salinan 008 Pgconf2012_sprocwrapper.pdf",
               "mimeType": "application/pdf",
               "size": 915158,
               "sizeHuman": "893.7 KB",
-              "modifiedTime": "2026-12-17T10:42:34.391Z",
-              "webViewLink": "https://drive.google.com/file/d/13Ww7mwi692gxOzmg-kCGQzgA2WEip1Y2/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:37.047Z",
+              "webViewLink": "https://drive.google.com/file/d/1KgFfTqLtShsJRMTjkQTlPP_sPykNistM/view?usp=drivesdk"
             },
             {
-              "id": "1py2afbCKILUYOzYwt54XTrPgeA3pOj8D",
-              "name": "009 sosym.pdf",
+              "id": "1EGUIoVOpOXNAlo3FNkhmMXgr6yBRtztc",
+              "name": "Link journal /Salinan 009 sosym.pdf",
               "mimeType": "application/pdf",
               "size": 2390026,
               "sizeHuman": "2.3 MB",
-              "modifiedTime": "2026-12-17T10:42:34.463Z",
-              "webViewLink": "https://drive.google.com/file/d/1py2afbCKILUYOzYwt54XTrPgeA3pOj8D/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:37.047Z",
+              "webViewLink": "https://drive.google.com/file/d/1EGUIoVOpOXNAlo3FNkhmMXgr6yBRtztc/view?usp=drivesdk"
             },
             {
-              "id": "1Gbe8qatIfd1A-qTd9zRwFzpTXL3c3Ah8",
-              "name": "010 DBA_Essentials_Class04_Stored_Procedures_Functions.pdf",
+              "id": "1cZENz4v_UW16cebQWiGQ8U_JIcN_EWlA",
+              "name": "Link journal /Salinan 010 DBA_Essentials_Class04_Stored_Procedures_Functions.pdf",
               "mimeType": "application/pdf",
               "size": 114896,
               "sizeHuman": "112.2 KB",
-              "modifiedTime": "2026-12-17T10:42:34.357Z",
-              "webViewLink": "https://drive.google.com/file/d/1Gbe8qatIfd1A-qTd9zRwFzpTXL3c3Ah8/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:37.047Z",
+              "webViewLink": "https://drive.google.com/file/d/1cZENz4v_UW16cebQWiGQ8U_JIcN_EWlA/view?usp=drivesdk"
             },
             {
-              "id": "1eLlVM_6oy2X_tILMxqHvKbPGYvmK7YUe",
-              "name": "011 Guide2.1-StoredProcedureSelect.pdf",
+              "id": "1NMSnLSm0ELvU9U4iTQvWEApTjfvR7l_9",
+              "name": "Link journal /Salinan 011 Guide2.1-StoredProcedureSelect.pdf",
               "mimeType": "application/pdf",
               "size": 249374,
               "sizeHuman": "243.5 KB",
-              "modifiedTime": "2026-12-17T10:42:34.381Z",
-              "webViewLink": "https://drive.google.com/file/d/1eLlVM_6oy2X_tILMxqHvKbPGYvmK7YUe/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:31.197Z",
+              "webViewLink": "https://drive.google.com/file/d/1NMSnLSm0ELvU9U4iTQvWEApTjfvR7l_9/view?usp=drivesdk"
             },
             {
-              "id": "1pmLw-_PHJ4QbRtzdY_QEb4fVLUPWkl4P",
-              "name": "012 SQL Procedure PerformanceV2.pdf",
+              "id": "17_njics-n2Lbn9PvUXS4Cl8TZtYETqzI",
+              "name": "Link journal /Salinan 012 SQL Procedure PerformanceV2.pdf",
               "mimeType": "application/pdf",
               "size": 313628,
               "sizeHuman": "306.3 KB",
-              "modifiedTime": "2026-12-17T10:42:34.340Z",
-              "webViewLink": "https://drive.google.com/file/d/1pmLw-_PHJ4QbRtzdY_QEb4fVLUPWkl4P/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:31.197Z",
+              "webViewLink": "https://drive.google.com/file/d/17_njics-n2Lbn9PvUXS4Cl8TZtYETqzI/view?usp=drivesdk"
             },
             {
-              "id": "1kd5FHQo_RpLv-hbI0mv03DYE6_zfoGJ8",
-              "name": "013 questions-answers-query-management-working-group-ctis-ctr_en.pdf",
+              "id": "1odJOOgdzjf3cXQNJkkjPXjkVE0GuwCA_",
+              "name": "Link journal /Salinan 013 questions-answers-query-management-working-group-ctis-ctr_en.pdf",
               "mimeType": "application/pdf",
               "size": 710047,
               "sizeHuman": "693.4 KB",
-              "modifiedTime": "2026-12-17T10:42:34.437Z",
-              "webViewLink": "https://drive.google.com/file/d/1kd5FHQo_RpLv-hbI0mv03DYE6_zfoGJ8/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:31.197Z",
+              "webViewLink": "https://drive.google.com/file/d/1odJOOgdzjf3cXQNJkkjPXjkVE0GuwCA_/view?usp=drivesdk"
             },
             {
-              "id": "15me-33rRJ1CNbyMGLcqxyPHL-Ulm7ml0",
-              "name": "014 h1271034.pdf",
+              "id": "1NPyUv7e0FXafB2zKU9kGt76sDq1NG_BM",
+              "name": "Link journal /Salinan 014 h1271034.pdf",
               "mimeType": "application/pdf",
               "size": 1343304,
               "sizeHuman": "1.3 MB",
-              "modifiedTime": "2026-12-17T10:42:34.475Z",
-              "webViewLink": "https://drive.google.com/file/d/15me-33rRJ1CNbyMGLcqxyPHL-Ulm7ml0/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:31.197Z",
+              "webViewLink": "https://drive.google.com/file/d/1NPyUv7e0FXafB2zKU9kGt76sDq1NG_BM/view?usp=drivesdk"
             },
             {
-              "id": "1gK7v-dWXuzZ0XIPY8UBZngfyUw86ScnQ",
-              "name": "015 redp4717.pdf",
+              "id": "1Aqjj0qR776HptGYPlImygxwDQ6FbRFTB",
+              "name": "Link journal /Salinan 015 redp4717.pdf",
               "mimeType": "application/pdf",
               "size": 2658835,
               "sizeHuman": "2.5 MB",
-              "modifiedTime": "2026-12-17T10:42:34.495Z",
-              "webViewLink": "https://drive.google.com/file/d/1gK7v-dWXuzZ0XIPY8UBZngfyUw86ScnQ/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:31.197Z",
+              "webViewLink": "https://drive.google.com/file/d/1Aqjj0qR776HptGYPlImygxwDQ6FbRFTB/view?usp=drivesdk"
             },
             {
-              "id": "1_MskjoJ7bBCNkvyK2d9CrVU7USsC7ES2",
-              "name": "016 Techdoc PI77145.pdf",
+              "id": "1fdYq7YCxIPLk6yR_WI71aCJuCI4mj5NA",
+              "name": "Link journal /Salinan 016 Techdoc PI77145.pdf",
               "mimeType": "application/pdf",
               "size": 922880,
               "sizeHuman": "901.2 KB",
-              "modifiedTime": "2026-12-17T10:42:34.407Z",
-              "webViewLink": "https://drive.google.com/file/d/1_MskjoJ7bBCNkvyK2d9CrVU7USsC7ES2/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:31.197Z",
+              "webViewLink": "https://drive.google.com/file/d/1fdYq7YCxIPLk6yR_WI71aCJuCI4mj5NA/view?usp=drivesdk"
             },
             {
-              "id": "1ZQAtUWyIt90mErIn9krm48omRLLpwUaD",
-              "name": "017 mysql-11.pdf",
+              "id": "1CrLRsqpmi8lGD9npgH02U05Z3tR7dhv5",
+              "name": "Link journal /Salinan 017 mysql-11.pdf",
               "mimeType": "application/pdf",
               "size": 475867,
               "sizeHuman": "464.7 KB",
-              "modifiedTime": "2026-12-17T10:42:34.428Z",
-              "webViewLink": "https://drive.google.com/file/d/1ZQAtUWyIt90mErIn9krm48omRLLpwUaD/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:31.197Z",
+              "webViewLink": "https://drive.google.com/file/d/1CrLRsqpmi8lGD9npgH02U05Z3tR7dhv5/view?usp=drivesdk"
             },
             {
-              "id": "1WQN8GYZetRwiBgc_L4G4yXZHn2L5OcMB",
-              "name": "018 BAB_II.pdf",
+              "id": "1nWr0OpjJLmYa6fVizdJO64Df4EBpl73O",
+              "name": "Link journal /Salinan 018 BAB_II.pdf",
               "mimeType": "application/pdf",
               "size": 387063,
               "sizeHuman": "378.0 KB",
-              "modifiedTime": "2026-12-17T10:42:34.375Z",
-              "webViewLink": "https://drive.google.com/file/d/1WQN8GYZetRwiBgc_L4G4yXZHn2L5OcMB/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:31.197Z",
+              "webViewLink": "https://drive.google.com/file/d/1nWr0OpjJLmYa6fVizdJO64Df4EBpl73O/view?usp=drivesdk"
             },
             {
-              "id": "1Ia8jtQfy60V8WWVvDL9RYi6Yd7rky0s5",
-              "name": "019 Lab7.pdf",
+              "id": "1mduqcOGKeiuuAcppJ8x9zBCZbwYGzKDJ",
+              "name": "Link journal /Salinan 019 Lab7.pdf",
               "mimeType": "application/pdf",
               "size": 154120,
               "sizeHuman": "150.5 KB",
-              "modifiedTime": "2026-12-17T10:42:34.347Z",
-              "webViewLink": "https://drive.google.com/file/d/1Ia8jtQfy60V8WWVvDL9RYi6Yd7rky0s5/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:31.197Z",
+              "webViewLink": "https://drive.google.com/file/d/1mduqcOGKeiuuAcppJ8x9zBCZbwYGzKDJ/view?usp=drivesdk"
             },
             {
-              "id": "17jAJhqo4fCoQZVOBX5ghuVlBhEigjqw7",
-              "name": "020 chapter3.pdf",
+              "id": "1u_zLdbMehGBFJeP9H9e6xmcCcSHY9BO3",
+              "name": "Link journal /Salinan 020 chapter3.pdf",
               "mimeType": "application/pdf",
               "size": 470612,
               "sizeHuman": "459.6 KB",
-              "modifiedTime": "2026-12-17T10:42:34.421Z",
-              "webViewLink": "https://drive.google.com/file/d/17jAJhqo4fCoQZVOBX5ghuVlBhEigjqw7/view?usp=drivesdk"
+              "modifiedTime": "2026-12-18T16:18:31.197Z",
+              "webViewLink": "https://drive.google.com/file/d/1u_zLdbMehGBFJeP9H9e6xmcCcSHY9BO3/view?usp=drivesdk"
+            },
+            {
+              "id": "1NI7BiJWZPtWkV5dPAUU8aYIjb37ra_5a",
+              "name": "PAPER ETS KELOMPOK 8  EFEKTIFITAS SUBQUERRY.pdf",
+              "mimeType": "application/pdf",
+              "size": 1601695,
+              "sizeHuman": "1.5 MB",
+              "modifiedTime": "2026-12-18T16:20:58.484Z",
+              "webViewLink": "https://drive.google.com/file/d/1NI7BiJWZPtWkV5dPAUU8aYIjb37ra_5a/view?usp=drivesdk"
             }
           ]
         },
@@ -2989,7 +3025,7 @@
       "completedTasks": 16,
       "totalTasks": 16,
       "completionPct": 100.0,
-      "totalFiles": 39,
+      "totalFiles": 41,
       "status": "Lengkap",
       "tasks": [
         {
@@ -2997,7 +3033,7 @@
           "name": "Tugas Minggu 1 : Installasi 4 DBMS",
           "folderId": "13wPVDnraH09Ltei6d10fPvCMPQPt_sty",
           "webViewLink": "https://drive.google.com/drive/folders/13wPVDnraH09Ltei6d10fPvCMPQPt_sty",
-          "fileCount": 3,
+          "fileCount": 4,
           "done": true,
           "files": [
             {
@@ -3008,6 +3044,15 @@
               "sizeHuman": "6.0 MB",
               "modifiedTime": "2026-12-17T13:57:10.169Z",
               "webViewLink": "https://drive.google.com/file/d/1XxP2Er8OAyDYIczFqJCUo0A1tmk9VADy/view?usp=drivesdk"
+            },
+            {
+              "id": "1kA2iMVCtlKbTiqC37Tubg30SWczbvoCm",
+              "name": "Link Youtube Instalasi 4 dbms_25081010106_Salva Zahmi Fiyani.pdf",
+              "mimeType": "application/pdf",
+              "size": 367233,
+              "sizeHuman": "358.6 KB",
+              "modifiedTime": "2026-12-18T15:56:11.975Z",
+              "webViewLink": "https://drive.google.com/file/d/1kA2iMVCtlKbTiqC37Tubg30SWczbvoCm/view?usp=drivesdk"
             },
             {
               "id": "1LoK5OikKfBrJCjdfSBVQ39ES77MhAHv6",
@@ -3176,7 +3221,7 @@
           "name": "Tugas Minggu 9: Tugas Paper memilih 20 jurnal",
           "folderId": "1JZlgJN4Ny9Ie0nycAI9IUxHY30MoPUqx",
           "webViewLink": "https://drive.google.com/drive/folders/1JZlgJN4Ny9Ie0nycAI9IUxHY30MoPUqx",
-          "fileCount": 20,
+          "fileCount": 21,
           "done": true,
           "files": [
             {
@@ -3358,6 +3403,15 @@
               "sizeHuman": "1.7 MB",
               "modifiedTime": "2026-12-10T09:32:00.194Z",
               "webViewLink": "https://drive.google.com/file/d/1EzTj4Aqp3Jg6J-O6XxvI5KWFzgwPxqOI/view?usp=drivesdk"
+            },
+            {
+              "id": "1tFqS6YJeq1bJ2NvRFkz0wgxl565Qz_xi",
+              "name": "Paper ETS Kel. 9 BDL A.pdf",
+              "mimeType": "application/pdf",
+              "size": 312693,
+              "sizeHuman": "305.4 KB",
+              "modifiedTime": "2026-12-18T16:44:28.505Z",
+              "webViewLink": "https://drive.google.com/file/d/1tFqS6YJeq1bJ2NvRFkz0wgxl565Qz_xi/view?usp=drivesdk"
             }
           ]
         },
