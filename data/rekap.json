@@ -3,8 +3,8 @@
     "folderId": "1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8",
     "folderName": "PENGUMPULAN SELURUH TUGAS",
     "folderUrl": "https://drive.google.com/drive/folders/1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8",
-    "lastCheckedIso": "2026-12-18T12:42:54.071667+07:00",
-    "lastCheckedDisplay": "18 Dec 2026, 12:42:54 WIB",
+    "lastCheckedIso": "2026-12-18T18:49:40.701192+07:00",
+    "lastCheckedDisplay": "18 Dec 2026, 18:49:40 WIB",
     "minFilesPerTask": 1,
     "isDemo": false
   },
@@ -825,15 +825,6 @@
           "done": true,
           "files": [
             {
-              "id": "1OWTWhQ9xuOFUu7oZaJH4uQeXeUzeeJYP",
-              "name": "LINK YT ASWA.pdf",
-              "mimeType": "application/pdf",
-              "size": 69213,
-              "sizeHuman": "67.6 KB",
-              "modifiedTime": "2026-12-17T12:42:14.163Z",
-              "webViewLink": "https://drive.google.com/file/d/1OWTWhQ9xuOFUu7oZaJH4uQeXeUzeeJYP/view?usp=drivesdk"
-            },
-            {
               "id": "1QPmFc_Gyp6iEVcvtaprMKGVVCneg5MBu",
               "name": "Tugas Minggu ke 1 BDL A Alsenvio Akbar Krisnayana 25081010306 (2).pdf",
               "mimeType": "application/pdf",
@@ -841,6 +832,15 @@
               "sizeHuman": "234.2 KB",
               "modifiedTime": "2026-12-17T17:04:03.997Z",
               "webViewLink": "https://drive.google.com/file/d/1QPmFc_Gyp6iEVcvtaprMKGVVCneg5MBu/view?usp=drivesdk"
+            },
+            {
+              "id": "1OWTWhQ9xuOFUu7oZaJH4uQeXeUzeeJYP",
+              "name": "Tugas Minggu ke 1 BDL A Aswashacin Hidragyrum Tahta Aurum 25081010160.pdf",
+              "mimeType": "application/pdf",
+              "size": 69213,
+              "sizeHuman": "67.6 KB",
+              "modifiedTime": "2026-12-18T07:06:07.911Z",
+              "webViewLink": "https://drive.google.com/file/d/1OWTWhQ9xuOFUu7oZaJH4uQeXeUzeeJYP/view?usp=drivesdk"
             },
             {
               "id": "1p10bESB4SWJv_gMG_NwmxyKEPWgeulKy",
