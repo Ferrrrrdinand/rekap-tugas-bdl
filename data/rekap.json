@@ -3,8 +3,8 @@
     "folderId": "1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8",
     "folderName": "PENGUMPULAN SELURUH TUGAS",
     "folderUrl": "https://drive.google.com/drive/folders/1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8",
-    "lastCheckedIso": "2026-12-19T00:10:02.366684+07:00",
-    "lastCheckedDisplay": "19 Dec 2026, 00:10:02 WIB",
+    "lastCheckedIso": "2026-12-19T04:16:17.107393+07:00",
+    "lastCheckedDisplay": "19 Dec 2026, 04:16:17 WIB",
     "minFilesPerTask": 1,
     "isDemo": false
   },
@@ -14,7 +14,7 @@
     "lengkapCount": 9,
     "sebagianCount": 3,
     "belumCount": 0,
-    "totalFiles": 260
+    "totalFiles": 262
   },
   "taskCatalog": [
     {
@@ -2175,10 +2175,10 @@
       "number": 7,
       "folderId": "1Qu5EySL647abhGMEx4QarUVq7CWWLOIJ",
       "webViewLink": "https://drive.google.com/drive/folders/1Qu5EySL647abhGMEx4QarUVq7CWWLOIJ",
-      "completedTasks": 13,
+      "completedTasks": 15,
       "totalTasks": 16,
-      "completionPct": 81.2,
-      "totalFiles": 16,
+      "completionPct": 93.8,
+      "totalFiles": 18,
       "status": "Sebagian",
       "tasks": [
         {
@@ -2413,9 +2413,19 @@
           "name": "Tugas Minggu 12 : Pengumpulan Trigger After Insert",
           "folderId": "1_qJaSyZCbUJhvwn3k2LJnmLK1Zq2Jma7",
           "webViewLink": "https://drive.google.com/drive/folders/1_qJaSyZCbUJhvwn3k2LJnmLK1Zq2Jma7",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1QeqBMa0wPrcpKBX5swvUtWpYS8RPQQjx",
+              "name": "tugas minggu 12 kelompok 7.pdf",
+              "mimeType": "application/pdf",
+              "size": 2577950,
+              "sizeHuman": "2.5 MB",
+              "modifiedTime": "2026-12-18T19:11:15.107Z",
+              "webViewLink": "https://drive.google.com/file/d/1QeqBMa0wPrcpKBX5swvUtWpYS8RPQQjx/view?usp=drivesdk"
+            }
+          ]
         },
         {
           "week": 13,
@@ -2469,9 +2479,19 @@
           "name": "Tugas Minggu 15 : Masukan PDF hasil dari Subquarry + Stored Procedure + Trigger Insert Update Delete dalam SQL Server",
           "folderId": "1sbbbjj0f-DN0vH_y93wonpFRzY1JVRb8",
           "webViewLink": "https://drive.google.com/drive/folders/1sbbbjj0f-DN0vH_y93wonpFRzY1JVRb8",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1DOrfv7rsq31r8uerlBV4crVgNJArYbOJ",
+              "name": "tugas minggu 15 kelompok 7.pdf",
+              "mimeType": "application/pdf",
+              "size": 1382442,
+              "sizeHuman": "1.3 MB",
+              "modifiedTime": "2026-12-18T18:52:54.000Z",
+              "webViewLink": "https://drive.google.com/file/d/1DOrfv7rsq31r8uerlBV4crVgNJArYbOJ/view?usp=drivesdk"
+            }
+          ]
         },
         {
           "week": 16,
