@@ -3,8 +3,8 @@
     "folderId": "1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8",
     "folderName": "PENGUMPULAN SELURUH TUGAS",
     "folderUrl": "https://drive.google.com/drive/folders/1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8",
-    "lastCheckedIso": "2026-12-18T03:41:16.760022+07:00",
-    "lastCheckedDisplay": "18 Dec 2026, 03:41:16 WIB",
+    "lastCheckedIso": "2026-12-18T07:05:37.502224+07:00",
+    "lastCheckedDisplay": "18 Dec 2026, 07:05:37 WIB",
     "minFilesPerTask": 1,
     "isDemo": false
   },
@@ -14,7 +14,7 @@
     "lengkapCount": 8,
     "sebagianCount": 4,
     "belumCount": 0,
-    "totalFiles": 246
+    "totalFiles": 251
   },
   "taskCatalog": [
     {
@@ -1129,7 +1129,7 @@
       "completedTasks": 16,
       "totalTasks": 16,
       "completionPct": 100.0,
-      "totalFiles": 17,
+      "totalFiles": 18,
       "status": "Lengkap",
       "tasks": [
         {
@@ -1137,7 +1137,7 @@
           "name": "Tugas Minggu 1 : Installasi 4 DBMS",
           "folderId": "1rlnNpeQEMJZ6QaSNgX9NOqoWwYwbSaqX",
           "webViewLink": "https://drive.google.com/drive/folders/1rlnNpeQEMJZ6QaSNgX9NOqoWwYwbSaqX",
-          "fileCount": 2,
+          "fileCount": 3,
           "done": true,
           "files": [
             {
@@ -1157,6 +1157,15 @@
               "sizeHuman": "503.3 KB",
               "modifiedTime": "2026-12-17T12:15:01.571Z",
               "webViewLink": "https://drive.google.com/file/d/1tUJfeV59NDsQzHfUT3ZQ7DQL6yTWfQg4/view?usp=drivesdk"
+            },
+            {
+              "id": "1KBrN0FktqtrtzVAGXMEs0WYXF6bXdNn0",
+              "name": "BDL_A_Tugas_1_Muhammad_Ganeza_Aditya (1).pdf",
+              "mimeType": "application/pdf",
+              "size": 130138,
+              "sizeHuman": "127.1 KB",
+              "modifiedTime": "2026-12-17T22:26:24.217Z",
+              "webViewLink": "https://drive.google.com/file/d/1KBrN0FktqtrtzVAGXMEs0WYXF6bXdNn0/view?usp=drivesdk"
             }
           ]
         },
@@ -2129,10 +2138,10 @@
       "number": 7,
       "folderId": "1Qu5EySL647abhGMEx4QarUVq7CWWLOIJ",
       "webViewLink": "https://drive.google.com/drive/folders/1Qu5EySL647abhGMEx4QarUVq7CWWLOIJ",
-      "completedTasks": 12,
+      "completedTasks": 13,
       "totalTasks": 16,
-      "completionPct": 75.0,
-      "totalFiles": 13,
+      "completionPct": 81.2,
+      "totalFiles": 16,
       "status": "Sebagian",
       "tasks": [
         {
@@ -2140,17 +2149,26 @@
           "name": "Tugas Minggu 1 : Installasi 4 DBMS",
           "folderId": "1_Z8p7ybacBSKS7AH-qsXgV6dI3LdsQth",
           "webViewLink": "https://drive.google.com/drive/folders/1_Z8p7ybacBSKS7AH-qsXgV6dI3LdsQth",
-          "fileCount": 1,
+          "fileCount": 2,
           "done": true,
           "files": [
             {
               "id": "18Qm360KeMxyWiHMPqVMJmt4iao-fgnrN",
-              "name": "Tugas 1 Kelompok 7.pdf",
+              "name": "Tugas 1 BDL A Varel Marsez Kusno Prawesdy 25081010312.pdf",
               "mimeType": "application/pdf",
               "size": 264217,
               "sizeHuman": "258.0 KB",
-              "modifiedTime": "2026-12-17T17:55:11.986Z",
+              "modifiedTime": "2026-12-17T23:22:10.121Z",
               "webViewLink": "https://drive.google.com/file/d/18Qm360KeMxyWiHMPqVMJmt4iao-fgnrN/view?usp=drivesdk"
+            },
+            {
+              "id": "10JIE4mLdutH2EAp1F97vhkbLINTUjXDK",
+              "name": "Tugas 1 Kelompok 7.pdf",
+              "mimeType": "application/pdf",
+              "size": 67181,
+              "sizeHuman": "65.6 KB",
+              "modifiedTime": "2026-12-17T21:35:34.724Z",
+              "webViewLink": "https://drive.google.com/file/d/10JIE4mLdutH2EAp1F97vhkbLINTUjXDK/view?usp=drivesdk"
             }
           ]
         },
@@ -2168,7 +2186,7 @@
               "mimeType": "application/pdf",
               "size": 1052609,
               "sizeHuman": "1.0 MB",
-              "modifiedTime": "2026-12-17T18:51:43.000Z",
+              "modifiedTime": "2026-12-17T21:39:37.657Z",
               "webViewLink": "https://drive.google.com/file/d/1rzsLBa-yHTW1C1dwByH_A1gT0EU-rB1a/view?usp=drivesdk"
             }
           ]
@@ -2197,9 +2215,19 @@
           "name": "Tugas Minggu 4 : 100 Soal dan Kuncinya",
           "folderId": "1nsb65KJ2RXMQA1cTwX2wiWFe5dYwoDfC",
           "webViewLink": "https://drive.google.com/drive/folders/1nsb65KJ2RXMQA1cTwX2wiWFe5dYwoDfC",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1CesFQPxkRQ3ruPi1KC-aHiCh_e4o6uSr",
+              "name": "Tugas Minggu 4_Kelompok 7.pdf",
+              "mimeType": "application/pdf",
+              "size": 370748,
+              "sizeHuman": "362.1 KB",
+              "modifiedTime": "2026-12-17T21:46:20.309Z",
+              "webViewLink": "https://drive.google.com/file/d/1CesFQPxkRQ3ruPi1KC-aHiCh_e4o6uSr/view?usp=drivesdk"
+            }
+          ]
         },
         {
           "week": 5,
@@ -2333,13 +2361,13 @@
           "done": true,
           "files": [
             {
-              "id": "103rRjP4Y-U0eRV6N_8PFWXQxNGgS83I0",
-              "name": "TugasMinggu11.pdf",
+              "id": "1AkyC-5jrtr9iDxSFucHi7PZ2tT4w4sNc",
+              "name": "Tugas pertemuan Minggu11.pdf",
               "mimeType": "application/pdf",
               "size": 1047904,
               "sizeHuman": "1023.3 KB",
-              "modifiedTime": "2026-12-17T17:44:36.010Z",
-              "webViewLink": "https://drive.google.com/file/d/103rRjP4Y-U0eRV6N_8PFWXQxNGgS83I0/view?usp=drivesdk"
+              "modifiedTime": "2026-12-17T22:01:54.695Z",
+              "webViewLink": "https://drive.google.com/file/d/1AkyC-5jrtr9iDxSFucHi7PZ2tT4w4sNc/view?usp=drivesdk"
             }
           ]
         },
@@ -2376,7 +2404,7 @@
           "name": "Tugas Minggu 14 : Masukan PDF hasil dari Subquarry + Stored Procedure + Trigger Insert Update Delete dalam Postgre",
           "folderId": "1S8GP1q3dzm6IeC7IaOwooGfTax3qcH6d",
           "webViewLink": "https://drive.google.com/drive/folders/1S8GP1q3dzm6IeC7IaOwooGfTax3qcH6d",
-          "fileCount": 1,
+          "fileCount": 2,
           "done": true,
           "files": [
             {
@@ -2387,6 +2415,15 @@
               "sizeHuman": "1.3 MB",
               "modifiedTime": "2026-12-17T17:57:33.838Z",
               "webViewLink": "https://drive.google.com/file/d/1fKFc-wcU9koUCczhJKnFEDUpuFIRFlmT/view?usp=drivesdk"
+            },
+            {
+              "id": "1BVE7vCAiqlhgF8FJMBn3t-edBEBp8aPJ",
+              "name": "tugas pertemuan minggu 14_kel 7.pdf",
+              "mimeType": "application/pdf",
+              "size": 1339933,
+              "sizeHuman": "1.3 MB",
+              "modifiedTime": "2026-12-17T22:04:43.999Z",
+              "webViewLink": "https://drive.google.com/file/d/1BVE7vCAiqlhgF8FJMBn3t-edBEBp8aPJ/view?usp=drivesdk"
             }
           ]
         },
@@ -3771,10 +3808,10 @@
       "number": 11,
       "folderId": "1c1hFwrJyC3sNcwkjeFHF3DXwvqr56zr-",
       "webViewLink": "https://drive.google.com/drive/folders/1c1hFwrJyC3sNcwkjeFHF3DXwvqr56zr-",
-      "completedTasks": 13,
+      "completedTasks": 14,
       "totalTasks": 16,
-      "completionPct": 81.2,
-      "totalFiles": 13,
+      "completionPct": 87.5,
+      "totalFiles": 14,
       "status": "Sebagian",
       "tasks": [
         {
@@ -3782,9 +3819,19 @@
           "name": "Tugas Minggu 1 : Installasi 4 DBMS",
           "folderId": "1Rvhp0n1h_fAR1Z1S9NG6JWPASfbfn4oE",
           "webViewLink": "https://drive.google.com/drive/folders/1Rvhp0n1h_fAR1Z1S9NG6JWPASfbfn4oE",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1Nf1jGmOrnrURuWurDlf7h8BiTlJv-uQ2",
+              "name": "Alaric syabani khuararismi_25081010325/instalasi 4 dbms.docx",
+              "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "size": 263715,
+              "sizeHuman": "257.5 KB",
+              "modifiedTime": "2026-12-18T00:02:57.257Z",
+              "webViewLink": "https://docs.google.com/document/d/1Nf1jGmOrnrURuWurDlf7h8BiTlJv-uQ2/edit?usp=drivesdk&rtpof=true&sd=true"
+            }
+          ]
         },
         {
           "week": 2,
