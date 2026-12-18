@@ -787,9 +787,14 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
               <strong>3.</strong> File Paper
             </div>
           </div>
-          <span class="badge badge-Sebagian" id="paperSummaryBadge">
-            Lengkap: <?= (int) ($summary['paperLengkapCount'] ?? 0) ?>/<?= (int) ($summary['totalGroups'] ?? 0) ?>
-          </span>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="badge badge-Sebagian" id="paperSummaryBadge">
+              Lengkap: <?= (int) ($summary['paperLengkapCount'] ?? 0) ?>/<?= (int) ($summary['totalGroups'] ?? 0) ?>
+            </span>
+            <button type="button" class="btn btn-primary" style="padding:7px 14px;font-size:0.84rem;" onclick="openUploadPaperModal(1)">
+              + Upload Paper Langsung
+            </button>
+          </div>
         </div>
         <div class="table-wrap" style="border:none;">
           <table id="paperTable">
@@ -823,6 +828,7 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
                   </td>
                   <td>
                     <button type="button" class="filter-btn" style="padding:4px 10px;font-size:0.78rem;" onclick="openPaperModal('<?= e($g['name']) ?>')">Detail</button>
+                    <button type="button" class="btn btn-primary" style="padding:4px 10px;font-size:0.78rem;" onclick="openUploadPaperModal(<?= (int) ($g['number'] ?? 1) ?>)">Upload</button>
                   </td>
                 </tr>
               <?php endforeach; ?>
@@ -909,6 +915,45 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       <div><strong>FERNOVA</strong> &mdash; EST. 2025 &bull; <em>Satu Nama, Banyak Kemungkinan.</em></div>
       <div>Your Ideas Today, A Brighter Tomorrow.</div>
     </footer>
+  </div>
+
+  <div class="modal-backdrop" id="uploadPaperModal" onclick="if(event.target === this) closeUploadModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Upload Tugas Paper Langsung</h2>
+          <div class="subtitle">Otomatis tersimpan ke folder Google Drive kelompok masing-masing</div>
+        </div>
+        <button type="button" class="close-btn" onclick="closeUploadModal()">&times;</button>
+      </div>
+      <form id="uploadPaperForm" onsubmit="submitPaperUpload(event)">
+        <div style="margin-bottom:12px;">
+          <label for="upKelompok" style="display:block;font-weight:600;font-size:0.86rem;margin-bottom:4px;">Pilih Kelompok</label>
+          <select id="upKelompok" name="kelompok" class="search-input" style="width:100%;" required>
+            <?php for ($k = 1; $k <= 12; $k++): ?>
+              <option value="<?= $k ?>">Kelompok <?= $k ?></option>
+            <?php endfor; ?>
+          </select>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label for="upLinkUpload" style="display:block;font-weight:600;font-size:0.86rem;margin-bottom:4px;">1. Link Upload (Website Tempat Upload Paper)</label>
+          <input type="url" id="upLinkUpload" name="link_upload" class="search-input" style="width:100%;" placeholder="https://jurnal.contoh.ac.id/..." required />
+        </div>
+        <div style="margin-bottom:12px;">
+          <label for="upLinkDocs" style="display:block;font-weight:600;font-size:0.86rem;margin-bottom:4px;">2. Link Dokumentasi Sudah Upload</label>
+          <input type="url" id="upLinkDocs" name="link_docs" class="search-input" style="width:100%;" placeholder="https://drive.google.com/... atau link bukti" required />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label for="upPaperFile" style="display:block;font-weight:600;font-size:0.86rem;margin-bottom:4px;">3. File Paper (PDF / DOC / DOCX, maks. 4 MB)</label>
+          <input type="file" id="upPaperFile" name="paper_file" accept=".pdf,.doc,.docx" class="search-input" style="width:100%;" required />
+        </div>
+        <div id="uploadPaperStatus" style="margin-bottom:12px;font-size:0.86rem;display:none;"></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn" onclick="closeUploadModal()">Batal</button>
+          <button type="submit" id="upSubmitBtn" class="btn btn-primary">Kirim ke Google Drive</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <div class="modal-backdrop" id="detailModal" onclick="if(event.target === this) closeModal()">
@@ -1100,6 +1145,62 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
       document.getElementById('detailModal').classList.remove('open');
     }
 
+    function openUploadPaperModal(groupNumber) {
+      const sel = document.getElementById('upKelompok');
+      if (sel && groupNumber) {
+        sel.value = String(groupNumber);
+      }
+      const st = document.getElementById('uploadPaperStatus');
+      if (st) {
+        st.style.display = 'none';
+        st.textContent = '';
+      }
+      document.getElementById('uploadPaperModal').classList.add('open');
+    }
+
+    function closeUploadModal() {
+      document.getElementById('uploadPaperModal').classList.remove('open');
+    }
+
+    async function submitPaperUpload(ev) {
+      ev.preventDefault();
+      const form = document.getElementById('uploadPaperForm');
+      const btn = document.getElementById('upSubmitBtn');
+      const st = document.getElementById('uploadPaperStatus');
+      if (!form || !btn || !st) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Mengunggah...';
+      st.style.display = 'block';
+      st.style.color = '#1d4ed8';
+      st.textContent = 'Sedang mengirim 3 item ke Google Drive...';
+
+      try {
+        const res = await fetch('/api/upload_paper.php', {
+          method: 'POST',
+          body: new FormData(form),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          st.style.color = '#dc2626';
+          st.textContent = data.error || 'Gagal mengunggah.';
+        } else {
+          st.style.color = '#15803d';
+          st.textContent = data.message || 'Berhasil diunggah!';
+          form.reset();
+          autoRefreshEnabled = true;
+          await refreshData();
+          setTimeout(() => closeUploadModal(), 1200);
+        }
+      } catch (err) {
+        st.style.color = '#dc2626';
+        st.textContent = 'Terjadi kesalahan jaringan saat mengunggah.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Kirim ke Google Drive';
+      }
+    }
+
     function renderDashboard(data) {
       if (!data || !data.groups) return;
       REKAP_DATA = data;
@@ -1212,7 +1313,10 @@ $incompleteGroups = array_values(array_filter($groups, static fn(array $g): bool
                 <span class="badge badge-${escapeHtml(ps.status || 'Belum')}">${escapeHtml(ps.status || 'Belum')}</span>
                 ${ps.hasLate ? '<span class="badge badge-Late" style="margin-left:4px;">Terlambat</span>' : ''}
               </td>
-              <td><button type="button" class="filter-btn" style="padding:4px 10px;font-size:0.78rem;" onclick="openPaperModal('${escapeHtml(g.name)}')">Detail</button></td>
+              <td>
+                <button type="button" class="filter-btn" style="padding:4px 10px;font-size:0.78rem;" onclick="openPaperModal('${escapeHtml(g.name)}')">Detail</button>
+                <button type="button" class="btn btn-primary" style="padding:4px 10px;font-size:0.78rem;" onclick="openUploadPaperModal(${Number(g.number || 1)})">Upload</button>
+              </td>
             </tr>
           `;
         }).join('');
