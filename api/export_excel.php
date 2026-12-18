@@ -86,7 +86,7 @@ function buildSheetXml(array $rows): string
 // Sheet 1: Ringkasan
 $summaryRows = [
     ['Rekap Pengumpulan Tugas - ' . ($data['meta']['folderName'] ?? 'Google Drive')],
-    ['Terakhir dicek: ' . ($data['meta']['lastCheckedDisplay'] ?? '-') . ' | Deadline: ' . ($data['meta']['deadlineDisplay'] ?? '19 Des 2026, 15:00:00 WIB')],
+    ['Terakhir dicek: ' . ($data['meta']['lastCheckedDisplay'] ?? '-') . ' | Deadline: ' . ($data['meta']['deadlineDisplay'] ?? '19 Des 2026, 10:00:00 WIB')],
     [],
     ['No', 'Kelompok', 'Tugas Selesai', 'Total Tugas', 'Persentase (%)', 'Total File', 'Status', 'Keterlambatan', 'Link Folder'],
 ];
