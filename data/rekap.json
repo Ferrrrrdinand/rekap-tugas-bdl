@@ -3,18 +3,18 @@
     "folderId": "1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8",
     "folderName": "PENGUMPULAN SELURUH TUGAS",
     "folderUrl": "https://drive.google.com/drive/folders/1UpE5wK7oqFoUahACyeK4oy0WTMeCa-p8",
-    "lastCheckedIso": "2026-12-19T22:58:52.067399+07:00",
-    "lastCheckedDisplay": "19 Dec 2026, 22:58:52 WIB",
+    "lastCheckedIso": "2026-12-20T02:32:19.274237+07:00",
+    "lastCheckedDisplay": "20 Dec 2026, 02:32:19 WIB",
     "minFilesPerTask": 1,
     "isDemo": false
   },
   "summary": {
     "totalGroups": 12,
     "totalTasks": 16,
-    "lengkapCount": 9,
-    "sebagianCount": 3,
+    "lengkapCount": 10,
+    "sebagianCount": 2,
     "belumCount": 0,
-    "totalFiles": 262
+    "totalFiles": 263
   },
   "taskCatalog": [
     {
@@ -2175,11 +2175,11 @@
       "number": 7,
       "folderId": "1Qu5EySL647abhGMEx4QarUVq7CWWLOIJ",
       "webViewLink": "https://drive.google.com/drive/folders/1Qu5EySL647abhGMEx4QarUVq7CWWLOIJ",
-      "completedTasks": 15,
+      "completedTasks": 16,
       "totalTasks": 16,
-      "completionPct": 93.8,
-      "totalFiles": 18,
-      "status": "Sebagian",
+      "completionPct": 100.0,
+      "totalFiles": 19,
+      "status": "Lengkap",
       "tasks": [
         {
           "week": 1,
@@ -2498,9 +2498,19 @@
           "name": "Tugas Minggu 16 : Masukan PDF hasil dari Subquarry + Stored Procedure + Trigger Insert Update Delete dalam Oracle SQL",
           "folderId": "1WEzD3CKnytyjNJPRZ2GLIGJmSpMpiOnJ",
           "webViewLink": "https://drive.google.com/drive/folders/1WEzD3CKnytyjNJPRZ2GLIGJmSpMpiOnJ",
-          "fileCount": 0,
-          "done": false,
-          "files": []
+          "fileCount": 1,
+          "done": true,
+          "files": [
+            {
+              "id": "1b9jJblsiBGfkUErLgGygXcJmYZ9NKRQ8",
+              "name": "tugas minggu 16 kelompok 7.pdf",
+              "mimeType": "application/pdf",
+              "size": 1907102,
+              "sizeHuman": "1.8 MB",
+              "modifiedTime": "2026-12-19T16:09:46.281Z",
+              "webViewLink": "https://drive.google.com/file/d/1b9jJblsiBGfkUErLgGygXcJmYZ9NKRQ8/view?usp=drivesdk"
+            }
+          ]
         }
       ]
     },
